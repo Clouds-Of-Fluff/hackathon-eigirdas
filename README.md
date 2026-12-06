@@ -1,0 +1,3 @@
+# Hackathon Eigirdas
+
+Hackathon project.
