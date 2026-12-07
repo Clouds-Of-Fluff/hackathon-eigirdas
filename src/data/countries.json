@@ -1,0 +1,414 @@
+{
+  "generated": "2026-12-07",
+  "method": {
+    "seasonality": "Eurostat sts_trtu_m, retail trade (NACE G47) volume of sales, not seasonally adjusted, index 2021=100.",
+    "inflation": "Eurostat prc_hicp_manr (1997-2025) annual HICP rate. An episode starts when inflation reaches 5% after at least 12 months below it.",
+    "latestInflation": "Eurostat prc_hicp_minr (ECOICOP ver.2), all items, annual rate of change."
+  },
+  "sources": [
+    {
+      "name": "Eurostat: Turnover and volume of sales in retail trade, monthly (sts_trtu_m)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table"
+    },
+    {
+      "name": "Eurostat: HICP monthly annual rates (prc_hicp_manr / prc_hicp_minr)",
+      "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table"
+    },
+    {
+      "name": "Stripe: EU VAT rates across all 27 member states",
+      "url": "https://stripe.com/resources/more/eu-vat-rates"
+    },
+    {
+      "name": "Tax Foundation: VAT rates in Europe",
+      "url": "https://taxfoundation.org/data/all/eu/value-added-tax-vat-rates-europe/"
+    }
+  ],
+  "countries": {
+    "LT": {
+      "name": "Lithuania",
+      "vatRate": 0.21,
+      "seasonality": {
+        "factors": [
+          0.881,
+          0.836,
+          0.957,
+          0.97,
+          1.026,
+          1.014,
+          1.054,
+          1.074,
+          0.999,
+          1.029,
+          0.996,
+          1.163
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2007-05",
+          "2011-05",
+          "2021-08"
+        ],
+        "episodeStartsPerMonth": 0.00862,
+        "peak": {
+          "month": "2022-09",
+          "rate": 22.5
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 6.1
+      }
+    },
+    "LV": {
+      "name": "Latvia",
+      "vatRate": 0.21,
+      "seasonality": {
+        "factors": [
+          0.898,
+          0.85,
+          0.964,
+          0.965,
+          1.01,
+          1.015,
+          1.065,
+          1.082,
+          1.003,
+          1.021,
+          0.987,
+          1.142
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2004-04",
+          "2021-10"
+        ],
+        "episodeStartsPerMonth": 0.00575,
+        "peak": {
+          "month": "2022-09",
+          "rate": 22
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 3.2
+      }
+    },
+    "EE": {
+      "name": "Estonia",
+      "vatRate": 0.24,
+      "seasonality": {
+        "factors": [
+          0.91,
+          0.846,
+          0.978,
+          0.973,
+          1.038,
+          1.029,
+          1.052,
+          1.036,
+          0.986,
+          1.019,
+          0.998,
+          1.135
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2000-10",
+          "2006-08",
+          "2010-11",
+          "2021-08",
+          "2025-02"
+        ],
+        "episodeStartsPerMonth": 0.01437,
+        "peak": {
+          "month": "2022-08",
+          "rate": 25.2
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 4.3
+      }
+    },
+    "PL": {
+      "name": "Poland",
+      "vatRate": 0.23,
+      "seasonality": {
+        "factors": [
+          0.882,
+          0.863,
+          1.006,
+          1.007,
+          1.001,
+          0.999,
+          1.016,
+          1.019,
+          1.003,
+          1.043,
+          0.995,
+          1.166
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2021-04"
+        ],
+        "episodeStartsPerMonth": 0.00287,
+        "peak": {
+          "month": "1997-01",
+          "rate": 17.7
+        }
+      },
+      "latestInflation": null
+    },
+    "DE": {
+      "name": "Germany",
+      "vatRate": 0.19,
+      "seasonality": {
+        "factors": [
+          0.938,
+          0.906,
+          1.016,
+          1.011,
+          1.011,
+          0.981,
+          1,
+          0.966,
+          0.965,
+          1.01,
+          1.052,
+          1.143
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2021-11"
+        ],
+        "episodeStartsPerMonth": 0.00287,
+        "peak": {
+          "month": "2022-10",
+          "rate": 11.6
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 2.7
+      }
+    },
+    "NL": {
+      "name": "Netherlands",
+      "vatRate": 0.21,
+      "seasonality": {
+        "factors": [
+          0.946,
+          0.869,
+          0.984,
+          0.986,
+          1.036,
+          1.025,
+          1.022,
+          0.969,
+          0.967,
+          1.017,
+          1.036,
+          1.142
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2001-02",
+          "2021-11"
+        ],
+        "episodeStartsPerMonth": 0.00575,
+        "peak": {
+          "month": "2022-09",
+          "rate": 17.1
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 3
+      }
+    },
+    "FI": {
+      "name": "Finland",
+      "vatRate": 0.255,
+      "seasonality": {
+        "factors": [
+          0.88,
+          0.831,
+          0.953,
+          0.969,
+          1.042,
+          1.06,
+          1.077,
+          1.039,
+          0.977,
+          1,
+          0.992,
+          1.178
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2022-03"
+        ],
+        "episodeStartsPerMonth": 0.00287,
+        "peak": {
+          "month": "2022-11",
+          "rate": 9.1
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 3.1
+      }
+    },
+    "FR": {
+      "name": "France",
+      "vatRate": 0.2,
+      "seasonality": {
+        "factors": [
+          0.957,
+          0.872,
+          0.963,
+          0.966,
+          0.982,
+          0.997,
+          0.862,
+          1.16,
+          0.977,
+          1.017,
+          1.004,
+          1.244
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2022-03"
+        ],
+        "episodeStartsPerMonth": 0.00287,
+        "peak": {
+          "month": "2023-02",
+          "rate": 7.3
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 3.2
+      }
+    },
+    "ES": {
+      "name": "Spain",
+      "vatRate": 0.21,
+      "seasonality": {
+        "factors": [
+          0.996,
+          0.869,
+          0.956,
+          0.951,
+          0.984,
+          1.006,
+          1.086,
+          0.996,
+          0.984,
+          0.997,
+          0.995,
+          1.179
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2008-06",
+          "2021-10"
+        ],
+        "episodeStartsPerMonth": 0.00575,
+        "peak": {
+          "month": "2022-07",
+          "rate": 10.7
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 4.1
+      }
+    },
+    "IT": {
+      "name": "Italy",
+      "vatRate": 0.22,
+      "seasonality": {
+        "factors": [
+          0.949,
+          0.879,
+          0.958,
+          0.936,
+          0.993,
+          0.983,
+          1.074,
+          0.985,
+          0.989,
+          1.032,
+          1.005,
+          1.216
+        ],
+        "years": "2014-2025 excluding 2020-2021 (10 years)"
+      },
+      "inflation": {
+        "from": "1997-01",
+        "to": "2025-12",
+        "months": 348,
+        "episodeStarts": [
+          "2022-01"
+        ],
+        "episodeStartsPerMonth": 0.00287,
+        "peak": {
+          "month": "2022-10",
+          "rate": 12.6
+        }
+      },
+      "latestInflation": {
+        "period": "2026-11",
+        "annualRate": 5.6
+      }
+    }
+  }
+}

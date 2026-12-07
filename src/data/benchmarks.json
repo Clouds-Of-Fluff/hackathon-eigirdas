@@ -1,0 +1,106 @@
+{
+  "note": "Ranges are our reading of the cited figures (roughly bad / typical / good), not exact percentiles. Sources define metrics differently. USD figures are used as EUR without conversion.",
+  "businessTypes": {
+    "b2c-subscription": {
+      "label": "B2C subscription (consumers pay monthly)",
+      "pricesIncludeVat": true,
+      "receivablesDelayMonths": 0,
+      "useRetailSeasonality": true,
+      "benchmarks": {
+        "conversionRate": {
+          "low": 0.001,
+          "typical": 0.004,
+          "high": 0.012,
+          "note": "Visitor to paying customer. Landing pages convert ~3.8% to signup (SaaS median) and ~8% of signups pay; Userpilot's example funnel gives 3.6-5 paying customers per 1,000 visitors.",
+          "sources": [
+            { "name": "Unbounce Conversion Benchmark Report", "url": "https://unbounce.com/conversion-benchmark-report/" },
+            { "name": "ChartMogul SaaS Conversion Report", "url": "https://chartmogul.com/reports/saas-conversion-report/" },
+            { "name": "Userpilot: SaaS average conversion rate", "url": "https://userpilot.com/blog/saas-average-conversion-rate" }
+          ]
+        },
+        "monthlyChurn": {
+          "low": 0.03,
+          "typical": 0.06,
+          "high": 0.1,
+          "note": "ChartMogul: median 6.1% monthly customer churn for plans under $25/month. Recurly data: B2C median ~5.06%. Lenny's Newsletter: 3-5% is good for B2C.",
+          "sources": [
+            { "name": "ChartMogul: What is a good customer churn rate", "url": "https://chartmogul.com/blog/good-customer-churn-rate/" },
+            { "name": "HockeyStack: average churn rate by industry (Recurly data)", "url": "https://www.hockeystack.com/blog-posts/average-churn-rate-by-industry" },
+            { "name": "Lenny's Newsletter: monthly churn benchmarks", "url": "https://www.lennysnewsletter.com/p/monthly-churn-benchmarks" }
+          ]
+        },
+        "costPerNewCustomer": {
+          "low": 30,
+          "typical": 70,
+          "high": 200,
+          "note": "First Page Sage: B2C e-commerce startups ~$68 per customer; consumer fintech ~$202.",
+          "sources": [
+            { "name": "First Page Sage: average CAC by industry", "url": "https://firstpagesage.com/reports/average-customer-acquisition-cost-cac-by-industry/" }
+          ]
+        }
+      }
+    },
+    "b2b-saas": {
+      "label": "B2B SaaS (businesses pay monthly, by invoice)",
+      "pricesIncludeVat": false,
+      "receivablesDelayMonths": 2,
+      "useRetailSeasonality": false,
+      "benchmarks": {
+        "conversionRate": {
+          "low": 0.001,
+          "typical": 0.003,
+          "high": 0.01,
+          "note": "Visitor to paying customer. SaaS landing pages convert ~3.8% to signup; median free-to-paid ~8%.",
+          "sources": [
+            { "name": "Unbounce Conversion Benchmark Report", "url": "https://unbounce.com/conversion-benchmark-report/" },
+            { "name": "ChartMogul SaaS Conversion Report", "url": "https://chartmogul.com/reports/saas-conversion-report/" }
+          ]
+        },
+        "monthlyChurn": {
+          "low": 0.01,
+          "typical": 0.035,
+          "high": 0.07,
+          "note": "Recurly data: B2B median ~4.67% monthly customer churn; under 1% is considered great for B2B.",
+          "sources": [
+            { "name": "HockeyStack: average churn rate by industry (Recurly data)", "url": "https://www.hockeystack.com/blog-posts/average-churn-rate-by-industry" },
+            { "name": "ChartMogul: What is a good customer churn rate", "url": "https://chartmogul.com/blog/good-customer-churn-rate/" }
+          ]
+        },
+        "costPerNewCustomer": {
+          "low": 270,
+          "typical": 650,
+          "high": 1450,
+          "note": "First Page Sage B2B SaaS: from ~$274 (e-commerce tools) to ~$1,450 (fintech, SMB).",
+          "sources": [
+            { "name": "First Page Sage: B2B SaaS CAC by industry", "url": "https://firstpagesage.com/seo-blog/reports/average-customer-acquisition-cost-cac-by-industry-b2b-edition-fc/" }
+          ]
+        }
+      }
+    }
+  },
+  "payments": {
+    "note": "B2B invoices: ~52 days average terms in Western Europe plus ~16 days late on average, so ~2 months from earning to cash.",
+    "sources": [
+      { "name": "Atradius Payment Practices Barometer, Western Europe 2024", "url": "https://atradius.us/reports/payment-practices-barometer-b2b-payment-practices-trends-western-europe-2024.html" },
+      { "name": "Intrum European Payment Report 2024", "url": "https://www.intrum.com/insights/publications/epr-2024/payment-discipline-which-countries-take-longest-to-pay/" }
+    ]
+  },
+  "fundraising": {
+    "dilution": { "low": 0.12, "typical": 0.195, "high": 0.3 },
+    "note": "Carta: median 19.5% sold in software seed rounds; under 10% of seed rounds sell 30% or more; median 1.9 years from seed to Series A.",
+    "sources": [
+      { "name": "Carta: founders sell ~20% at seed and Series A", "url": "https://carta.com/data/linkedin-founders-sell-20-percent-seed-series-a/" },
+      { "name": "Carta: less than 10% of seed rounds sell 30%+", "url": "https://carta.com/data/linkedin-seed-dilution-30-percent-under-10/" },
+      { "name": "Carta: time from seed to Series A", "url": "https://carta.com/data/linkedin-seed-to-series-a-time-ignore-headlines/" }
+    ]
+  },
+  "survival": {
+    "oneYear": 0.82,
+    "fiveYear": 0.45,
+    "note": "Eurostat, all new enterprises in the EU business economy (not only startups): 82% survive one year; 45% of the 2013 cohort survived five years (Lithuania lowest at 29%).",
+    "sources": [
+      { "name": "Eurostat: Key figures on European business 2021, business dynamics", "url": "https://ec.europa.eu/eurostat/cache/htmlpub/key_figures_on_european_business_2021/business_dynamics.html" },
+      { "name": "Eurostat: Business demography statistics", "url": "https://ec.europa.eu/eurostat/statistics-explained/index.php/Business_demography_statistics" }
+    ]
+  }
+}
