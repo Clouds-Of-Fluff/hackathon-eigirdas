@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import templates from '../data/flightQuestions.json';
-import { altitudeKm, builtinFlight, fillStartup, flightAsDay, fromAi, newFlightRun, withFlightDay, type AiFlight } from './flight';
-import { MOON_KM } from './games';
+import {
+  builtinFlight,
+  fillStartup,
+  flightAsDay,
+  flightPath,
+  fromAi,
+  newFlightRun,
+  PLANETS,
+  TOP_LEVEL,
+  withFlightDay,
+  type AiFlight,
+} from './flight';
 import { answerQuestion, gameTotal } from './progress';
 import type { Question } from './types';
 import { validateFlight, validateQuestion } from './validate';
@@ -96,10 +106,39 @@ describe('flight progress', () => {
   });
 });
 
-describe('altitudeKm', () => {
-  it('goes from the launch pad to the Moon', () => {
-    expect(altitudeKm(0)).toBe(0);
-    expect(altitudeKm(700)).toBe(MOON_KM);
-    expect(altitudeKm(350)).toBeLessThan(MOON_KM / 2);
+describe('flightPath', () => {
+  const levels = (pts: number[]) => flightPath(pts).steps.map((s) => s.level);
+  const moves = (pts: number[]) => flightPath(pts).steps.map((s) => s.move);
+
+  it('flies up one planet per good call, all the way to the last planet', () => {
+    const path = flightPath([100, 100, 80, 60, 100, 100, 100]);
+    expect(path.level).toBe(TOP_LEVEL);
+    expect(path.found.map((p) => p.id)).toEqual(PLANETS.slice(1).map((p) => p.id));
+    expect(path.steps.every((s) => s.move === 'up' && s.discovered)).toBe(true);
+  });
+
+  it('drops one planet on a miss', () => {
+    expect(levels([100, 100, 30])).toEqual([1, 2, 1]);
+    expect(moves([100, 100, 30])).toEqual(['up', 'up', 'down']);
+  });
+
+  it('crashes back to Earth on a second miss in a row', () => {
+    expect(levels([100, 100, 100, 0, 59])).toEqual([1, 2, 3, 2, 0]);
+    expect(moves([100, 100, 100, 0, 59]).at(-1)).toBe('crash');
+  });
+
+  it('a good call in between resets the misses', () => {
+    expect(levels([100, 100, 0, 100, 0])).toEqual([1, 2, 1, 2, 1]);
+  });
+
+  it('cannot fall below Earth', () => {
+    expect(moves([0])).toEqual(['stay']);
+    expect(levels([0, 0, 0])).toEqual([0, 0, 0]);
+  });
+
+  it('only counts a planet as discovered the first time', () => {
+    const path = flightPath([100, 100, 0, 100, 100]);
+    expect(path.steps.map((s) => s.discovered)).toEqual([true, true, false, false, true]);
+    expect(path.best).toBe(3);
   });
 });

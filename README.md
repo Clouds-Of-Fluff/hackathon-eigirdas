@@ -2,7 +2,7 @@
 
 A free browser game about startup decisions. It has two parts:
 
-- **Startup flight 🚀:** write a short summary of your own startup. Claude writes seven questions about it (2 crisis, 2 competition, 3 critical thinking). Each question is a comet flying at your rocket. A good call dodges it and the rocket climbs toward the Moon; a weak call or running out of time and the comet hits.
+- **Startup flight 🚀:** write a short summary of your own startup. Claude writes seven questions about it (2 crisis, 2 competition, 3 critical thinking). Each question is a comet flying at your rocket. A good call dodges it and you reach a new planet; a miss drops you back a planet, and two misses in a row crash you back to Earth.
 - **Today's four games:** four short daily games, seven questions each, the same questions for everyone. Good answers make you **rise**.
 
 No account. Progress and an optional nickname are saved in your browser. The only server code is one function that asks Claude for the flight questions.
@@ -11,9 +11,10 @@ No account. Progress and an optional nickname are saved in your browser. The onl
 
 1. Write what your startup does, for whom, how it makes money and who you compete with (40–1,500 characters). The startup name is optional. The summary is sent to Claude through `api/flight.ts`.
 2. Seven questions, 40 seconds each. As the timer runs down the comet gets closer.
-3. Answers worth **60 points or more** dodge the comet. Below 60, or no answer in time, the comet hits.
-4. Your points set the altitude: 700 points reaches the Moon (384,400 km). Stages go Launch pad → Clouds → Stratosphere → Kármán line → Low orbit → High orbit → Geostationary orbit → Deep space → The Moon.
-5. **New flight** starts again, with the last summary filled in.
+3. Answers worth **60 points or more** dodge the comet and fly the rocket on to the next planet. The first time you reach a planet you get a "New planet" banner.
+4. Below 60, or no answer in time, the comet hits and you fall back one planet. **Two misses in a row** crash you back to Earth.
+5. The planets, from Earth: The Moon → Mars → Jupiter → Saturn → Neptune → Crystallis 💎 → Nova Prime ✨. Seven perfect calls reach Nova Prime. The results show where you ended, how far you got and which planets you found.
+6. **New flight** starts again, with the last summary filled in.
 
 If Claude can't be reached (no API key, rate limit, timeout or a reply that fails the checks), the flight uses 15 built-in questions from `src/data/flightQuestions.json` with your startup's name filled in, and says so.
 
@@ -66,8 +67,8 @@ api/
 src/
   engine/              Pure TypeScript, no React
     types.ts           Question, Option, GameId, Attempt, DayProgress, FlightRun, Tier
-    games.ts           The games: icon, timer, scoring rule, track stages; DODGE_POINTS, MOON_KM
-    flight.ts          Flight mix, built-in questions, checking Claude's reply, altitude and stages
+    games.ts           The games: icon, timer, scoring rule, track stages; DODGE_POINTS
+    flight.ts          Flight mix, built-in questions, checking Claude's reply, planets and flightPath()
     rng.ts             Seeded mulberry32 random numbers
     daily.ts           todayKey(), pickDailySet(): the day's 4 × 7 questions with seeded button order
     score.ts           pointsFor(), yearRankPoints(), tierFor()
@@ -89,7 +90,7 @@ src/
     GameScreen.tsx     A daily game: AnswerPanel plus the track
     FlightIntake.tsx   Startup summary form and launch countdown
     FlightScreen.tsx   The flight: scene, HUD, altimeter, AnswerPanel
-    SpaceScene.tsx     Rocket, comet, sky, stars, clouds and Moon (SVG + CSS animation)
+    SpaceScene.tsx     Rocket, comet, Earth, the planets and the banners (SVG + CSS animation)
     Track.tsx          The rise track (vertical on desktop, a bar on phones)
     ResultsScreen.tsx  Score, tier squares, share, full review with sources
   App.tsx              Screen switch, no router

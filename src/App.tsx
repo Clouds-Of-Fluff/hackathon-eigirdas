@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { QUESTION_BANK } from './content';
 import { pickDailySet, todayKey } from './engine/daily';
-import { altitudeKm, flightAsDay, stageFor } from './engine/flight';
+import { flightAsDay, flightPath, PLANETS, TOP_LEVEL } from './engine/flight';
 import { DODGE_POINTS } from './engine/games';
-import { gameTotal, nextUnplayed } from './engine/progress';
+import { nextUnplayed } from './engine/progress';
 import type { DayProgress, FlightRun, GameId } from './engine/types';
 import { loadDay, loadFlight, saveDay, saveFlight } from './storage';
 import { FlightIntake } from './ui/FlightIntake';
@@ -147,15 +147,37 @@ export default function App() {
 }
 
 function FlightHeadline({ run }: { run: FlightRun }) {
-  const total = gameTotal(run.progress);
-  const km = altitudeKm(total);
-  const stage = stageFor(km);
+  const path = flightPath(run.progress.attempts.map((a) => a.points));
+  const end = PLANETS[path.level];
+  const far = PLANETS[path.best];
   const dodged = run.progress.attempts.filter((a) => a.points >= DODGE_POINTS).length;
   return (
-    <p className="lead">
-      {run.startupName ? `${run.startupName} reached ` : 'You reached '}
-      <strong>{stage}</strong> · {km.toLocaleString('en-US')} km · dodged {dodged} of 7 comets
-      {run.origin === 'builtin' && <span className="small muted"> (standard questions)</span>}
-    </p>
+    <>
+      <p className="lead">
+        {run.startupName || 'You'} ended at{' '}
+        <strong>
+          {end.icon} {end.name}
+        </strong>
+        {path.best > path.level && (
+          <>
+            {' '}
+            · got as far as {far.icon} {far.name}
+          </>
+        )}{' '}
+        · dodged {dodged} of 7 comets
+        {run.origin === 'builtin' && <span className="small muted"> (standard questions)</span>}
+      </p>
+      <p className="planets-found">
+        {PLANETS.slice(1).map((p, i) => (
+          <span key={p.id} className={i < path.best ? 'found' : 'unfound'} title={i < path.best ? p.name : 'Not found yet'}>
+            {i < path.best ? p.icon : '?'}
+          </span>
+        ))}
+        <span className="small muted">
+          {' '}
+          {path.best} of {TOP_LEVEL} planets found
+        </span>
+      </p>
+    </>
   );
 }

@@ -34,7 +34,7 @@ export function FlightIntake({ onReady, onBack }: Props) {
 
   return (
     <div className="flight">
-      <SpaceScene phase="pad" approach={0} altitudeKm={0} dodgeSide="left" cometKey="pad">
+      <SpaceScene phase="pad" approach={0} level={0} dodgeSide="left" cometKey="pad">
         <div className="hud">
           <button className="hud-back" onClick={onBack} aria-label="Back to today">
             ←
@@ -52,7 +52,8 @@ export function FlightIntake({ onReady, onBack }: Props) {
         <h1 className="intake-title">Tell us about your startup</h1>
         <p className="muted">
           You'll get seven questions about <strong>your</strong> startup: crises, competitors and tricky calls. Good
-          decisions dodge the comets and fly you to the Moon.
+          calls dodge the comet and fly you to a new planet. Miss once and you fall back a planet; miss twice in
+          a row and you crash back to Earth.
         </p>
 
         <label className="field">

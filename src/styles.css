@@ -747,22 +747,329 @@ table.tiers td {
   animation-play-state: paused;
 }
 
-.moon {
+/* Earth below the rocket at level 0: a curved horizon of ocean and land. */
+.earth {
   position: absolute;
-  top: 10%;
-  right: 8%;
-  border-radius: 50%;
+  left: -15%;
+  right: -15%;
+  bottom: -12%;
+  height: 34%;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
   background:
-    radial-gradient(circle at 35% 40%, rgba(0, 0, 0, 0.12) 0 8%, transparent 9%),
-    radial-gradient(circle at 60% 65%, rgba(0, 0, 0, 0.1) 0 11%, transparent 12%),
-    radial-gradient(circle at 35% 30%, #fffbe8, #d9d3bd 70%);
-  box-shadow: 0 0 40px rgba(255, 250, 220, 0.25);
-  transform: translate(30%, -30%);
-  transition:
-    width 1.5s ease,
-    height 1.5s ease,
-    opacity 1.5s ease;
+    radial-gradient(16% 30% at 22% 38%, #4fae54 0 55%, transparent 60%),
+    radial-gradient(12% 26% at 30% 60%, #3d8f45 0 55%, transparent 60%),
+    radial-gradient(18% 32% at 68% 45%, #58b55c 0 55%, transparent 60%),
+    radial-gradient(8% 14% at 80% 30%, #c9a96b 0 55%, transparent 60%),
+    radial-gradient(9% 12% at 47% 22%, #f4f6f8 0 55%, transparent 60%),
+    linear-gradient(#2f86e0, #134a9a 70%, #0a2a5e);
+  box-shadow:
+    0 -4px 0 rgba(170, 220, 255, 0.55),
+    0 -10px 40px rgba(120, 190, 255, 0.7);
+  z-index: 2;
+  animation: earth-in 0.9s ease-out;
+}
+
+@keyframes earth-in {
+  from {
+    transform: translateY(40%);
+  }
+}
+
+/* A crash: the ground rushes up to meet the falling rocket. */
+.move-crash .earth {
+  animation: earth-crash 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes earth-crash {
+  from {
+    transform: translateY(70%);
+  }
+}
+
+/* The planet the rocket is at. Size follows the scene height. */
+.planet {
+  position: absolute;
+  right: 4%;
+  top: 16%;
+  height: 64%;
+  aspect-ratio: 1;
   z-index: 1;
+}
+
+.planet-ball {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: planet-spin 40s linear infinite;
+}
+
+@keyframes planet-spin {
+  to {
+    background-position: 200% 0;
+  }
+}
+
+/* Arrive from far away: the planet grows into view. */
+.planet-in-up {
+  animation: planet-arrive 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes planet-arrive {
+  from {
+    transform: scale(0.12) translate(-120%, 60%);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+/* Falling: the lower planet comes up from below. */
+.planet-in-down {
+  animation: planet-fall-in 1.1s ease-out;
+}
+
+@keyframes planet-fall-in {
+  from {
+    transform: translateY(-140%) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.planet-moon .planet-ball {
+  background:
+    radial-gradient(circle at 32% 38%, rgba(0, 0, 0, 0.14) 0 8%, transparent 9%),
+    radial-gradient(circle at 62% 64%, rgba(0, 0, 0, 0.12) 0 11%, transparent 12%),
+    radial-gradient(circle at 70% 30%, rgba(0, 0, 0, 0.1) 0 5%, transparent 6%),
+    radial-gradient(circle at 35% 30%, #fffbe8, #c9c3ad 65%, #6f6a5c);
+  box-shadow: 0 0 40px rgba(255, 250, 220, 0.3);
+}
+
+.planet-mars .planet-ball {
+  background:
+    radial-gradient(circle at 40% 45%, rgba(90, 20, 0, 0.35) 0 12%, transparent 14%),
+    radial-gradient(circle at 65% 60%, rgba(90, 20, 0, 0.3) 0 9%, transparent 11%),
+    radial-gradient(30% 8% at 50% 6%, #fff 0 50%, transparent 60%),
+    radial-gradient(circle at 35% 30%, #ff9a5c, #c8442a 60%, #4d1407);
+  box-shadow: 0 0 50px rgba(255, 110, 60, 0.45);
+}
+
+.planet-jupiter .planet-ball {
+  background:
+    radial-gradient(14% 9% at 62% 64%, #b8432c 0 60%, transparent 70%),
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.25), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      #d9b38c 0 9%,
+      #b87a4b 9% 16%,
+      #efd9b8 16% 24%,
+      #a5683f 24% 29%,
+      #e3c49d 29% 38%
+    );
+  background-size:
+    auto,
+    auto,
+    200% 100%;
+  box-shadow:
+    inset -30px -20px 50px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(240, 180, 110, 0.35);
+}
+
+.planet-saturn .planet-ball {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.3), transparent 55%),
+    repeating-linear-gradient(0deg, #e8cf95 0 12%, #c9a565 12% 18%, #f2e0b0 18% 30%);
+  box-shadow:
+    inset -26px -18px 44px rgba(0, 0, 0, 0.55),
+    0 0 50px rgba(240, 210, 140, 0.35);
+}
+
+.planet-ring {
+  position: absolute;
+  left: -38%;
+  right: -38%;
+  top: 38%;
+  height: 26%;
+  border-radius: 50%;
+  border: 10px solid rgba(230, 205, 150, 0.75);
+  box-shadow:
+    0 0 0 6px rgba(200, 170, 110, 0.35),
+    0 0 20px rgba(255, 230, 170, 0.3);
+  transform: rotate(-16deg);
+  /* The back half of the ring hides behind the planet. */
+  clip-path: polygon(0 50%, 100% 50%, 100% 100%, 0 100%);
+}
+
+.planet-neptune .planet-ball {
+  background:
+    radial-gradient(12% 7% at 40% 60%, #0b2a7a 0 60%, transparent 70%),
+    radial-gradient(circle at 35% 30%, #8fd0ff, #2f6fe0 50%, #0b1f66);
+  box-shadow:
+    0 0 60px rgba(70, 140, 255, 0.6),
+    inset -20px -16px 40px rgba(0, 0, 40, 0.5);
+}
+
+.planet-crystallis .planet-ball {
+  background:
+    conic-gradient(from 30deg, #7cf7ff, #b07cff, #ff7cf0, #7cb8ff, #7cffc9, #7cf7ff),
+    #7cf7ff;
+  box-shadow:
+    0 0 70px rgba(176, 124, 255, 0.8),
+    0 0 140px rgba(124, 247, 255, 0.4),
+    inset -24px -18px 40px rgba(20, 0, 60, 0.55);
+  animation: crystal-turn 12s linear infinite;
+}
+
+@keyframes crystal-turn {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: #fff;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: twinkle 1.6s ease-in-out infinite;
+}
+.sparkle.s1 {
+  left: 20%;
+  top: 18%;
+}
+.sparkle.s2 {
+  left: 70%;
+  top: 40%;
+  animation-delay: 0.5s;
+}
+.sparkle.s3 {
+  left: 38%;
+  top: 72%;
+  animation-delay: 1s;
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 1;
+  }
+}
+
+.planet-nova .planet-ball {
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.55), transparent 45%),
+    linear-gradient(160deg, #ff5f9e, #ffb347 25%, #c8f04a 50%, #4ad9f0 75%, #8a5cff);
+  background-size:
+    auto,
+    200% 200%;
+  box-shadow:
+    0 0 80px rgba(255, 140, 220, 0.7),
+    0 0 160px rgba(200, 240, 74, 0.35),
+    inset -24px -18px 40px rgba(30, 0, 50, 0.5);
+}
+
+.planet-nova .planet-ring {
+  border-color: rgba(200, 240, 74, 0.8);
+  box-shadow:
+    0 0 0 6px rgba(138, 92, 255, 0.45),
+    0 0 30px rgba(200, 240, 74, 0.6);
+}
+
+.twin-sun {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff, #ffe27a 40%, rgba(255, 180, 60, 0) 70%);
+  animation: twinkle 3s ease-in-out infinite;
+}
+.sun-a {
+  width: 34%;
+  height: 34%;
+  left: -70%;
+  top: -10%;
+}
+.sun-b {
+  width: 20%;
+  height: 20%;
+  left: -40%;
+  top: -22%;
+  animation-delay: 1.2s;
+}
+
+@media (max-width: 719px) {
+  .planet {
+    right: -14%;
+    top: 22%;
+    height: 50%;
+  }
+
+  .planet-banner {
+    top: 22%;
+    font-size: 0.9rem;
+    padding: 6px 14px;
+  }
+}
+
+.planets-found {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 1.4rem;
+}
+
+.planets-found .unfound {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  font-size: 0.8rem;
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+
+/* "New planet!" / "Fell back" / "Crashed" over the scene after an answer. */
+.planet-banner {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  transform: translateX(-50%);
+  z-index: 7;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  white-space: nowrap;
+  background: rgba(11, 13, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: banner-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.5s both;
+}
+
+.banner-new {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 30px rgba(200, 240, 74, 0.6);
+  font-size: 1.05rem;
+}
+
+.banner-down,
+.banner-crash {
+  color: #ffd0d0;
+  border-color: rgba(255, 93, 93, 0.7);
+}
+
+@keyframes banner-pop {
+  from {
+    transform: translateX(-50%) scale(0.4);
+    opacity: 0;
+  }
 }
 
 .ground {
@@ -892,6 +1199,81 @@ table.tiers td {
   }
   100% {
     transform: translate(0, 20px) rotate(0);
+  }
+}
+
+/* Falling one planet: shake, then drop away and come back up beside the lower planet. */
+.move-down .rocket-hit {
+  animation: rocket-fall 1.5s ease-in-out forwards;
+}
+
+@keyframes rocket-fall {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  12% {
+    transform: translate(-8px, 6px) rotate(-14deg);
+  }
+  24% {
+    transform: translate(9px, 12px) rotate(12deg);
+  }
+  55% {
+    transform: translate(0, 140px) rotate(190deg);
+    opacity: 0.6;
+  }
+  56% {
+    transform: translate(0, -160px) rotate(180deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 1;
+  }
+}
+
+/* Crashing: tumble down onto Earth and lie there, smoking. */
+.rocket-crash,
+.move-crash .rocket-hit {
+  animation: rocket-crash 1.4s cubic-bezier(0.5, 0, 0.9, 0.5) forwards;
+}
+
+@keyframes rocket-crash {
+  0% {
+    transform: translate(0, 0) rotate(0);
+  }
+  15% {
+    transform: translate(-10px, 4px) rotate(-30deg);
+  }
+  100% {
+    transform: translate(40px, 34px) rotate(112deg);
+  }
+}
+
+.rocket-crash .flame {
+  display: none;
+}
+
+.rocket-crash::after {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: 30%;
+  height: 70%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(140, 140, 150, 0.8), rgba(80, 80, 90, 0) 70%);
+  animation: smoke 1.6s 1.2s ease-out infinite;
+  opacity: 0;
+}
+
+@keyframes smoke {
+  from {
+    transform: translateY(0) scale(0.4);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateY(-80px) scale(1.6);
+    opacity: 0;
   }
 }
 
@@ -1166,7 +1548,12 @@ table.tiers td {
   .rocket,
   .flame,
   .comet-svg,
-  .flight-hero-rocket {
+  .flight-hero-rocket,
+  .planet,
+  .planet-ball,
+  .earth,
+  .sparkle,
+  .twin-sun {
     animation: none !important;
   }
 }

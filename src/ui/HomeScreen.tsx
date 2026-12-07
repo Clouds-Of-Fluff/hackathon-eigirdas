@@ -61,7 +61,7 @@ export function HomeScreen({ day, flight, onOpen, onHowTo, onNewDay }: Props) {
         <span className="flight-hero-text">
           <strong>Startup flight</strong>
           <span className="small">
-            Describe your startup and get 7 questions about it: crises, competitors, tricky calls. Dodge the comets!
+            Describe your startup and get 7 questions about it: crises, competitors, tricky calls. Dodge the comets and discover new planets!
           </span>
         </span>
         <span className="game-status">

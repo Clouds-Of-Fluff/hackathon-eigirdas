@@ -1,8 +1,20 @@
-// The startup flight: each question is a comet. A good call dodges it and the rocket climbs;
-// a weak call or running out of time and the comet hits.
+// The startup flight: each question is a comet. A good call dodges it and the rocket flies on
+// to a new planet; a miss drops it back one planet, and a second miss in a row crashes it to Earth.
+
+function outcomeText(step: FlightStep, dodged: boolean, timedOut: boolean): string {
+  const at = PLANETS[step.level].name;
+  if (dodged) {
+    if (step.move === 'stay') return `Dodged it! Still at ${at}, the farthest you can go.`;
+    return step.discovered ? `Dodged it! New planet: ${at}.` : `Dodged it! Back to ${at}.`;
+  }
+  const hit = timedOut ? 'Too slow, the comet hit.' : 'Hit by the comet.';
+  if (step.move === 'crash') return `${hit} Second miss in a row: crashed back to Earth.`;
+  if (step.move === 'down') return `${hit} You fell back to ${at}.`;
+  return `${hit} Still on Earth. One more miss in a row and you crash.`;
+}
 
 import { useCallback, useMemo, type Dispatch, type SetStateAction } from 'react';
-import { altitudeKm, flightAsDay, stageFor, withFlightDay } from '../engine/flight';
+import { flightAsDay, flightPath, PLANETS, TOP_LEVEL, withFlightDay, type FlightStep } from '../engine/flight';
 import { DODGE_POINTS, QUESTIONS_PER_GAME } from '../engine/games';
 import { gameTotal } from '../engine/progress';
 import { tierFor } from '../engine/score';
@@ -29,19 +41,22 @@ export function FlightScreen({ run, setRun, onExit, onFinish }: Props) {
   if (!r.q) return null;
 
   const total = gameTotal(r.gp);
-  const km = altitudeKm(total);
+  const path = flightPath(r.gp.attempts.map((a) => a.points));
+  const step = r.attempt ? path.steps.at(-1) : undefined;
+  const planet = PLANETS[path.level];
   const dodged = r.attempt ? r.attempt.points >= DODGE_POINTS : false;
   const phase: ScenePhase = r.attempt ? (dodged ? 'dodge' : 'hit') : r.live ? 'approach' : 'cruise';
   const approach = 1 - r.msLeft / (r.seconds * 1000);
-  const stage = stageFor(km);
-  const outcome = r.attempt ? (dodged ? 'Dodged it!' : r.attempt.timedOut ? 'The comet hit.' : 'Hit by the comet.') : undefined;
+  const outcome = step ? outcomeText(step, dodged, r.attempt?.timedOut ?? false) : undefined;
 
   return (
     <div className="flight">
       <SpaceScene
         phase={phase}
         approach={approach}
-        altitudeKm={km}
+        level={path.level}
+        move={step?.move}
+        discovered={step?.discovered}
         dodgeSide={r.current % 2 === 0 ? 'left' : 'right'}
         cometKey={r.q.id}
         cometLabel={r.q.category}
@@ -60,9 +75,15 @@ export function FlightScreen({ run, setRun, onExit, onFinish }: Props) {
           <span className="hud-score mono">{total}</span>
         </div>
         <div className="altimeter">
-          <span className="alt-label">Altitude</span>
-          <strong className="mono">{km.toLocaleString('en-US')} km</strong>
-          <span className="alt-stage">{stage}</span>
+          <span className="alt-label">
+            Planet {path.level} of {TOP_LEVEL}
+          </span>
+          <strong>
+            {planet.icon} {planet.name}
+          </strong>
+          <span className="alt-stage">
+            {path.found.length ? `Found: ${path.found.map((p) => p.icon).join(' ')}` : 'No planets yet'}
+          </span>
         </div>
       </SpaceScene>
 

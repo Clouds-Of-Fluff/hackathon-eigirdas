@@ -2,7 +2,7 @@
 // picked from the built-in set when Claude is not available.
 
 import { hashString, shuffle, shuffleOptions } from './daily';
-import { GAMES, MAX_GAME_POINTS, MOON_KM, QUESTIONS_PER_GAME } from './games';
+import { DODGE_POINTS, GAMES, QUESTIONS_PER_GAME } from './games';
 import { gameProgress } from './progress';
 import { mulberry32 } from './rng';
 import { CATEGORIES, type Category, type DayProgress, type FlightRun, type Question } from './types';
@@ -100,30 +100,75 @@ export function withFlightDay(run: FlightRun, day: DayProgress): FlightRun {
   return { ...run, progress: gameProgress(day, 'flight') };
 }
 
-/** Altitude in km for a flight score; a perfect flight reaches the Moon. */
-export function altitudeKm(points: number): number {
-  const frac = Math.min(1, Math.max(0, points / MAX_GAME_POINTS));
-  // Steep curve: early answers climb through the sky, the last ones cross deep space to the Moon.
-  return Math.round(frac ** 4 * MOON_KM * 10) / 10;
+export interface Planet {
+  id: string;
+  name: string;
+  icon: string;
+  blurb: string;
 }
 
-/** Where the rocket is, by altitude (km). */
-export const FLIGHT_STAGES: { km: number; label: string }[] = [
-  { km: 0, label: 'Launch pad' },
-  { km: 0.1, label: 'Clouds' },
-  { km: 12, label: 'Stratosphere' },
-  { km: 100, label: 'Kármán line' },
-  { km: 160, label: 'Low orbit' },
-  { km: 2_000, label: 'High orbit' },
-  { km: 35_786, label: 'Geostationary orbit' },
-  { km: 100_000, label: 'Deep space' },
-  { km: MOON_KM, label: 'The Moon' },
+/** Level 0 is Earth; every good call flies on to the next planet. Seven questions, seven planets. */
+export const PLANETS: Planet[] = [
+  { id: 'earth', name: 'Earth', icon: '🌍', blurb: 'Home. Every startup starts here.' },
+  { id: 'moon', name: 'The Moon', icon: '🌕', blurb: 'First stop: grey, quiet and full of craters.' },
+  { id: 'mars', name: 'Mars', icon: '🔴', blurb: 'The red planet. Dusty, cold and worth the trip.' },
+  { id: 'jupiter', name: 'Jupiter', icon: '🟠', blurb: 'A giant of storms, with a red spot bigger than Earth.' },
+  { id: 'saturn', name: 'Saturn', icon: '🪐', blurb: 'Rings of ice and rock, wider than any planet.' },
+  { id: 'neptune', name: 'Neptune', icon: '🔵', blurb: 'Deep blue, with the fastest winds in the solar system.' },
+  { id: 'crystallis', name: 'Crystallis', icon: '💎', blurb: 'Beyond the solar system: a world of glowing crystal.' },
+  { id: 'nova', name: 'Nova Prime', icon: '✨', blurb: 'The legend: a ringed rainbow world circling twin suns.' },
 ];
 
-export function stageFor(km: number): string {
-  let label = FLIGHT_STAGES[0].label;
-  for (const s of FLIGHT_STAGES) if (km >= s.km) label = s.label;
-  return label;
+export const TOP_LEVEL = PLANETS.length - 1;
+
+/** What one answer did to the rocket. */
+export type Move = 'up' | 'down' | 'crash' | 'stay';
+
+export interface FlightStep {
+  move: Move;
+  level: number;
+  /** True the first time this planet is reached. */
+  discovered: boolean;
+}
+
+export interface FlightPath {
+  steps: FlightStep[];
+  level: number;
+  best: number;
+  /** Planets reached, in the order they were first reached (Earth not included). */
+  found: Planet[];
+}
+
+/**
+ * Replay a flight's answers. A good call (DODGE_POINTS or more) flies up one planet.
+ * A miss drops one planet; a second miss in a row crashes the rocket back to Earth.
+ */
+export function flightPath(points: number[]): FlightPath {
+  let level = 0;
+  let misses = 0;
+  let best = 0;
+  const steps: FlightStep[] = [];
+  for (const p of points) {
+    let move: Move;
+    if (p >= DODGE_POINTS) {
+      misses = 0;
+      move = level < TOP_LEVEL ? 'up' : 'stay';
+      level = Math.min(TOP_LEVEL, level + 1);
+    } else {
+      misses += 1;
+      if (misses >= 2) {
+        move = 'crash';
+        level = 0;
+      } else {
+        move = level > 0 ? 'down' : 'stay';
+        level = Math.max(0, level - 1);
+      }
+    }
+    const discovered = level > best;
+    best = Math.max(best, level);
+    steps.push({ move, level, discovered });
+  }
+  return { steps, level, best, found: PLANETS.slice(1, best + 1) };
 }
 
 export const FLIGHT = GAMES.flight;

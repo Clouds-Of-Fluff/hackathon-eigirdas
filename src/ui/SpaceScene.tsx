@@ -1,8 +1,8 @@
-// The flight scene: a rocket climbing through the sky while a comet comes at it.
+// The flight scene: a rocket hopping from planet to planet while a comet comes at it.
 // Pure CSS and SVG, no canvas. The parent drives it with `phase` and `approach`.
 
 import type { ReactNode } from 'react';
-import { MOON_KM } from '../engine/games';
+import { PLANETS, type Move, type Planet } from '../engine/flight';
 
 export type ScenePhase = 'pad' | 'cruise' | 'approach' | 'dodge' | 'hit';
 
@@ -10,7 +10,12 @@ interface Props {
   phase: ScenePhase;
   /** 0 = comet just appeared at the top, 1 = comet reaches the rocket (time's up). */
   approach: number;
-  altitudeKm: number;
+  /** Index into PLANETS: 0 is Earth. */
+  level: number;
+  /** What the last answer did; drives the fly-up, fall and crash animations. */
+  move?: Move;
+  /** The planet was reached for the first time. */
+  discovered?: boolean;
   /** Which way the rocket swerves when it dodges. */
   dodgeSide: 'left' | 'right';
   /** Changes for every comet so its animation restarts. */
@@ -68,11 +73,44 @@ function Comet() {
   );
 }
 
-export function SpaceScene({ phase, approach, altitudeKm, dodgeSide, cometKey, cometLabel, children }: Props) {
-  const frac = Math.min(1, altitudeKm / MOON_KM);
-  // The sky darkens from blue to black as you climb; the Moon grows as you get closer.
-  const skyFade = Math.min(1, altitudeKm / 120);
-  const moonSize = 40 + Math.sqrt(frac) * 220;
+/** A planet drawn with CSS gradients; each one has its own look in styles.css. */
+function PlanetBody({ planet, move }: { planet: Planet; move?: Move }) {
+  return (
+    <div className={`planet planet-${planet.id}${move ? ` planet-in-${move}` : ''}`}>
+      <div className="planet-ball" />
+      {(planet.id === 'saturn' || planet.id === 'nova') && <div className="planet-ring" />}
+      {planet.id === 'nova' && (
+        <>
+          <span className="twin-sun sun-a" />
+          <span className="twin-sun sun-b" />
+        </>
+      )}
+      {planet.id === 'crystallis' && (
+        <>
+          <span className="sparkle s1" />
+          <span className="sparkle s2" />
+          <span className="sparkle s3" />
+        </>
+      )}
+    </div>
+  );
+}
+
+export function SpaceScene({ phase, approach, level, move, discovered, dodgeSide, cometKey, cometLabel, children }: Props) {
+  const planet = PLANETS[level];
+  const onEarth = level === 0;
+  const revealed = phase === 'dodge' || phase === 'hit';
+  const banner = !revealed
+    ? null
+    : move === 'crash'
+      ? { cls: 'banner-crash', text: 'Crashed back to Earth 💥' }
+      : move === 'up' && discovered
+        ? { cls: 'banner-new', text: `New planet: ${planet.icon} ${planet.name}` }
+        : move === 'up'
+          ? { cls: 'banner-back', text: `Back to ${planet.name}` }
+          : move === 'down'
+            ? { cls: 'banner-down', text: `Fell back to ${planet.name}` }
+            : null;
   const showComet = phase === 'approach' || phase === 'dodge' || phase === 'hit';
   const a = Math.max(0, Math.min(1, approach));
   // Comet travels from top right toward the rocket.
@@ -85,17 +123,23 @@ export function SpaceScene({ phase, approach, altitudeKm, dodgeSide, cometKey, c
 
   return (
     <div
-      className={`scene phase-${phase}`}
-      style={{ ['--sky-fade' as string]: skyFade }}
+      className={`scene phase-${phase}${move && revealed ? ` move-${move}` : ''}`}
+      style={{ ['--sky-fade' as string]: onEarth ? 0 : 1 }}
       role="img"
-      aria-label={`Rocket at ${altitudeKm.toLocaleString('en-US')} km`}
+      aria-label={phase === 'pad' ? 'Rocket on the launch pad' : `Rocket near ${planet.name}`}
     >
       <div className="sky" />
       <div className="stars stars-far" />
       <div className="stars stars-near" />
-      {altitudeKm < 60 && <div className="clouds" />}
-      <div className="moon" style={{ width: moonSize, height: moonSize, opacity: 0.25 + frac * 0.75 }} />
-      {phase === 'pad' && <div className="ground" />}
+      {onEarth && <div className="clouds" />}
+      {phase === 'pad' ? <div className="ground" /> : onEarth ? <div className="earth" key="earth" /> : (
+        <PlanetBody key={planet.id} planet={planet} move={revealed ? move : undefined} />
+      )}
+      {banner && (
+        <div className={`planet-banner ${banner.cls}`} key={`${cometKey}-${banner.cls}`}>
+          {banner.text}
+        </div>
+      )}
 
       {showComet && (
         <div key={cometKey} className={`comet comet-${phase}`} style={cometStyle}>
@@ -104,7 +148,10 @@ export function SpaceScene({ phase, approach, altitudeKm, dodgeSide, cometKey, c
         </div>
       )}
 
-      <div className={`rocket rocket-${phase} dodge-${dodgeSide}`} key={`r-${cometKey}-${phase}`}>
+      <div
+        className={`rocket rocket-${phase} dodge-${dodgeSide}${phase === 'hit' && move === 'crash' ? ' rocket-crash' : ''}`}
+        key={`r-${cometKey}-${phase}`}
+      >
         <Rocket />
         {phase === 'hit' && <div className="boom" />}
       </div>
