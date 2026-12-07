@@ -48,12 +48,12 @@
   {
     "id": "get-cost-quotes",
     "title": "Get 3 real quotes for your fixed costs",
-    "description": "Ask for real quotes for rent, tools, salaries and services instead of guessing.",
+    "description": "Ask for real quotes for rent, tools and services (not salaries) instead of guessing.",
     "targets": [
       {
         "assumptionId": "monthlyFixedCosts",
         "toLevel": 2,
-        "prompt": "Total monthly fixed costs from the quotes (€)"
+        "prompt": "Total monthly costs from the quotes, without salaries (€)"
       }
     ]
   },

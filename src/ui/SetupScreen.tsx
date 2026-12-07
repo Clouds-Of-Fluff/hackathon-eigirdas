@@ -1,11 +1,14 @@
 // The character sheet: the founder's startup and their beliefs about it.
 
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { drawPortrait } from '../world/render';
-import { ASSUMPTION_DEFS, makeAssumptions } from '../engine/assumptions';
+import { ASSUMPTION_DEFS, benchmarksFor, benchmarkWarnings, makeAssumptions } from '../engine/assumptions';
+import { COUNTRY_CODES, countryInfo, type LiveInflation } from '../engine/countries';
+import { businessType } from '../engine/model';
+import { fetchLatestInflation } from '../liveData';
 import { newGame } from '../engine/game';
 import { randomSeed } from '../engine/rng';
-import type { AssumptionId, GameState } from '../engine/types';
+import type { AssumptionId, BusinessType, GameState } from '../engine/types';
 import { ASSUMPTION_IDS } from '../engine/types';
 
 interface Props {
@@ -20,6 +23,11 @@ export function SetupScreen({ onStart }: Props) {
   const [startupName, setStartupName] = useState('My Startup');
   const [idea, setIdea] = useState('');
   const [startingCash, setStartingCash] = useState('50000');
+  const [type, setType] = useState<BusinessType>('b2c-subscription');
+  const [country, setCountry] = useState('LT');
+  const [live, setLive] = useState<Record<string, LiveInflation | null | 'loading'>>({});
+  const [teamSize, setTeamSize] = useState('2');
+  const [costPerPerson, setCostPerPerson] = useState('2500');
   const [competitors, setCompetitors] = useState('BigCo, CheapApp');
   const [values, setValues] = useState(initialValues);
   const [minRunway, setMinRunway] = useState('3');
@@ -28,10 +36,33 @@ export function SetupScreen({ onStart }: Props) {
   const [seed, setSeed] = useState(() => String(randomSeed()));
   const [error, setError] = useState('');
 
+  // Ask Eurostat for this month's inflation; fall back to the saved figure.
+  useEffect(() => {
+    if (live[country] !== undefined) return;
+    const ctl = new AbortController();
+    setLive((l) => ({ ...l, [country]: 'loading' }));
+    fetchLatestInflation(country, ctl.signal).then((v) => setLive((l) => ({ ...l, [country]: v })));
+    return () => ctl.abort();
+  }, [country]);
+  const liveNow = live[country];
+  const info = countryInfo(country, liveNow && liveNow !== 'loading' ? liveNow : null);
+
+  const warnings = useMemo(() => {
+    const believed = Object.fromEntries(ASSUMPTION_IDS.map((id) => [id, Number(values[id])]));
+    return benchmarkWarnings(makeAssumptions(believed, type));
+  }, [values, type]);
+
+  const useTypical = () => {
+    const bm = benchmarksFor(type);
+    const next = { ...values };
+    for (const id of ASSUMPTION_IDS) if (bm[id]) next[id] = String(bm[id]!.typical);
+    setValues(next);
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const n = (s: string) => Number(s);
-    const numbers = [startingCash, minRunway, minCustomers, byMonth, seed, ...Object.values(values)];
+    const numbers = [startingCash, teamSize, costPerPerson, minRunway, minCustomers, byMonth, seed, ...Object.values(values)];
     if (numbers.some((s) => s.trim() === '' || !Number.isFinite(n(s)) || n(s) < 0)) {
       setError('All numbers must be filled in and zero or more.');
       return;
@@ -45,10 +76,14 @@ export function SetupScreen({ onStart }: Props) {
       newGame({
         startupName: startupName.trim() || 'My Startup',
         idea: idea.trim(),
+        businessType: type,
+        country: info,
+        startCalendarMonth: new Date().getMonth(),
+        team: { size: Math.max(1, Math.round(n(teamSize))), costPerPerson: n(costPerPerson) },
         startingCash: n(startingCash),
         competitors: competitors.split(',').map((c) => c.trim()).filter(Boolean),
         killSwitch: { minRunwayMonths: n(minRunway), minPayingCustomers: n(minCustomers), byMonth: n(byMonth) },
-        assumptions: makeAssumptions(believed),
+        assumptions: makeAssumptions(believed, type),
         seed: Math.floor(n(seed)) >>> 0,
       }),
     );
@@ -86,6 +121,39 @@ export function SetupScreen({ onStart }: Props) {
       </fieldset>
 
       <fieldset>
+        <legend>Your real world</legend>
+        <label>
+          What kind of business?
+          <select value={type} onChange={(e) => setType(e.target.value as BusinessType)}>
+            <option value="b2c-subscription">{businessType('b2c-subscription').label}</option>
+            <option value="b2b-saas">{businessType('b2b-saas').label}</option>
+          </select>
+        </label>
+        <label>
+          Country
+          <select value={country} onChange={(e) => setCountry(e.target.value)}>
+            {COUNTRY_CODES.map((c) => (
+              <option key={c} value={c}>{countryInfo(c).name}</option>
+            ))}
+          </select>
+        </label>
+        <p className="small muted">
+          Inflation {liveNow === 'loading' ? '…' : `${(info.inflationAnnual * 100).toFixed(1)}%`} ({liveNow === 'loading' ? 'asking Eurostat' : info.inflationSource})
+          {' · '}VAT {(info.vatRate * 100).toFixed(1)}%
+          {businessType(type).pricesIncludeVat ? ' (comes out of your price)' : ' (added on top for businesses)'}
+          {businessType(type).useRetailSeasonality ? ' · seasons from Eurostat retail sales' : ' · invoices paid ~2 months late'}
+        </p>
+        <label>
+          People on the team (founders included)
+          <input type="number" min="1" value={teamSize} onChange={(e) => setTeamSize(e.target.value)} />
+        </label>
+        <label>
+          Cost per person per month, salary and taxes (€)
+          <input type="number" min="0" value={costPerPerson} onChange={(e) => setCostPerPerson(e.target.value)} />
+        </label>
+      </fieldset>
+
+      <fieldset>
         <legend>Your beliefs (all start as gut feeling, deep in the fog)</legend>
         <div className="grid">
         {ASSUMPTION_IDS.map((id) => (
@@ -101,6 +169,16 @@ export function SetupScreen({ onStart }: Props) {
           </label>
         ))}
         </div>
+        {warnings.length > 0 && (
+          <div className="warnings small">
+            <p><strong>⚠ Reality check</strong></p>
+            <ul>
+              {warnings.map((w) => <li key={w.id}>{w.text}</li>)}
+            </ul>
+            <p className="muted">You can keep your guess. The fog will lean toward reality until you prove it.</p>
+          </div>
+        )}
+        <button type="button" onClick={useTypical}>Use typical values for this kind of business</button>
       </fieldset>
 
       <fieldset>

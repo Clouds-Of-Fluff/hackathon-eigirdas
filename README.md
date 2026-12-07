@@ -104,7 +104,8 @@ What things mean in the world:
    cash runs out.
 5. **Quests.** Do something in real life, enter what you observed, and the
    assumption's evidence level goes up. Its range narrows (and centres on your
-   observed number), so the forecast tightens. Self-reported for now.
+   observed number), so the forecast tightens. Typed-in numbers reach "Tested"
+   (level 2) at most; level 3 needs verified data (stub, see below).
 6. **Game over** when cash drops below zero.
 
 The same seed always gives the same hidden world, the same events and the same
@@ -113,15 +114,45 @@ forecast (see "Advanced" on the setup screen).
 ### Monthly step
 
 ```
-newCustomers = visitors * conversionRate * demandMultiplier
+newCustomers = visitors * conversionRate * demandMultiplier * season[month] * teamBoost
 churned      = customers * (monthlyChurn + churnDelta)
 customers    = customers + newCustomers - churned
-revenue      = customers * price * priceMultiplier
-burn         = (fixedCosts + newCustomers * costPerNewCustomer) * costMultiplier
-cash         = cash + revenue - burn
+revenue      = customers * price * priceMultiplier / (1 + VAT)       # VAT only for B2C
+costIndex    = costIndex * (1 + monthly inflation)
+burn         = ((otherCosts + team * costPerPerson) * costIndex
+                + newCustomers * costPerNewCustomer) * costMultiplier
+cash         = cash + revenue paid this month - burn                 # B2B: paid 2 months late
 ```
 
-Then active event effects tick down by one month.
+Then active event effects tick down by one month. With `NEUTRAL_CONTEXT`
+(`src/engine/model.ts`) every real-world part is off and it is the plain formula.
+
+## Real-world data
+
+| What | Used for | Source |
+|------|----------|--------|
+| Conversion, churn, cost per customer ranges per business type | Warnings at setup; guesses with little evidence are pulled toward the typical value (`fogAnchor`) | Unbounce, ChartMogul, Userpilot, Recurly via HockeyStack, Lenny's Newsletter, First Page Sage (links in `src/data/benchmarks.json`) |
+| Inflation, live | Costs grow every month | Eurostat `prc_hicp_minr`, fetched in the browser at setup; saved copy as fallback |
+| Inflation history 1997-2025 | Odds of the "Inflation takes off" card (how often inflation rose above 5% after a calm year) | Eurostat `prc_hicp_manr` |
+| Retail sales by month | B2C seasonality | Eurostat `sts_trtu_m` (2012-2025 without 2020-21) |
+| VAT rates | Taken out of B2C prices | Stripe, Tax Foundation |
+| Late B2B payment (~2 months) | Revenue arrives later | Atradius, Intrum |
+| Seed dilution 19.5% | Fundraising | Carta |
+| Funding downturns, real examples | Event cards show "Based on data", "Real example" or "Game assumption" | Crunchbase, CNBC, AWS, European Commission |
+| 82% / 45% survive 1 / 5 years | Context on the game-over screen | Eurostat business demography |
+
+Refresh country data with `node scripts/fetch-eurostat.mjs` (writes
+`src/data/countries.json`).
+
+**Not from data (game assumptions, all in `MODEL_CONFIG`):** how strongly guesses
+are pulled toward benchmarks, +10% growth per hire, a raise takes 4 months and
+asks for 18 months of costs, the odds a raise closes (25% + up to 55% with
+revenue), and the odds and size of cards marked "Game assumption". USD
+benchmarks are used as EUR.
+
+**Calibration test** (`src/engine/realworld.test.ts`): over 300 simulated
+startups, the real 12-month cash lands inside the forecast's P10-P90 band about
+80% of the time, as it should.
 
 ### Fog ranges
 
@@ -202,6 +233,9 @@ evidence never goes down. Rates are entered as decimals (0.05 for 5%).
 
 - **Team mode**: the "Team decision" button in the event card is disabled. Later
   it will collect silent votes from co-founders before revealing them.
+- **Verified data**: `src/engine/dataSources.ts` lists Stripe, Google Analytics
+  and open banking as future sources. `applyVerified` is the only way to reach
+  evidence level 3. Nothing is connected yet.
 - **AI-generated events**: `src/engine/aiEvents.ts` defines an `EventGenerator`
   interface and a stub that returns no cards. No API calls.
 

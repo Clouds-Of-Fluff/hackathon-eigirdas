@@ -72,3 +72,16 @@ table.fog td { padding: 3px 6px; border-bottom: 1.5px dashed #d0d0d6; }
   .setup .grid { grid-template-columns: 1fr; }
   .world-buttons { top: auto; bottom: 46px; }
 }
+
+/* ---- real-world data ---- */
+.basis { border-left: 3px solid #ccc; padding-left: 0.6em; }
+.basis a { color: inherit; }
+.basis-kind { font-weight: bold; white-space: nowrap; }
+.basis-kind.data { color: #1a7f37; }
+.basis-kind.example { color: #0b5cad; }
+.basis-kind.assumption { color: #8a6d00; }
+.warnings { border: 2px dashed #c98a00; border-radius: 8px; padding: 0.4em 0.8em; margin: 0.6em 0; background: #fffaf0; }
+.warnings ul { margin: 0.2em 0; padding-left: 1.2em; }
+.team-row { align-items: center; gap: 0.6em; }
+.team-row button { min-width: 2.2em; }
+table.fog a { font-size: 0.8em; margin-left: 0.15em; color: inherit; }

@@ -4,6 +4,10 @@ import { useState, type FormEvent, type ReactNode } from 'react';
 import { renderText } from '../engine/events';
 import { fogRange } from '../engine/fog';
 import { runwayMonths } from '../engine/rules';
+import { raiseChance, raiseOffer } from '../engine/game';
+import { businessType, MODEL_CONFIG } from '../engine/model';
+import { inflationHistoryText } from '../engine/countries';
+import { DATA_SOURCES } from '../engine/dataSources';
 import type { AssumptionId, EventCard, ForecastResult, GameState, Quest } from '../engine/types';
 import { ASSUMPTION_IDS } from '../engine/types';
 import { zoneFor } from '../world/map';
@@ -29,15 +33,19 @@ function Box({ children, wide, label }: { children: ReactNode; wide?: boolean; l
 
 // ---- events ---------------------------------------------------------------
 
+const BASIS_LABEL = { data: 'Based on data', example: 'Real example', assumption: 'Game assumption' } as const;
+
 export function EventDialog({
   card,
   startup,
   competitor,
+  country,
   onChoose,
 }: {
   card: EventCard;
   startup: string;
   competitor: string;
+  country: string;
   onChoose: (choiceId: string) => void;
 }) {
   return (
@@ -46,10 +54,23 @@ export function EventDialog({
         {CATEGORY_ICON[card.category]} {card.category}
       </p>
       <h2>{card.title}</h2>
-      <p>{renderText(card.description, { startup, competitor })}</p>
+      <p>{renderText(card.description, { startup, competitor, country })}</p>
       <p className="small">
         <strong>It hits you:</strong> {describeEffect(card.effects)}
       </p>
+      {card.basis && (
+        <p className="small basis">
+          <span className={`basis-kind ${card.basis.kind}`}>{BASIS_LABEL[card.basis.kind]}</span> {card.basis.note}
+          {card.basis.source && (
+            <>
+              {' '}
+              <a href={card.basis.source.url} target="_blank" rel="noreferrer">
+                {card.basis.source.name} ↗
+              </a>
+            </>
+          )}
+        </p>
+      )}
       <p className="speaker">What do you do?</p>
       <div className="choices">
         {card.choices.map((c, i) => (
@@ -154,13 +175,24 @@ export function OracleDialog({ game, forecast, onClose }: { game: GameState; for
     <Box wide label="The Oracle">
       <p className="speaker">“I have seen 500 futures for {game.setup.startupName}…”</p>
       <ForecastPanel game={game} forecast={forecast} />
+      <p className="small muted">Money from a raise that has not closed is not counted.</p>
       <h3>What the fog hides</h3>
       <table className="fog">
+        <thead>
+          <tr className="small muted">
+            <td>Zone</td>
+            <td>Assumption</td>
+            <td>Evidence</td>
+            <td>Could really be</td>
+            <td>Similar businesses</td>
+          </tr>
+        </thead>
         <tbody>
           {ASSUMPTION_IDS.map((id) => {
             const a = game.assumptions[id];
             const r = fogRange(a);
             const rate = a.maxValue === 1;
+            const b = a.benchmark;
             return (
               <tr key={id}>
                 <td>{zoneFor(id).name}</td>
@@ -168,15 +200,53 @@ export function OracleDialog({ game, forecast, onClose }: { game: GameState; for
                 <td>
                   {'●'.repeat(a.evidenceLevel)}
                   {'○'.repeat(3 - a.evidenceLevel)} {EVIDENCE_LABEL[a.evidenceLevel]}
+                  {a.verifiedBy && <span className="small muted"> ({a.verifiedBy})</span>}
                 </td>
                 <td>
                   {fmt(rate, r.min)} – {fmt(rate, r.max)}
+                </td>
+                <td title={b?.note}>
+                  {b ? (
+                    <>
+                      {fmt(rate, b.low)} – {fmt(rate, b.high)}{' '}
+                      {b.sources.map((src, i) => (
+                        <a key={src.url} href={src.url} target="_blank" rel="noreferrer" title={src.name}>
+                          [{i + 1}]
+                        </a>
+                      ))}
+                    </>
+                  ) : (
+                    <span className="muted">your input</span>
+                  )}
                 </td>
               </tr>
             );
           })}
         </tbody>
       </table>
+      <p className="small muted">
+        Guesses with little evidence are pulled toward what similar businesses really see. Founders are usually
+        optimistic.
+      </p>
+      <h3>Your world: {game.setup.country.name}</h3>
+      <ul className="small">
+        <li>
+          Inflation {num(game.setup.country.inflationAnnual * 100, 1)}% a year ({game.setup.country.inflationSource}).
+          Your costs grow with it. {inflationHistoryText(game.setup.country.code)}.
+        </li>
+        {businessType(game.setup.businessType).pricesIncludeVat ? (
+          <li>VAT {num(game.setup.country.vatRate * 100, 1)}% is taken out of what consumers pay you.</li>
+        ) : (
+          <li>Business customers pay invoices about {businessType(game.setup.businessType).receivablesDelayMonths} months after you earn the money (Atradius, Intrum).</li>
+        )}
+        {businessType(game.setup.businessType).useRetailSeasonality && (
+          <li>Demand follows the retail calendar in {game.setup.country.name} (Eurostat retail sales).</li>
+        )}
+      </ul>
+      <p className="small muted">
+        Numbers you type in count as “Tested” at most. “Paying data” needs proof from a connected system (
+        {DATA_SOURCES.map((d) => d.name).join(', ')}): coming soon.
+      </p>
       <p className="speaker">“Clear the fog and I will see more clearly.”</p>
       <button onClick={onClose} autoFocus>Thank you, Oracle</button>
     </Box>
@@ -185,9 +255,21 @@ export function OracleDialog({ game, forecast, onClose }: { game: GameState; for
 
 // ---- HQ: the numbers ------------------------------------------------------
 
-export function HqDialog({ game, onClose }: { game: GameState; onClose: () => void }) {
+export function HqDialog({
+  game,
+  onClose,
+  onTeam,
+  onRaise,
+}: {
+  game: GameState;
+  onClose: () => void;
+  onTeam: (size: number) => void;
+  onRaise: () => void;
+}) {
   const s = game.state;
   const runway = runwayMonths(s);
+  const offer = raiseOffer(game);
+  const owed = s.receivables.reduce((a, b) => a + b, 0);
   return (
     <Box label="HQ">
       <h2>{game.setup.startupName} HQ</h2>
@@ -199,7 +281,41 @@ export function HqDialog({ game, onClose }: { game: GameState; onClose: () => vo
         <div><dt>Burn / month</dt><dd>{money(s.monthlyBurn)}</dd></div>
         <div><dt>Runway</dt><dd>{s.month === 0 ? '—' : runway > 99 ? '99+ months' : `${num(runway, 1)} months`}</dd></div>
         <div><dt>Month</dt><dd>{s.month}</dd></div>
+        <div><dt>You own</dt><dd>{num(s.ownership * 100, 1)}%</dd></div>
+        {owed > 0 && <div><dt>Invoices not paid yet</dt><dd>{money(owed)}</dd></div>}
       </dl>
+      <h3>Team</h3>
+      <div className="row team-row">
+        <button onClick={() => onTeam(s.teamSize - 1)} disabled={s.teamSize <= 1} title="Let one person go">−</button>
+        <span>
+          {s.teamSize} {s.teamSize === 1 ? 'person' : 'people'} × {money(game.setup.team.costPerPerson)} ={' '}
+          {money(s.teamSize * game.setup.team.costPerPerson * s.costIndex)}/month
+        </span>
+        <button onClick={() => onTeam(s.teamSize + 1)} title="Hire one person">+</button>
+      </div>
+      <p className="small muted">
+        Each hire beyond your starting team adds about {Math.round(MODEL_CONFIG.demandPerExtraPerson * 100)}% growth
+        (game assumption). Salaries rise with inflation.
+      </p>
+      <h3>Fundraising</h3>
+      {s.raise ? (
+        <p className="small">
+          Pitching investors for {money(s.raise.amount)} ({Math.round(s.raise.dilution * 100)}% of the company).{' '}
+          {s.raise.monthsLeft} month{s.raise.monthsLeft === 1 ? '' : 's'} until they decide.
+        </p>
+      ) : (
+        <>
+          <p className="small">
+            Raise {money(offer.amount)} ({MODEL_CONFIG.raiseRunwayMonths} months of costs) for{' '}
+            {Math.round(offer.dilution * 100)}% of the company. Takes {offer.months} months. Chance it closes at your
+            current revenue: about {Math.round(raiseChance(s.monthlyRevenue) * 100)}%.
+          </p>
+          <button onClick={onRaise} disabled={game.status !== 'playing'}>Start raising</button>
+          <p className="small muted">
+            Dilution: Carta median for seed rounds (19.5%). Timing and odds are game assumptions.
+          </p>
+        </>
+      )}
       {s.activeEffects.length > 0 && (
         <>
           <h3>Still affecting you</h3>
@@ -224,6 +340,13 @@ export function HqDialog({ game, onClose }: { game: GameState; onClose: () => vo
               {e.kind === 'event' && <>{CATEGORY_ICON[e.category]} {e.title} → {e.choiceLabel}</>}
               {e.kind === 'quest' && <>✓ {e.title}</>}
               {e.kind === 'killSwitch' && <>⏸ Kill switch → {e.decision}: “{e.reason}”</>}
+              {e.kind === 'team' && <>👥 Team {e.from} → {e.to}</>}
+              {e.kind === 'raise' && (
+                <>
+                  💰 Raise {money(e.amount)} {e.outcome}
+                  {e.reason ? `: ${e.reason}` : ''}
+                </>
+              )}
             </li>
           ))}
         </ul>

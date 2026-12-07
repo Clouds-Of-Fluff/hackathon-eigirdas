@@ -2,7 +2,7 @@
 
 import type { GameState } from './engine/types';
 
-const KEY = 'runway.game.v1';
+const KEY = 'runway.game.v2';
 
 export function loadGame(): GameState | null {
   try {

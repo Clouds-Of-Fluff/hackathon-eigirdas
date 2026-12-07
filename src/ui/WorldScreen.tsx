@@ -12,6 +12,8 @@ import {
   decideKillSwitch,
   gameForecast,
   resolveEvent,
+  setTeamSize,
+  startRaise,
 } from '../engine/game';
 import { runwayMonths } from '../engine/rules';
 import type { GameState } from '../engine/types';
@@ -136,7 +138,13 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
 
   const nextMonth = () => {
     sim.current.monthTimer = 0;
-    commit(advanceMonth(gameRef.current, EVENT_CARDS));
+    const before = gameRef.current;
+    const next = advanceMonth(before, EVENT_CARDS);
+    for (const e of next.log.slice(before.log.length)) {
+      if (e.kind === 'raise' && e.outcome === 'closed') say(`Round closed! +€${e.amount.toLocaleString('en-US')} for ${Math.round(e.dilution * 100)}% of the company.`, 5);
+      if (e.kind === 'raise' && e.outcome === 'failed') say(e.reason ?? 'The round fell through.', 5);
+    }
+    commit(next);
   };
 
   const interact = (it: Interactable) => {
@@ -383,6 +391,7 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
           card={pendingCard}
           startup={game.setup.startupName}
           competitor={competitor}
+          country={game.setup.country.name}
           onChoose={(choiceId) => {
             const next = resolveEvent(game, EVENT_CARDS, choiceId);
             const entry = next.log.at(-1);
@@ -410,7 +419,17 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
         />
       )}
       {dialog?.kind === 'oracle' && <OracleDialog game={game} forecast={forecast} onClose={() => setDialog(null)} />}
-      {dialog?.kind === 'hq' && <HqDialog game={game} onClose={() => setDialog(null)} />}
+      {dialog?.kind === 'hq' && (
+        <HqDialog
+          game={game}
+          onClose={() => setDialog(null)}
+          onTeam={(size) => commit(setTeamSize(game, size))}
+          onRaise={() => {
+            commit(startRaise(game));
+            say('You start pitching investors. It takes a few months.', 4);
+          }}
+        />
+      )}
       {dialog?.kind === 'killswitch' && (
         <KillSwitchDialog
           triggers={game.killSwitch.triggers}

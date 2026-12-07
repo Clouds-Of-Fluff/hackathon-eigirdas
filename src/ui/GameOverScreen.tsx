@@ -3,7 +3,8 @@
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { stillFogged, worstEvents } from '../engine/game';
 import type { GameState } from '../engine/types';
-import { CATEGORY_ICON, EVIDENCE_LABEL, money } from './format';
+import { CATEGORY_ICON, EVIDENCE_LABEL, money, num } from './format';
+import benchmarks from '../data/benchmarks.json';
 
 interface Props {
   game: GameState;
@@ -26,6 +27,12 @@ export function GameOverScreen({ game, onRestart }: Props) {
       <h1>🪦 Out of cash</h1>
       <p className="headline">
         {game.setup.startupName} ran out of money in month {game.state.month}.
+        {game.state.ownership < 1 && <> You owned {num(game.state.ownership * 100, 1)}% of it.</>}
+      </p>
+      <p className="small muted">
+        For scale: {Math.round(benchmarks.survival.oneYear * 100)}% of new EU businesses survive their first year and{' '}
+        {Math.round(benchmarks.survival.fiveYear * 100)}% survive five (all firms, not only startups).{' '}
+        <a href={benchmarks.survival.sources[1].url} target="_blank" rel="noreferrer">Eurostat ↗</a>
       </p>
 
       <section>
