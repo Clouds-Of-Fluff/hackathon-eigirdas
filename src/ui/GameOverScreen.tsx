@@ -2,6 +2,7 @@
 
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { stillFogged, worstEvents } from '../engine/game';
+import { explainFailure } from '../engine/explain';
 import type { GameState } from '../engine/types';
 import { CATEGORY_ICON, EVIDENCE_LABEL, money, num } from './format';
 import benchmarks from '../data/benchmarks.json';
@@ -15,6 +16,10 @@ export function GameOverScreen({ game, onRestart }: Props) {
   const worst = worstEvents(game);
   const fogged = stillFogged(game);
   const decisions = game.log.filter((e) => e.kind === 'killSwitch');
+  const why = explainFailure(game);
+  const spent = why.money.team + why.money.other + why.money.acquisition;
+  const share = (x: number) => (spent > 0 ? Math.round((x / spent) * 100) : 0);
+  const losses = why.reasons.filter((r) => r.amount < 0);
   const months = Math.max(game.history.length, game.plannedPath.length);
   const rows = Array.from({ length: months }, (_, m) => ({
     month: m,
@@ -34,6 +39,57 @@ export function GameOverScreen({ game, onRestart }: Props) {
         {Math.round(benchmarks.survival.fiveYear * 100)}% survive five (all firms, not only startups).{' '}
         <a href={benchmarks.survival.sources[1].url} target="_blank" rel="noreferrer">Eurostat ↗</a>
       </p>
+
+      <section className="why">
+        <h2>Why you ran out of cash</h2>
+        <p>
+          By month {why.month} your plan said you would have <strong>{money(why.planCash)}</strong>. You had{' '}
+          <strong>{money(why.actualCash)}</strong>. In the last month you spent {money(why.money.lastBurn)} and only{' '}
+          {money(why.money.lastCashIn)} came in
+          {why.money.breakEvenCustomers !== null && (
+            <>
+              . To cover your team and running costs you needed about{' '}
+              <strong>{why.money.breakEvenCustomers.toLocaleString('en-US')} paying customers</strong>; you had{' '}
+              {Math.floor(why.money.customers).toLocaleString('en-US')}
+            </>
+          )}
+          .
+        </p>
+        {losses.length > 0 && (
+          <>
+            <h3>What cost you the most, compared with your plan</h3>
+            <ol className="reasons">
+              {why.reasons.map((r) => (
+                <li key={r.id} className={r.amount < 0 ? 'bad' : 'good'}>
+                  <strong>{r.title}</strong> <span className="amount">{r.amount > 0 ? '+' : ''}{money(r.amount)}</span>
+                  <br />
+                  <span className="small muted">{r.detail}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="small muted">
+              Each line is the cash you would have had by month {why.month} if only that one thing had differed from your
+              plan. They overlap, so they do not add up exactly.
+            </p>
+          </>
+        )}
+        <h3>Where the money went</h3>
+        <p className="small">
+          Team {money(why.money.team)} ({share(why.money.team)}%) · Other costs {money(why.money.other)} (
+          {share(why.money.other)}%) · Winning customers {money(why.money.acquisition)} ({share(why.money.acquisition)}%) ·
+          Money in from customers {money(why.money.cashIn)}
+        </p>
+        {(game.setup.struggles?.length || game.setup.problems) && (
+          <p className="small">
+            At the start you said your struggles were: {[...(game.setup.struggles ?? []), game.setup.problems].filter(Boolean).join('; ')}.{' '}
+            {why.topStruggle
+              ? why.sawItComing
+                ? `You saw it coming: “${why.topStruggle}” cost you the most.`
+                : `What cost you the most was something else: “${why.topStruggle}”.`
+              : ''}
+          </p>
+        )}
+      </section>
 
       <section>
         <h2>Your plan vs what actually happened</h2>
@@ -97,6 +153,8 @@ export function GameOverScreen({ game, onRestart }: Props) {
               {e.kind === 'event' && <>{e.title} → {e.choiceLabel}</>}
               {e.kind === 'quest' && <>✓ Quest: {e.title}</>}
               {e.kind === 'killSwitch' && <>⏸ Kill switch → {e.decision}: “{e.reason}”</>}
+              {e.kind === 'team' && <>👥 Team {e.from} → {e.to}</>}
+              {e.kind === 'raise' && <>💰 Raise {money(e.amount)} {e.outcome}{e.reason ? `: ${e.reason}` : ''}</>}
             </li>
           ))}
         </ul>

@@ -2,6 +2,7 @@
 // If the network fails, the game uses the figures saved in src/data/countries.json.
 
 import type { LiveInflation } from './engine/countries';
+import type { Competitor } from './engine/types';
 
 const API = 'https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/';
 
@@ -21,4 +22,26 @@ export async function fetchLatestInflation(code: string, signal?: AbortSignal): 
   } catch {
     return null;
   }
+}
+
+export interface CompetitorResult {
+  direct: Competitor[];
+  indirect: Competitor[];
+}
+
+/** Ask our server (/api/competitors, which uses Claude with web search) for competitors. */
+export async function findCompetitors(idea: string, country: string): Promise<CompetitorResult> {
+  let res: Response;
+  try {
+    res = await fetch('/api/competitors', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ idea, country }),
+    });
+  } catch {
+    throw new Error('Could not reach the competitor search.');
+  }
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body) throw new Error(body?.error ?? 'Competitor search is only available on the deployed site.');
+  return { direct: body.direct ?? [], indirect: body.indirect ?? [] };
 }

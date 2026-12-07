@@ -5,10 +5,11 @@ import { drawPortrait } from '../world/render';
 import { ASSUMPTION_DEFS, benchmarksFor, benchmarkWarnings, makeAssumptions } from '../engine/assumptions';
 import { COUNTRY_CODES, countryInfo, type LiveInflation } from '../engine/countries';
 import { businessType } from '../engine/model';
-import { fetchLatestInflation } from '../liveData';
+import { fetchLatestInflation, type CompetitorResult } from '../liveData';
+import { CompetitorFinder, StrugglesPicker, TeamEditor } from './SetupExtras';
 import { newGame } from '../engine/game';
 import { randomSeed } from '../engine/rng';
-import type { AssumptionId, BusinessType, GameState } from '../engine/types';
+import type { AssumptionId, BusinessType, GameState, Struggle, TeamMember } from '../engine/types';
 import { ASSUMPTION_IDS } from '../engine/types';
 
 interface Props {
@@ -26,9 +27,15 @@ export function SetupScreen({ onStart }: Props) {
   const [type, setType] = useState<BusinessType>('b2c-subscription');
   const [country, setCountry] = useState('LT');
   const [live, setLive] = useState<Record<string, LiveInflation | null | 'loading'>>({});
-  const [teamSize, setTeamSize] = useState('2');
+  const [members, setMembers] = useState<TeamMember[]>([
+    { name: '', role: 'CEO', skills: ['Sales'] },
+    { name: '', role: 'CTO', skills: ['Product & tech'] },
+  ]);
   const [costPerPerson, setCostPerPerson] = useState('2500');
-  const [competitors, setCompetitors] = useState('BigCo, CheapApp');
+  const [competitors, setCompetitors] = useState('');
+  const [found, setFound] = useState<CompetitorResult | null>(null);
+  const [struggles, setStruggles] = useState<Struggle[]>([]);
+  const [problems, setProblems] = useState('');
   const [values, setValues] = useState(initialValues);
   const [minRunway, setMinRunway] = useState('3');
   const [minCustomers, setMinCustomers] = useState('50');
@@ -59,10 +66,16 @@ export function SetupScreen({ onStart }: Props) {
     setValues(next);
   };
 
+  const competitorNames = competitors.split(',').map((c) => c.trim()).filter(Boolean);
+  const onFound = (r: CompetitorResult) => {
+    setFound(r);
+    setCompetitors([...r.direct, ...r.indirect].map((c) => c.name).join(', '));
+  };
+
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const n = (s: string) => Number(s);
-    const numbers = [startingCash, teamSize, costPerPerson, minRunway, minCustomers, byMonth, seed, ...Object.values(values)];
+    const numbers = [startingCash, costPerPerson, minRunway, minCustomers, byMonth, seed, ...Object.values(values)];
     if (numbers.some((s) => s.trim() === '' || !Number.isFinite(n(s)) || n(s) < 0)) {
       setError('All numbers must be filled in and zero or more.');
       return;
@@ -79,9 +92,16 @@ export function SetupScreen({ onStart }: Props) {
         businessType: type,
         country: info,
         startCalendarMonth: new Date().getMonth(),
-        team: { size: Math.max(1, Math.round(n(teamSize))), costPerPerson: n(costPerPerson) },
+        team: {
+          size: members.length,
+          costPerPerson: n(costPerPerson),
+          members: members.map((m, i) => ({ ...m, name: m.name.trim() || `Person ${i + 1}`, role: m.role.trim() })),
+        },
         startingCash: n(startingCash),
-        competitors: competitors.split(',').map((c) => c.trim()).filter(Boolean),
+        competitors: competitorNames.length ? competitorNames : ['A competitor'],
+        ...(found ? { competitorDetails: found } : {}),
+        struggles,
+        problems: problems.trim(),
         killSwitch: { minRunwayMonths: n(minRunway), minPayingCustomers: n(minCustomers), byMonth: n(byMonth) },
         assumptions: makeAssumptions(believed, type),
         seed: Math.floor(n(seed)) >>> 0,
@@ -114,9 +134,14 @@ export function SetupScreen({ onStart }: Props) {
           Starting cash (€)
           <input type="number" min="0" value={startingCash} onChange={(e) => setStartingCash(e.target.value)} />
         </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your competition</legend>
+        <CompetitorFinder idea={idea} country={info.name} result={found} onResult={onFound} />
         <label>
-          Competitors (comma-separated)
-          <input value={competitors} onChange={(e) => setCompetitors(e.target.value)} />
+          Competitors (comma-separated, edit freely)
+          <input value={competitors} onChange={(e) => setCompetitors(e.target.value)} placeholder="Find them above, or type them" />
         </label>
       </fieldset>
 
@@ -143,14 +168,20 @@ export function SetupScreen({ onStart }: Props) {
           {businessType(type).pricesIncludeVat ? ' (comes out of your price)' : ' (added on top for businesses)'}
           {businessType(type).useRetailSeasonality ? ' · seasons from Eurostat retail sales' : ' · invoices paid ~2 months late'}
         </p>
-        <label>
-          People on the team (founders included)
-          <input type="number" min="1" value={teamSize} onChange={(e) => setTeamSize(e.target.value)} />
-        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your team ({members.length} {members.length === 1 ? 'person' : 'people'})</legend>
+        <TeamEditor members={members} onChange={setMembers} />
         <label>
           Cost per person per month, salary and taxes (€)
           <input type="number" min="0" value={costPerPerson} onChange={(e) => setCostPerPerson(e.target.value)} />
         </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>What is hard right now?</legend>
+        <StrugglesPicker struggles={struggles} problems={problems} onStruggles={setStruggles} onProblems={setProblems} />
       </fieldset>
 
       <fieldset>

@@ -85,3 +85,21 @@ table.fog td { padding: 3px 6px; border-bottom: 1.5px dashed #d0d0d6; }
 .team-row { align-items: center; gap: 0.6em; }
 .team-row button { min-width: 2.2em; }
 table.fog a { font-size: 0.8em; margin-left: 0.15em; color: inherit; }
+
+/* ---- onboarding: competitors, team, struggles ---- */
+.competitor-finder { margin-bottom: 0.6em; }
+.competitor-lists ul { margin: 0.2em 0 0.6em; padding-left: 1.2em; }
+.competitor-lists a { color: inherit; }
+.team-editor .member { border: 2px solid #111; border-radius: 10px; padding: 0.5em 0.7em; margin-bottom: 0.6em; }
+.team-editor .member .row { gap: 0.6em; align-items: flex-end; }
+.team-editor .member .row label { flex: 1; }
+.team-editor .remove { padding: 0.2em 0.6em; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35em; margin: 0.4em 0; }
+.chip { display: inline-flex; align-items: center; border: 1.5px solid #111; border-radius: 999px; padding: 0.1em 0.7em; cursor: pointer; font-size: 0.9em; margin: 0; }
+.chip input { position: absolute; opacity: 0; width: 0; height: 0; }
+.chip.on { background: #111; color: #fff; }
+.chip:has(input:focus-visible) { outline: 2px solid #0b5cad; outline-offset: 2px; }
+.why .reasons li { margin-bottom: 0.5em; }
+.why .reasons .amount { font-weight: bold; margin-left: 0.4em; }
+.why .reasons .bad .amount { color: #b00020; }
+.why .reasons .good .amount { color: #1a7f37; }

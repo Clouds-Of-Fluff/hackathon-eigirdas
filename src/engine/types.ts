@@ -70,6 +70,41 @@ export interface CountryInfo {
   inflationEpisodesPerMonth: number;
 }
 
+export const SKILLS = [
+  'Product & tech',
+  'Sales',
+  'Marketing',
+  'Design',
+  'Finance',
+  'Operations',
+  'Industry know-how',
+] as const;
+export type Skill = (typeof SKILLS)[number];
+
+export interface TeamMember {
+  name: string;
+  role: string;
+  skills: Skill[];
+}
+
+export const STRUGGLES = [
+  'Finding customers',
+  'Building the product',
+  'Getting funding',
+  'Pricing',
+  'Team or co-founder issues',
+  'Not enough time',
+  'Legal or regulation',
+  'Competition',
+] as const;
+export type Struggle = (typeof STRUGGLES)[number];
+
+export interface Competitor {
+  name: string;
+  url: string;
+  why: string;
+}
+
 export interface Raise {
   amount: number;
   monthsLeft: number;
@@ -135,6 +170,10 @@ export interface StartupState {
   /** Share of the company the founders still own (1 = 100%). */
   ownership: number;
   raise: Raise | null;
+  /** Where last month's money went. */
+  spend: { team: number; other: number; acquisition: number };
+  /** Cash that actually came in last month (after VAT, late invoices). */
+  cashIn: number;
 }
 
 export const EVENT_CATEGORIES = [
@@ -220,9 +259,14 @@ export interface GameSetup {
   country: CountryInfo;
   /** Calendar month the game starts in (0 = January), for seasonality. */
   startCalendarMonth: number;
-  team: { size: number; costPerPerson: number };
+  team: { size: number; costPerPerson: number; members?: TeamMember[] };
   startingCash: number;
   competitors: string[];
+  /** Found by the competitor search, if it was used. */
+  competitorDetails?: { direct: Competitor[]; indirect: Competitor[] };
+  /** What the founder says is hardest right now. */
+  struggles?: Struggle[];
+  problems?: string;
   killSwitch: KillSwitch;
   assumptions: Assumptions;
   seed: number;

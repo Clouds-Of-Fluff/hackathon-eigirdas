@@ -22,6 +22,10 @@ export const MODEL_CONFIG = {
    * 0.5 = halfway (on a log scale). Measured values are never pulled.
    */
   benchmarkPull: [0.5, 0.3, 0.1, 0] as const,
+  /** Nobody can build the product: you pay outsiders (+15% costs). Game assumption. */
+  noTechCostMultiplier: 1.15,
+  /** Nobody sells or markets: fewer new customers (−20%). Game assumption. */
+  noSalesDemandMultiplier: 0.8,
 };
 
 export interface SimContext {

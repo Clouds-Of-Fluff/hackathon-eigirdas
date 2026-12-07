@@ -229,6 +229,28 @@ automatically at the edge of the fog zone of its first target:
 `monthlyChurn`, `monthlyFixedCosts`, `costPerNewCustomer`. `toLevel` is 0–3;
 evidence never goes down. Rates are entered as decimals (0.05 for 5%).
 
+## Onboarding extras
+
+- **Competitor search**: "Find my competitors" sends the idea to `api/competitors.ts`
+  (a Vercel function). It asks Claude (`claude-opus-5-5`, web search, JSON output)
+  for 3-5 direct and 3-5 indirect competitors with links. It needs an
+  `ANTHROPIC_API_KEY` environment variable in the Vercel project; locally (`npm run
+  dev`) the button shows an error and you type competitors by hand.
+- **Team**: each person gets a name, role and skills. Missing skills change the game
+  (game assumptions in `MODEL_CONFIG`): nobody on product & tech = costs +15%;
+  nobody on sales or marketing = new customers −20%; nobody on finance = a warning.
+- **Struggles**: pick from a list and describe your biggest problem. The game-over
+  screen checks whether what you named is what actually cost the most.
+
+## Why you ran out of cash
+
+`src/engine/explainFailure` compares the plan with reality one cause at a time:
+for each assumption it replays the months with only that value changed from your
+belief to the hidden truth, and reports the cash difference. Missing skills, a
+closed raise, and events plus your choices are separated out too. It also shows
+where the money went (team, other costs, winning customers) and how many paying
+customers you needed to break even.
+
 ## Stubs (not built yet)
 
 - **Team mode**: the "Team decision" button in the event card is disabled. Later

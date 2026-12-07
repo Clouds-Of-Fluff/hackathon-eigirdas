@@ -20,6 +20,8 @@ export function initialState(startingCash: number, teamSize = 0): StartupState {
     costIndex: 1,
     ownership: 1,
     raise: null,
+    spend: { team: 0, other: 0, acquisition: 0 },
+    cashIn: 0,
   };
 }
 
@@ -42,8 +44,12 @@ export function step(s: StartupState, p: Params, ctx: SimContext = NEUTRAL_CONTE
   // What customers pay, minus the VAT that goes to the state.
   const monthlyRevenue = (customers * p.pricePerMonth * s.priceMultiplier) / (1 + ctx.vatRate);
   const costIndex = s.costIndex * (1 + ctx.monthlyInflation);
-  const running = (p.monthlyFixedCosts + s.teamSize * ctx.costPerPerson) * costIndex;
-  const monthlyBurn = (running + newCustomers * p.costPerNewCustomer) * s.costMultiplier;
+  const spend = {
+    team: s.teamSize * ctx.costPerPerson * costIndex * s.costMultiplier,
+    other: p.monthlyFixedCosts * costIndex * s.costMultiplier,
+    acquisition: newCustomers * p.costPerNewCustomer * s.costMultiplier,
+  };
+  const monthlyBurn = spend.team + spend.other + spend.acquisition;
   // B2B invoices are paid months later: cash in is revenue from `receivablesDelay` months ago.
   const queue = [...s.receivables, monthlyRevenue];
   const cashIn = queue.length > ctx.receivablesDelay ? queue.shift()! : 0;
@@ -58,6 +64,8 @@ export function step(s: StartupState, p: Params, ctx: SimContext = NEUTRAL_CONTE
     monthlyBurn,
     costIndex,
     receivables: queue,
+    spend,
+    cashIn,
   });
 }
 

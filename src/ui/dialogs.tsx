@@ -285,6 +285,16 @@ export function HqDialog({
         {owed > 0 && <div><dt>Invoices not paid yet</dt><dd>{money(owed)}</dd></div>}
       </dl>
       <h3>Team</h3>
+      {game.setup.team.members && (
+        <ul className="small">
+          {game.setup.team.members.map((m, i) => (
+            <li key={i}>
+              <strong>{m.name}</strong>
+              {m.role && ` (${m.role})`}: {m.skills.join(', ') || <span className="muted">no skills ticked</span>}
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="row team-row">
         <button onClick={() => onTeam(s.teamSize - 1)} disabled={s.teamSize <= 1} title="Let one person go">−</button>
         <span>
@@ -328,6 +338,19 @@ export function HqDialog({
             ))}
           </ul>
         </>
+      )}
+      {(game.setup.competitorDetails || game.setup.struggles?.length || game.setup.problems) && (
+        <details className="small">
+          <summary>Your notes from the start</summary>
+          {game.setup.struggles?.length ? <p>Struggles: {game.setup.struggles.join(', ')}</p> : null}
+          {game.setup.problems && <p>Biggest problem: “{game.setup.problems}”</p>}
+          {game.setup.competitorDetails && (
+            <p>
+              Direct competitors: {game.setup.competitorDetails.direct.map((c) => c.name).join(', ') || '—'}. Indirect:{' '}
+              {game.setup.competitorDetails.indirect.map((c) => c.name).join(', ') || '—'}.
+            </p>
+          )}
+        </details>
       )}
       <h3>Journal</h3>
       {game.log.length === 0 ? (

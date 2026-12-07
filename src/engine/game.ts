@@ -5,7 +5,8 @@ import type { AssumptionId, EventCard, GameSetup, GameState, Quest } from './typ
 import { ASSUMPTION_IDS } from './types';
 import { believedParams, sampleParams } from './fog';
 import { deriveSeed, mulberry32 } from './rng';
-import { initialState, project, step } from './simulate';
+import { applyEffect, initialState, project, step } from './simulate';
+import { skillGaps } from './team';
 import { applyEventChoice, cardsFor, drawEvent, estimateImpact } from './events';
 import { contextFor, MODEL_CONFIG } from './model';
 import { isGameOver, killSwitchTriggers } from './rules';
@@ -21,8 +22,16 @@ const STREAM_RAISE = 4;
 
 export function newGame(setup: GameSetup): GameState {
   const truth = sampleParams(setup.assumptions, mulberry32(deriveSeed(setup.seed, STREAM_TRUTH)));
-  const s0 = initialState(setup.startingCash, setup.team.size);
-  const plan = project(s0, believedParams(setup.assumptions), FORECAST_HORIZON, contextFor(setup));
+  let s0 = initialState(setup.startingCash, setup.team.size);
+  for (const gap of skillGaps(setup.team.members))
+    if (gap.effect) s0 = applyEffect(s0, gap.effect, `Missing skill: ${gap.skills.join(' / ')}`);
+  // The founder's plan: their beliefs, no skill gaps, no events.
+  const plan = project(
+    initialState(setup.startingCash, setup.team.size),
+    believedParams(setup.assumptions),
+    FORECAST_HORIZON,
+    contextFor(setup),
+  );
   return {
     setup,
     assumptions: setup.assumptions,
