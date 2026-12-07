@@ -35,7 +35,8 @@ import {
   WORLD_W,
 } from '../world/constants';
 import { followerCount, heartsFromRunway, moveActor, spawnPoint, stepToward } from '../world/entities';
-import { generateMap, HQ, ORACLE, PLAYER_START, zoneFor, type Pt } from '../world/map';
+import { generateMap, HQ, ORACLE, PLAYER_START, ZONES, zoneFor, type Pt } from '../world/map';
+import { ZoneCard } from './ZoneCard';
 import { drawFrame, drawHud } from '../world/render';
 import { CATEGORY_ICON, money } from './format';
 import {
@@ -88,6 +89,10 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [dialog, setDialogState] = useState<DialogState>(null);
   const [ledgerOpen, setLedgerOpen] = useState(false);
+  // Which fog zone the founder is standing in (only updated when it changes).
+  const [zoneId, setZoneId] = useState<string | null>(null);
+  const zoneRef = useRef<string | null>(null);
+  const [hiddenZone, setHiddenZone] = useState<string | null>(null);
 
   const map = useMemo(() => generateMap(game.setup.seed, QUESTS), [game.setup.seed]);
   const forecast = useMemo(() => gameForecast(game), [game.state, game.assumptions, game.setup.seed]);
@@ -327,6 +332,11 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
         const p = s.trail[i * FOLLOWER_SPACING] ?? s.trail[s.trail.length - 1];
         followers.push(p ? { x: p.x + Math.sin(i * 2.3) * 6, y: p.y + Math.cos(i * 1.7) * 4 } : { x: s.player.x - i * 8, y: s.player.y + 6 });
       }
+      const here = ZONES.find((z) => Math.hypot(s.player.x - z.x, s.player.y - z.y) < z.r * 0.85)?.id ?? null;
+      if (here !== zoneRef.current) {
+        zoneRef.current = here;
+        setZoneId(here);
+      }
       const near = dialogRef.current ? null : nearest();
       const card = s.enemy ? EVENT_CARDS.find((c) => c.id === s.enemy!.cardId) : null;
       drawFrame(ctx, {
@@ -388,6 +398,9 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
           ⏸
         </button>
       </div>
+      {zoneId && zoneId !== hiddenZone && !dialog && (
+        <ZoneCard zoneId={zoneId as (typeof ZONES)[number]['id']} game={game} onClose={() => setHiddenZone(zoneId)} />
+      )}
       {ledger && !dialog && (
         <details className="ledger-panel" open={ledgerOpen} onToggle={(e) => setLedgerOpen(e.currentTarget.open)}>
           <summary>
