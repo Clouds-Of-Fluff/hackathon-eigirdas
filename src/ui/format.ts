@@ -45,7 +45,7 @@ export function describeEffect(e: Effect): string {
   if (parts.length === 0) return 'No direct effect';
   const lasting = e.costMultiplier ?? e.demandMultiplier ?? e.priceMultiplier ?? e.churn;
   const tail =
-    lasting === undefined ? '' : e.durationMonths ? ` for ${e.durationMonths} months` : ' (permanent)';
+    lasting === undefined ? '' : e.durationMonths ? ` for ${e.durationMonths} month${e.durationMonths === 1 ? '' : 's'}` : ' (permanent)';
   const s = parts.join(', ') + tail;
   return s[0].toUpperCase() + s.slice(1);
 }

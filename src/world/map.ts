@@ -111,8 +111,8 @@ export function generateMap(seed: number, quests: Quest[]): WorldMap {
   ];
 
   const keepOut: (Pt & { r: number })[] = [
-    { ...HQ, r: 150 },
-    { ...ORACLE, r: 130 },
+    { ...HQ, r: 230 },
+    { ...ORACLE, r: 200 },
     { ...PLAYER_START, r: 70 },
     ...npcs.map((n) => ({ ...n, r: 70 })),
   ];
@@ -131,7 +131,7 @@ export function generateMap(seed: number, quests: Quest[]): WorldMap {
     }
   };
 
-  place('tree', 26, 150, 18, 0.5);
+  place('tree', 18, 200, 18, 0.5);
   place('rock', 16, 60, 18, 0.4);
   place('bush', 18, 70, 0, 0.5);
   place('stone', 30, 40, 0, 0);

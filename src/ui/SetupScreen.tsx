@@ -1,6 +1,7 @@
 // The character sheet: the founder's startup and their beliefs about it.
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { drawPortrait } from '../world/render';
 import { ASSUMPTION_DEFS, makeAssumptions } from '../engine/assumptions';
 import { newGame } from '../engine/game';
 import { randomSeed } from '../engine/rng';
@@ -55,11 +56,17 @@ export function SetupScreen({ onStart }: Props) {
 
   return (
     <form className="setup" onSubmit={submit}>
-      <h1>Runway</h1>
-      <p className="muted">Enter your startup's numbers. Anything you haven't proven becomes fog.</p>
+      <div className="setup-head">
+        <Portrait />
+        <div>
+          <h1>Runway</h1>
+          <p>Create your startup. It will walk out into a world full of market events.</p>
+          <p className="muted small">Anything you haven't proven yet becomes fog.</p>
+        </div>
+      </div>
 
       <fieldset>
-        <legend>Your startup</legend>
+        <legend>Who are you?</legend>
         <label>
           Name
           <input value={startupName} onChange={(e) => setStartupName(e.target.value)} />
@@ -79,7 +86,8 @@ export function SetupScreen({ onStart }: Props) {
       </fieldset>
 
       <fieldset>
-        <legend>Your assumptions (all start as gut feeling)</legend>
+        <legend>Your beliefs (all start as gut feeling, deep in the fog)</legend>
+        <div className="grid">
         {ASSUMPTION_IDS.map((id) => (
           <label key={id}>
             {ASSUMPTION_DEFS[id].label} <span className="muted">({ASSUMPTION_DEFS[id].unit})</span>
@@ -92,10 +100,11 @@ export function SetupScreen({ onStart }: Props) {
             />
           </label>
         ))}
+        </div>
       </fieldset>
 
       <fieldset>
-        <legend>Kill switch: decide now when you would stop or pivot</legend>
+        <legend>Your kill switch: decide now when you would stop or pivot</legend>
         <label>
           Check from month
           <input type="number" min="0" value={byMonth} onChange={(e) => setByMonth(e.target.value)} />
@@ -119,7 +128,28 @@ export function SetupScreen({ onStart }: Props) {
       </details>
 
       {error && <p className="error">{error}</p>}
-      <button type="submit" className="primary">Start game</button>
+      <button type="submit" className="primary">Start game →</button>
     </form>
   );
+}
+
+/** Your startup, idling happily. */
+function Portrait() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const canvas = ref.current!;
+    const ctx = canvas.getContext('2d')!;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = 120 * dpr;
+    canvas.height = 140 * dpr;
+    let raf = 0;
+    const frame = (now: number) => {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawPortrait(ctx, 120, 140, now / 1000);
+      raf = requestAnimationFrame(frame);
+    };
+    raf = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return <canvas ref={ref} aria-hidden />;
 }

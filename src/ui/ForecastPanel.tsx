@@ -35,8 +35,7 @@ export function ForecastPanel({ game, forecast }: Props) {
   }
 
   return (
-    <section>
-      <h2>Forecast</h2>
+    <section className="forecast">
       <p className="headline">{forecastHeadline(forecast)}</p>
       <p className="muted small">
         {Math.round(forecast.survivalRate * 100)}% of 500 simulated futures still have cash at month {lastMonth}.
@@ -49,7 +48,7 @@ export function ForecastPanel({ game, forecast }: Props) {
       <div className="chart">
         <ResponsiveContainer width="100%" height={280}>
           <ComposedChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: 8 }}>
-            <CartesianGrid stroke="#eee" />
+            <CartesianGrid stroke="#f0f0f0" />
             <XAxis dataKey="month" />
             <YAxis tickFormatter={(v: number) => `€${Math.round(v / 1000)}k`} width={56} />
             <Tooltip
@@ -59,18 +58,18 @@ export function ForecastPanel({ game, forecast }: Props) {
               labelFormatter={(m) => `Month ${m}`}
             />
             <ReferenceLine y={0} stroke="#c00" />
-            <Area dataKey="band" name="P10–P90" stroke="none" fill="#bcd" fillOpacity={0.5} isAnimationActive={false} />
-            <Line dataKey="p50" name="P50" stroke="#258" dot={false} strokeDasharray="4 3" isAnimationActive={false} />
-            <Line dataKey="plan" name="Your plan" stroke="#999" dot={false} isAnimationActive={false} />
+            <Area dataKey="band" name="P10–P90" stroke="none" fill="#dcdce2" fillOpacity={1} isAnimationActive={false} />
+            <Line dataKey="p50" name="P50" stroke="#1b1b1f" dot={false} strokeDasharray="4 3" isAnimationActive={false} />
+            <Line dataKey="plan" name="Your plan" stroke="#9a9aa0" dot={false} isAnimationActive={false} />
             <Line dataKey="actual" name="Actual" stroke="#111" strokeWidth={2} dot={false} isAnimationActive={false} />
           </ComposedChart>
         </ResponsiveContainer>
       </div>
       <p className="legend small">
         <span className="swatch" style={{ background: '#111' }} /> Actual
-        <span className="swatch" style={{ background: '#999' }} /> Your plan
-        <span className="swatch" style={{ background: '#258' }} /> Median forecast
-        <span className="swatch" style={{ background: '#bcd' }} /> Likely range
+        <span className="swatch" style={{ background: '#9a9aa0' }} /> Your plan
+        <span className="swatch" style={{ background: '#1b1b1f' }} /> Median forecast
+        <span className="swatch" style={{ background: "#dcdce2" }} /> Likely range
       </p>
     </section>
   );

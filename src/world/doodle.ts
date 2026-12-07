@@ -154,11 +154,11 @@ export function tree(ctx: Ctx, x: number, y: number, s: number, seed: number, ha
   ctx.fillRect(x - tw + 1, top, tw * 2 - 2, 9 * s);
   // canopy
   ctx.fillStyle = PAPER;
-  blobPath(ctx, x, y - 104 * s, 58 * s, 50 * s, seed + boil, 9, 9 * s, 1.6);
+  blobPath(ctx, x, y - 100 * s, 48 * s, 42 * s, seed + boil, 8, 8 * s, 1.6);
   ctx.fill();
   ink(ctx);
   ctx.stroke();
-  if (hasFace) face(ctx, x, y - 104 * s, s * 1.1, mood);
+  if (hasFace) face(ctx, x, y - 100 * s, s * 1.1, mood);
   grass(ctx, x - 22 * s, y + 2, seed + 5, s);
   grass(ctx, x + 24 * s, y + 3, seed + 9, s * 0.8);
 }
@@ -324,9 +324,12 @@ export function enemy(ctx: Ctx, x: number, y: number, t: number, seed: number, i
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(icon, x, y - 64 + bob);
+  ctx.font = `16px ${FONT}`;
+  ctx.lineWidth = 5;
+  ctx.strokeStyle = PAPER;
+  ctx.strokeText(title, x, y - 86 + bob);
   ctx.fillStyle = INK;
-  ctx.font = `15px ${FONT}`;
-  ctx.fillText(title, x, y - 84 + bob);
+  ctx.fillText(title, x, y - 86 + bob);
 }
 
 /** Thick, scribbly fog over a zone. alpha 0 = clear. */

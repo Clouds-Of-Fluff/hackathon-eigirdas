@@ -242,6 +242,15 @@ function drawPrompt(ctx: Ctx, p: Pt, t: number) {
   ctx.fillText('E', p.x + 30, y + 1);
 }
 
+function panel(ctx: Ctx, x: number, y: number, w: number, h: number) {
+  ctx.fillStyle = PAPER;
+  ink(ctx, 2.4);
+  ctx.beginPath();
+  ctx.roundRect(x, y, w, h, h / 2);
+  ctx.fill();
+  ctx.stroke();
+}
+
 export function drawHud(ctx: Ctx, h: HudInput) {
   // hearts in a pill, top left, like the sketch
   const shake = h.hurtFlash > 0 ? Math.sin(h.hurtFlash * 60) * 3 : 0;
@@ -257,55 +266,56 @@ export function drawHud(ctx: Ctx, h: HudInput) {
   ctx.restore();
 
   // month and a little sun crossing the sky = time left this month
+  panel(ctx, 14, 60, 222, 32);
   ctx.fillStyle = INK;
   ctx.font = `20px ${FONT}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(`Month ${h.month}`, 20, 74);
+  ctx.fillText(`Month ${h.month}`, 28, 77);
   ink(ctx, 1.6);
-  line(ctx, 100, 76, 220, 76, 1, 0);
-  const sx = 100 + 120 * h.monthProgress;
+  line(ctx, 112, 77, 222, 77, 1, 0);
+  const sx = 112 + 110 * h.monthProgress;
   ctx.fillStyle = PAPER;
   ink(ctx, 2);
   ctx.beginPath();
-  ctx.arc(sx, 76, 7, 0, Math.PI * 2);
+  ctx.arc(sx, 77, 6, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
   for (let i = 0; i < 6; i++) {
     const a = (i * Math.PI) / 3;
-    line(ctx, sx + Math.cos(a) * 10, 76 + Math.sin(a) * 10, sx + Math.cos(a) * 13, 76 + Math.sin(a) * 13, i, 0);
+    line(ctx, sx + Math.cos(a) * 9, 77 + Math.sin(a) * 9, sx + Math.cos(a) * 11.5, 77 + Math.sin(a) * 11.5, i, 0);
   }
 
   // coins and followers, top right
+  panel(ctx, VIEW_W - 250, 12, 236, 62);
   ctx.textAlign = 'right';
   ctx.font = `22px ${FONT}`;
   ctx.fillStyle = h.cash < 0 ? '#c00' : INK;
   const cash = `€${Math.round(h.cash).toLocaleString('en-US')}`;
-  ctx.fillText(cash, VIEW_W - 22, 30);
+  ctx.fillText(cash, VIEW_W - 30, 32);
   const cw = ctx.measureText(cash).width;
   ctx.fillStyle = PAPER;
   ink(ctx, 2);
   ctx.beginPath();
-  ctx.arc(VIEW_W - 36 - cw, 30, 10, 0, Math.PI * 2);
+  ctx.arc(VIEW_W - 44 - cw, 32, 10, 0, Math.PI * 2);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = INK;
   ctx.font = `bold 13px ${FONT}`;
   ctx.textAlign = 'center';
-  ctx.fillText('€', VIEW_W - 36 - cw, 31);
+  ctx.fillText('€', VIEW_W - 44 - cw, 33);
   ctx.textAlign = 'right';
   ctx.font = `18px ${FONT}`;
-  ctx.fillText(`${Math.floor(h.customers)} customers follow you`, VIEW_W - 22, 58);
+  ctx.fillText(`${Math.floor(h.customers)} customers follow you`, VIEW_W - 30, 56);
 
   // the Oracle's whisper
-  ctx.font = `17px ${FONT}`;
+  ctx.font = `18px ${FONT}`;
+  const whisper = `✦ ${h.forecastLine}`;
+  const ww = ctx.measureText(whisper).width + 34;
+  panel(ctx, VIEW_W / 2 - ww / 2, VIEW_H - 44, ww, 32);
   ctx.textAlign = 'center';
   ctx.fillStyle = INK;
-  ctx.lineWidth = 5;
-  ctx.strokeStyle = PAPER;
-  const whisper = `✦ ${h.forecastLine}`;
-  ctx.strokeText(whisper, VIEW_W / 2, VIEW_H - 22);
-  ctx.fillText(whisper, VIEW_W / 2, VIEW_H - 22);
+  ctx.fillText(whisper, VIEW_W / 2, VIEW_H - 27);
 
   if (h.paused) {
     ctx.fillStyle = 'rgba(255,255,255,0.6)';

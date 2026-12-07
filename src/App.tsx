@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { GameState } from './engine/types';
 import { loadGame, saveGame } from './storage';
 import { SetupScreen } from './ui/SetupScreen';
-import { GameScreen } from './ui/GameScreen';
+import { WorldScreen } from './ui/WorldScreen';
 import { GameOverScreen } from './ui/GameOverScreen';
 
 export default function App() {
@@ -18,7 +18,7 @@ export default function App() {
   return (
     <main className="app">
       {!game && <SetupScreen onStart={setGame} />}
-      {game?.status === 'playing' && <GameScreen game={game} setGame={setGame} onRestart={restart} />}
+      {game?.status === 'playing' && <WorldScreen game={game} setGame={setGame} onRestart={restart} />}
       {game?.status === 'gameover' && <GameOverScreen game={game} onRestart={restart} />}
     </main>
   );

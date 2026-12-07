@@ -23,7 +23,7 @@ export function GameOverScreen({ game, onRestart }: Props) {
 
   return (
     <div className="gameover">
-      <h1>Out of cash</h1>
+      <h1>🪦 Out of cash</h1>
       <p className="headline">
         {game.setup.startupName} ran out of money in month {game.state.month}.
       </p>
@@ -33,18 +33,18 @@ export function GameOverScreen({ game, onRestart }: Props) {
         <div className="chart">
           <ResponsiveContainer width="100%" height={260}>
             <LineChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: 8 }}>
-              <CartesianGrid stroke="#eee" />
+              <CartesianGrid stroke="#f0f0f0" />
               <XAxis dataKey="month" />
               <YAxis tickFormatter={(v: number) => `€${Math.round(v / 1000)}k`} width={56} />
               <Tooltip formatter={(v: unknown) => money(Number(v))} labelFormatter={(m) => `Month ${m}`} />
               <ReferenceLine y={0} stroke="#c00" />
-              <Line dataKey="plan" name="Your plan" stroke="#999" dot={false} isAnimationActive={false} />
+              <Line dataKey="plan" name="Your plan" stroke="#9a9aa0" dot={false} isAnimationActive={false} />
               <Line dataKey="actual" name="Actual" stroke="#111" strokeWidth={2} dot={false} isAnimationActive={false} />
             </LineChart>
           </ResponsiveContainer>
         </div>
         <p className="legend small">
-          <span className="swatch" style={{ background: '#999' }} /> Your plan (believed numbers, no events)
+          <span className="swatch" style={{ background: '#9a9aa0' }} /> Your plan (believed numbers, no events)
           <span className="swatch" style={{ background: '#111' }} /> Actual
         </p>
       </section>
