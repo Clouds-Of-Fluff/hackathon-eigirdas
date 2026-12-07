@@ -1,10 +1,32 @@
 # BizUp: daily startup decisions
 
-A free daily browser game about startup decisions, built like WonderHop: four short games a day, seven questions each, the same questions for everyone. Tap one of four answers before the timer runs out. Good answers make you **rise**.
+A free browser game about startup decisions. It has two parts:
 
-No account, no backend. An optional nickname is saved in your browser.
+- **Startup flight 🚀:** write a short summary of your own startup. Claude writes seven questions about it (2 crisis, 2 competition, 3 critical thinking). Each question is a comet flying at your rocket. A good call dodges it and the rocket climbs toward the Moon; a weak call or running out of time and the comet hits.
+- **Today's four games:** four short daily games, seven questions each, the same questions for everyone. Good answers make you **rise**.
 
-## How to play
+No account. Progress and an optional nickname are saved in your browser. The only server code is one function that asks Claude for the flight questions.
+
+## Startup flight
+
+1. Write what your startup does, for whom, how it makes money and who you compete with (40–1,500 characters). The startup name is optional. The summary is sent to Claude through `api/flight.ts`.
+2. Seven questions, 40 seconds each. As the timer runs down the comet gets closer.
+3. Answers worth **60 points or more** dodge the comet. Below 60, or no answer in time, the comet hits.
+4. Your points set the altitude: 700 points reaches the Moon (384,400 km). Stages go Launch pad → Clouds → Stratosphere → Kármán line → Low orbit → High orbit → Geostationary orbit → Deep space → The Moon.
+5. **New flight** starts again, with the last summary filled in.
+
+If Claude can't be reached (no API key, rate limit, timeout or a reply that fails the checks), the flight uses 15 built-in questions from `src/data/flightQuestions.json` with your startup's name filled in, and says so.
+
+### API key
+
+The flight needs an Anthropic API key on the server. Without one the game still works with the built-in questions.
+
+- Locally: create `.env` in the project folder with `ANTHROPIC_API_KEY=...` and restart `npm run dev`. The dev server serves `/api/flight` itself.
+- On Vercel: add `ANTHROPIC_API_KEY` under Project → Settings → Environment Variables. `api/flight.ts` runs as a serverless function.
+
+The function uses `claude-opus-5-5` with structured JSON output, checks every reply (seven questions in the right category order, four answers each, exactly one worth 100) and shuffles the answers before showing them.
+
+## The daily games
 
 | Game | Timer | The question | Best answer | You move along |
 |---|---|---|---|---|
@@ -33,15 +55,19 @@ npm install
 npm run dev      # http://localhost:5173
 npm test         # Vitest, engine tests
 npm run build    # type-check and production build
+npx tsc -p api   # type-check the serverless function
 ```
 
 ## Folder structure
 
 ```
+api/
+  flight.ts            POST /api/flight: summary in, seven questions out (Claude)
 src/
   engine/              Pure TypeScript, no React
-    types.ts           Question, Option, GameId, Attempt, DayProgress, Tier
-    games.ts           The four games: icon, timer, scoring rule, track stages
+    types.ts           Question, Option, GameId, Attempt, DayProgress, FlightRun, Tier
+    games.ts           The games: icon, timer, scoring rule, track stages; DODGE_POINTS, MOON_KM
+    flight.ts          Flight mix, built-in questions, checking Claude's reply, altitude and stages
     rng.ts             Seeded mulberry32 random numbers
     daily.ts           todayKey(), pickDailySet(): the day's 4 × 7 questions with seeded button order
     score.ts           pointsFor(), yearRankPoints(), tierFor()
@@ -49,14 +75,21 @@ src/
     validate.ts        Checks questions.json on load
     *.test.ts
   data/
-    questions.json     The question bank
-  storage.ts           Daily progress and nickname in localStorage (key bizup.daily.v1)
+    questions.json     The daily question bank
+    flightQuestions.json  Built-in flight questions, used when Claude can't be reached
+  storage.ts           Daily progress, flight, last summary and nickname in localStorage (key bizup.daily.v1)
   content.ts           Loads and validates the bank once
+  flightApi.ts         Calls /api/flight, falls back to the built-in questions
   leaderboard.ts       Leaderboard interface and a do-nothing stub
   ui/
-    HomeScreen.tsx     Today's four games, countdown, day total, nickname
+    HomeScreen.tsx     Flight card, today's four games, countdown, day total, nickname
     HowToPlay.tsx
-    GameScreen.tsx     Timer, four buttons, reveal, track
+    useRound.ts        Shared round logic: timer, answer, next, keys, resume
+    AnswerPanel.tsx    Timer bar, question, four buttons, reveal
+    GameScreen.tsx     A daily game: AnswerPanel plus the track
+    FlightIntake.tsx   Startup summary form and launch countdown
+    FlightScreen.tsx   The flight: scene, HUD, altimeter, AnswerPanel
+    SpaceScene.tsx     Rocket, comet, sky, stars, clouds and Moon (SVG + CSS animation)
     Track.tsx          The rise track (vertical on desktop, a bar on phones)
     ResultsScreen.tsx  Score, tier squares, share, full review with sources
   App.tsx              Screen switch, no router
@@ -89,4 +122,4 @@ The bank is checked when the app loads and by `npm test` (unique ids, four optio
 
 ## What was removed
 
-This repository used to hold a different BizUp: a canvas world with fog of war, Monte Carlo forecasts and an AI-powered competitor lookup. That code was removed when the game became the daily quiz and is still in the git history. That includes `src/world/`, the simulation engine, `api/competitors.ts` with its `@anthropic-ai/sdk` dependency, `scripts/fetch-eurostat.mjs`, and the `recharts` and `@fontsource/patrick-hand` dependencies. The old event cards, validation quests and benchmark data were turned into Rise and Dig questions; their sources are shown on the Results screen.
+This repository used to hold a different BizUp: a canvas world with fog of war, Monte Carlo forecasts and an AI-powered competitor lookup. That code was removed when the game became the daily quiz and is still in the git history. That includes `src/world/`, the simulation engine, `api/competitors.ts`, `scripts/fetch-eurostat.mjs`, and the `recharts` and `@fontsource/patrick-hand` dependencies. The old event cards, validation quests and benchmark data were turned into Rise and Dig questions; their sources are shown on the Results screen. (`@anthropic-ai/sdk` came back later for the startup flight.)
