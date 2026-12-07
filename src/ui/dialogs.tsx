@@ -8,6 +8,7 @@ import { raiseChance, raiseOffer } from '../engine/game';
 import { businessType, MODEL_CONFIG } from '../engine/model';
 import { inflationHistoryText } from '../engine/countries';
 import { DATA_SOURCES } from '../engine/dataSources';
+import { monthLedger, type ChoiceImpact, type Ledger } from '../engine/ledger';
 import type { AssumptionId, EventCard, ForecastResult, GameState, Quest } from '../engine/types';
 import { ASSUMPTION_IDS } from '../engine/types';
 import { zoneFor } from '../world/map';
@@ -40,12 +41,14 @@ export function EventDialog({
   startup,
   competitor,
   country,
+  impact,
   onChoose,
 }: {
   card: EventCard;
   startup: string;
   competitor: string;
   country: string;
+  impact: ChoiceImpact;
   onChoose: (choiceId: string) => void;
 }) {
   return (
@@ -55,8 +58,14 @@ export function EventDialog({
       </p>
       <h2>{card.title}</h2>
       <p>{renderText(card.description, { startup, competitor, country })}</p>
-      <p className="small">
-        <strong>It hits you:</strong> {describeEffect(card.effects)}
+      <p className="small" hidden={describeEffect(card.effects) === 'No direct effect'}>
+        <strong>{impact.eventAlone >= 0 ? 'What it does:' : 'It hits you:'}</strong> {describeEffect(card.effects)}
+        {Math.abs(impact.eventAlone) >= 50 && (
+          <>
+            {' '}
+            → <Impact amount={impact.eventAlone} /> cash over the next {impact.months} months.
+          </>
+        )}
       </p>
       {card.basis && (
         <p className="small basis">
@@ -77,14 +86,64 @@ export function EventDialog({
           <button key={c.id} className="choice" onClick={() => onChoose(c.id)} autoFocus={i === 0}>
             <span>▸ {c.label}</span>
             <span className="small muted">{describeEffect(c.effects)}</span>
+            <span className="small">
+              <Impact amount={impact.choices[c.id] ?? 0} /> over {impact.months} months, compared with doing nothing
+            </span>
+            <span className="small muted">{c.consequence}</span>
           </button>
         ))}
       </div>
+      <p className="small muted">
+        Cash estimates use your own numbers (beliefs and what quests measured), so they are only as good as your
+        evidence.
+      </p>
       {/* STUB: team mode will collect silent votes from co-founders before revealing them. */}
       <button className="stub" disabled title="Coming later: everyone votes silently, then votes are revealed">
         Team decision (coming soon)
       </button>
     </Box>
+  );
+}
+
+function Impact({ amount }: { amount: number }) {
+  if (Math.abs(amount) < 50) return <span className="impact zero">≈ no change in</span>;
+  return (
+    <span className={amount > 0 ? 'impact good' : 'impact bad'}>
+      ≈ {amount > 0 ? '+' : ''}
+      {money(amount)}
+    </span>
+  );
+}
+
+/** Where last month's cash came from and went, with the reason for each line. */
+export function LedgerView({ ledger, detailed }: { ledger: Ledger; detailed?: boolean }) {
+  const net = ledger.end - ledger.start;
+  return (
+    <div className="ledger-view">
+      <table className="ledger small">
+        <tbody>
+          {ledger.lines.map((l, i) => (
+            <tr key={i} title={l.why}>
+              <td>
+                {l.label}
+                {detailed && <div className="muted why">{l.why}</div>}
+              </td>
+              <td className={l.amount >= 0 ? 'good' : 'bad'}>
+                {l.amount >= 0 ? '+' : ''}
+                {money(l.amount)}
+              </td>
+            </tr>
+          ))}
+          <tr className="total">
+            <td>Month {ledger.month}: {money(ledger.start)} → {money(ledger.end)}</td>
+            <td className={net >= 0 ? 'good' : 'bad'}>
+              {net >= 0 ? '+' : ''}
+              {money(net)}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -284,6 +343,13 @@ export function HqDialog({
         <div><dt>You own</dt><dd>{num(s.ownership * 100, 1)}%</dd></div>
         {owed > 0 && <div><dt>Invoices not paid yet</dt><dd>{money(owed)}</dd></div>}
       </dl>
+      {s.month > 0 && monthLedger(game) && (
+        <>
+          <h3>Where last month's money went</h3>
+          <LedgerView ledger={monthLedger(game)!} detailed />
+          <RecentMonths game={game} />
+        </>
+      )}
       <h3>Team</h3>
       {game.setup.team.members && (
         <ul className="small">
@@ -380,6 +446,36 @@ export function HqDialog({
       </p>
       <button onClick={onClose} autoFocus>Back outside</button>
     </Box>
+  );
+}
+
+function RecentMonths({ game }: { game: GameState }) {
+  const months = Array.from({ length: Math.min(6, game.state.month) }, (_, i) => game.state.month - i)
+    .map((m) => monthLedger(game, m))
+    .filter((l): l is Ledger => l !== null);
+  if (months.length < 2) return null;
+  const sumOf = (l: Ledger, f: (amount: number) => boolean) => l.lines.filter((x) => f(x.amount)).reduce((t, x) => t + x.amount, 0);
+  return (
+    <table className="ledger small recent">
+      <thead>
+        <tr className="muted">
+          <td>Month</td>
+          <td>In</td>
+          <td>Out</td>
+          <td>Net</td>
+        </tr>
+      </thead>
+      <tbody>
+        {months.map((l) => (
+          <tr key={l.month}>
+            <td>{l.month}</td>
+            <td className="good">{money(sumOf(l, (a) => a > 0))}</td>
+            <td className="bad">{money(sumOf(l, (a) => a < 0))}</td>
+            <td className={l.end - l.start >= 0 ? 'good' : 'bad'}>{money(l.end - l.start)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
   );
 }
 

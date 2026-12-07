@@ -72,7 +72,7 @@ describe('applyEventChoice and renderText', () => {
     const loan = card.choices.find((c) => c.id === 'angel-loan')!;
     const s = applyEventChoice(initialState(10000), card, loan);
     expect(s.cash).toBe(10000 - 2000 + 15000);
-    expect(s.costMultiplier).toBeCloseTo(1.08);
+    expect(s.costMultiplier).toBeCloseTo(1.05);
   });
 
   it('fills placeholders', () => {

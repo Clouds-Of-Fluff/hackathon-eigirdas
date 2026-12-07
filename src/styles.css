@@ -103,3 +103,22 @@ table.fog a { font-size: 0.8em; margin-left: 0.15em; color: inherit; }
 .why .reasons .amount { font-weight: bold; margin-left: 0.4em; }
 .why .reasons .bad .amount { color: #b00020; }
 .why .reasons .good .amount { color: #1a7f37; }
+
+/* ---- money explanations ---- */
+.impact { font-weight: bold; }
+.impact.good, .ledger .good { color: #1a7f37; }
+.impact.bad, .ledger .bad { color: #b00020; }
+.impact.zero { color: #6b6b72; }
+.choice { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; text-align: left; }
+table.ledger { border-collapse: collapse; width: 100%; }
+table.ledger td { padding: 2px 6px; vertical-align: top; }
+table.ledger td:last-child { text-align: right; white-space: nowrap; }
+table.ledger tr.total td { border-top: 2px solid #111; font-weight: bold; }
+table.ledger .why { font-size: 0.85em; max-width: 34em; }
+table.ledger.recent { margin-top: 0.5em; }
+.ledger-panel {
+  position: absolute; left: 2%; bottom: 46px; max-width: 360px;
+  background: #fff; border: 2px solid #111; border-radius: 10px; padding: 4px 10px; font-size: 0.95rem;
+}
+.ledger-panel summary { cursor: pointer; }
+.ledger-panel[open] { padding-bottom: 6px; }

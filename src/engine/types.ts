@@ -138,6 +138,14 @@ export interface Effect {
   durationMonths?: number;
   /** 1 = a fundraise in progress fails. */
   failsRaise?: number;
+  /** Share of the company given away, e.g. 0.07 to an accelerator. */
+  dilution?: number;
+}
+
+/** A one-off cash movement outside the normal monthly flows (an event, a raise). */
+export interface OneOff {
+  source: string;
+  amount: number;
 }
 
 export interface ActiveEffect {
@@ -174,6 +182,10 @@ export interface StartupState {
   spend: { team: number; other: number; acquisition: number };
   /** Cash that actually came in last month (after VAT, late invoices). */
   cashIn: number;
+  /** New paying customers won last month. */
+  newCustomers: number;
+  /** One-off cash changes since the last monthly step (events, raises). */
+  oneOffs: OneOff[];
 }
 
 export const EVENT_CATEGORIES = [

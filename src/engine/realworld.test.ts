@@ -131,7 +131,7 @@ describe('events from data', () => {
     let g = startRaise(newGame(setup));
     expect(g.state.raise).not.toBeNull();
     g = { ...g, pendingEventId: 'funding-winter' };
-    g = resolveEvent(g, cards, 'bootstrap');
+    g = resolveEvent(g, cards, 'focus-revenue');
     expect(g.state.raise).toBeNull();
     expect(g.log.at(-1)).toMatchObject({ kind: 'raise', outcome: 'failed' });
   });
@@ -186,6 +186,30 @@ describe('calibration', () => {
       let g = newGame({ ...setup, country: countryInfo(code) });
       for (let i = 0; i < 12 && g.status === 'playing'; i++) g = advanceMonth(g, []);
       expect(Number.isFinite(g.state.cash), code).toBe(true);
+    }
+  });
+});
+
+describe('event pacing', () => {
+  it('gives a quiet start and a breather after each event', async () => {
+    const { eventAllowed, EVENT_CONFIG } = await import('./events');
+    expect(eventAllowed(EVENT_CONFIG.graceMonths - 1, [])).toBe(false);
+    expect(eventAllowed(EVENT_CONFIG.graceMonths, [])).toBe(true);
+    expect(eventAllowed(6, [5])).toBe(false);
+    expect(eventAllowed(5 + EVENT_CONFIG.cooldownMonths, [5])).toBe(true);
+  });
+
+  it('every card has at least one choice with an upside', () => {
+    for (const c of cards) {
+      const good = c.choices.some(
+        (ch) =>
+          (ch.effects.cash ?? 0) > 0 ||
+          (ch.effects.demandMultiplier ?? 1) > 1 ||
+          (ch.effects.priceMultiplier ?? 1) > 1 ||
+          (ch.effects.costMultiplier ?? 1) < 1 ||
+          (ch.effects.churn ?? 0) < 0,
+      );
+      expect(good, c.id).toBe(true);
     }
   });
 });

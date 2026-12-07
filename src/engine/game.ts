@@ -7,7 +7,7 @@ import { believedParams, sampleParams } from './fog';
 import { deriveSeed, mulberry32 } from './rng';
 import { applyEffect, initialState, project, step } from './simulate';
 import { skillGaps } from './team';
-import { applyEventChoice, cardsFor, drawEvent, estimateImpact } from './events';
+import { applyEventChoice, cardsFor, drawEvent, estimateImpact, eventAllowed } from './events';
 import { contextFor, MODEL_CONFIG } from './model';
 import { isGameOver, killSwitchTriggers } from './rules';
 import { applyQuest } from './quests';
@@ -59,10 +59,10 @@ export function advanceMonth(g: GameState, cards: EventCard[]): GameState {
   next = { ...next, history: [...g.history, state] };
   if (isGameOver(state)) return { ...next, status: 'gameover' };
 
-  const card = drawEvent(
-    cardsFor(cards, g.setup.country),
-    mulberry32(deriveSeed(g.setup.seed, STREAM_EVENTS, state.month)),
-  );
+  const eventMonths = g.log.filter((e) => e.kind === 'event').map((e) => e.month);
+  const card = eventAllowed(state.month, eventMonths)
+    ? drawEvent(cardsFor(cards, g.setup.country), mulberry32(deriveSeed(g.setup.seed, STREAM_EVENTS, state.month)))
+    : null;
   if (card) return { ...next, pendingEventId: card.id };
   next = checkKillSwitch(next);
   return next;
@@ -219,7 +219,13 @@ function tickRaise(g: GameState): GameState {
   const roll = mulberry32(deriveSeed(g.setup.seed, STREAM_RAISE, g.state.month))();
   const closes = roll < raiseChance(g.state.monthlyRevenue);
   const state = closes
-    ? { ...g.state, raise: null, cash: g.state.cash + r.amount, ownership: g.state.ownership * (1 - r.dilution) }
+    ? {
+        ...g.state,
+        raise: null,
+        cash: g.state.cash + r.amount,
+        ownership: g.state.ownership * (1 - r.dilution),
+        oneOffs: [...g.state.oneOffs, { source: 'Investment round closed', amount: r.amount }],
+      }
     : { ...g.state, raise: null };
   const reason = closes ? undefined : 'Investors passed: not enough traction yet';
   return {

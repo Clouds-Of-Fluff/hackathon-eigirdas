@@ -168,6 +168,33 @@ pessimistic side (95% of the value, or 105% for costs and churn). For costs and
 churn a *higher* value is the bad direction, so their range is mirrored to keep
 the skew pessimistic. Tune everything in `FOG_CONFIG` in `src/engine/fog.ts`.
 
+## Evidence
+
+### Survey evidence
+
+- *Why startups fail* (CB Insights, 2021, 111 post-mortems): 38% ran out of
+  cash or could not raise more, 35% had no market need, 20% were outcompeted,
+  18% faced regulatory or legal challenges.
+- *Gen Z founders* (American Express and The Conduit, UK, Nov 2024, about
+  1,000 Gen Z workers): 67% of 18–27-year-olds aspire to own or lead a
+  business; 38% were not confident they could write a business plan.
+
+### How the evidence shapes the game
+
+| Evidence | What it justifies in Runway |
+|---|---|
+| 38% of failures ran out of cash | Cash runway is the health bar |
+| 35% had no market need | Quests: talk to customers, get a pre-order |
+| 20% were outcompeted | Recurring rival events |
+| 18% regulatory or legal | Regulation events |
+| Lithuania inflation 22.5% | Inflation event |
+| 38% unsure about a business plan | Why founders need a simulator first |
+
+### Limits
+
+Survey figures are UK or global, not specific to Lithuania. Quests are
+self-reported, so the game trusts the founder to be honest.
+
 ## Adding an event card
 
 Add an object to `src/data/events.json`. No code changes are needed. The file is
@@ -239,6 +266,12 @@ evidence never goes down. Rates are entered as decimals (0.05 for 5%).
 - **Team**: each person gets a name, role and skills. Missing skills change the game
   (game assumptions in `MODEL_CONFIG`): nobody on product & tech = costs +15%;
   nobody on sales or marketing = new customers −20%; nobody on finance = a warning.
+- **Pacing**: a month lasts 20 seconds. No events in the first 3 months, then at
+  least 3 months between events (`EVENT_CONFIG`). Each card has a choice with an
+  upside, and some cards are opportunities (accelerator, press, partnership).
+- **Money explained**: the "Month N: why?" panel and HQ list where last month's
+  cash came from and went (`monthLedger`). Event choices show their estimated
+  6-month cash effect, computed from your own numbers, not the hidden truth.
 - **Struggles**: pick from a list and describe your biggest problem. The game-over
   screen checks whether what you named is what actually cost the most.
 

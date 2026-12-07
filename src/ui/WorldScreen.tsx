@@ -16,6 +16,7 @@ import {
   startRaise,
 } from '../engine/game';
 import { runwayMonths } from '../engine/rules';
+import { choiceImpacts, monthLedger } from '../engine/ledger';
 import type { GameState } from '../engine/types';
 import {
   ENEMY_ACCEL,
@@ -36,10 +37,11 @@ import {
 import { followerCount, heartsFromRunway, moveActor, spawnPoint, stepToward } from '../world/entities';
 import { generateMap, HQ, ORACLE, PLAYER_START, zoneFor, type Pt } from '../world/map';
 import { drawFrame, drawHud } from '../world/render';
-import { CATEGORY_ICON } from './format';
+import { CATEGORY_ICON, money } from './format';
 import {
   EventDialog,
   HqDialog,
+  LedgerView,
   KillSwitchDialog,
   OracleDialog,
   PauseDialog,
@@ -85,6 +87,7 @@ const isTyping = (e: Event) => {
 export function WorldScreen({ game, setGame, onRestart }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [dialog, setDialogState] = useState<DialogState>(null);
+  const [ledgerOpen, setLedgerOpen] = useState(false);
 
   const map = useMemo(() => generateMap(game.setup.seed, QUESTS), [game.setup.seed]);
   const forecast = useMemo(() => gameForecast(game), [game.state, game.assumptions, game.setup.seed]);
@@ -371,6 +374,7 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
   const pendingCard = EVENT_CARDS.find((c) => c.id === game.pendingEventId);
   const competitors = game.setup.competitors;
   const competitor = competitors.length ? competitors[game.state.month % competitors.length] : 'A competitor';
+  const ledger = monthLedger(game);
   const quest = dialog?.kind === 'quest' ? QUESTS.find((q) => q.id === dialog.questId) : undefined;
 
   return (
@@ -384,6 +388,16 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
           ⏸
         </button>
       </div>
+      {ledger && !dialog && (
+        <details className="ledger-panel" open={ledgerOpen} onToggle={(e) => setLedgerOpen(e.currentTarget.open)}>
+          <summary>
+            Month {ledger.month}: {ledger.end - ledger.start >= 0 ? '+' : ''}
+            {money(ledger.end - ledger.start)} · why?
+          </summary>
+          <LedgerView ledger={ledger} />
+          <p className="small muted">Hover a line for the reason. Full story at HQ.</p>
+        </details>
+      )}
       <p className="controls">WASD / arrows or click to walk · E to talk · N skip month · Esc pause</p>
 
       {dialog?.kind === 'event' && pendingCard && (
@@ -392,6 +406,7 @@ export function WorldScreen({ game, setGame, onRestart }: Props) {
           startup={game.setup.startupName}
           competitor={competitor}
           country={game.setup.country.name}
+          impact={choiceImpacts(game, pendingCard)}
           onChoose={(choiceId) => {
             const next = resolveEvent(game, EVENT_CARDS, choiceId);
             const entry = next.log.at(-1);

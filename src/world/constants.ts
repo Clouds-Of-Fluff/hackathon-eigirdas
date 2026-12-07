@@ -9,7 +9,7 @@ export const WORLD_W = 1800;
 export const WORLD_H = 1200;
 
 /** Real seconds per game month while nothing is paused. */
-export const MONTH_SECONDS = 10;
+export const MONTH_SECONDS = 20;
 
 export const PLAYER_SPEED = 230;
 export const PLAYER_R = 14;

@@ -22,6 +22,8 @@ export function initialState(startingCash: number, teamSize = 0): StartupState {
     raise: null,
     spend: { team: 0, other: 0, acquisition: 0 },
     cashIn: 0,
+    newCustomers: 0,
+    oneOffs: [],
   };
 }
 
@@ -66,6 +68,8 @@ export function step(s: StartupState, p: Params, ctx: SimContext = NEUTRAL_CONTE
     receivables: queue,
     spend,
     cashIn,
+    newCustomers,
+    oneOffs: [],
   });
 }
 
@@ -87,7 +91,12 @@ export function project(
 
 /** Apply an event or choice effect: cash now, multipliers as an active effect. */
 export function applyEffect(s: StartupState, e: Effect, source: string): StartupState {
-  let next: StartupState = { ...s, cash: s.cash + (e.cash ?? 0) };
+  let next: StartupState = {
+    ...s,
+    cash: s.cash + (e.cash ?? 0),
+    oneOffs: e.cash ? [...(s.oneOffs ?? []), { source, amount: e.cash }] : s.oneOffs,
+    ownership: e.dilution ? s.ownership * (1 - e.dilution) : s.ownership,
+  };
   const lasting =
     e.costMultiplier !== undefined ||
     e.demandMultiplier !== undefined ||

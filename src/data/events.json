@@ -22,28 +22,32 @@
     "choices": [
       {
         "id": "raise-prices",
-        "label": "Raise prices 15%",
+        "label": "Raise prices 10%",
         "effects": {
-          "priceMultiplier": 1.15,
-          "churn": 0.03,
+          "priceMultiplier": 1.1,
+          "churn": 0.01,
           "durationMonths": 6
         },
-        "consequence": "Revenue per customer goes up, but some customers leave."
+        "consequence": "Each customer pays more. A few leave in the first months."
       },
       {
-        "id": "cut-team",
-        "label": "Cut the team",
+        "id": "renegotiate",
+        "label": "Renegotiate with suppliers",
         "effects": {
-          "costMultiplier": 0.85,
-          "demandMultiplier": 0.9
+          "cash": -1000,
+          "costMultiplier": 0.9,
+          "durationMonths": 12
         },
-        "consequence": "Burn drops for good, but a smaller team ships less and growth slows."
+        "consequence": "A small fee now, and most of the extra cost is cancelled for a year."
       },
       {
         "id": "absorb",
-        "label": "Absorb it",
-        "effects": {},
-        "consequence": "You eat the extra cost and hope it passes in six months."
+        "label": "Keep prices, win loyalty",
+        "effects": {
+          "churn": -0.01,
+          "durationMonths": 12
+        },
+        "consequence": "You eat the cost, but customers notice you did not raise prices and stay longer."
       }
     ]
   },
@@ -68,27 +72,32 @@
     "choices": [
       {
         "id": "cut-burn",
-        "label": "Cut burn by 20%",
+        "label": "Cut costs 15%",
         "effects": {
-          "costMultiplier": 0.8,
-          "demandMultiplier": 0.85
+          "costMultiplier": 0.85,
+          "demandMultiplier": 0.9,
+          "durationMonths": 6
         },
-        "consequence": "Longer runway, slower growth."
+        "consequence": "Longer runway for good. Growth slows for half a year."
       },
       {
         "id": "angel-loan",
-        "label": "Take an expensive angel loan",
+        "label": "Take an angel loan",
         "effects": {
           "cash": 15000,
-          "costMultiplier": 1.08
+          "costMultiplier": 1.05
         },
-        "consequence": "Cash now, interest payments forever."
+        "consequence": "Cash now, and interest payments every month."
       },
       {
-        "id": "bootstrap",
-        "label": "Keep going as planned",
-        "effects": {},
-        "consequence": "No new money. Your runway is what it is."
+        "id": "focus-revenue",
+        "label": "Focus on paying customers",
+        "effects": {
+          "priceMultiplier": 1.05,
+          "demandMultiplier": 0.95,
+          "durationMonths": 6
+        },
+        "consequence": "You stop chasing free users and charge a bit more."
       }
     ]
   },
@@ -97,7 +106,7 @@
     "title": "New EU data regulation",
     "description": "A new EU rule on handling user data takes effect. You must comply, which means lawyers and engineering time.",
     "category": "PESTEL-Legal",
-    "probability": 0.06,
+    "probability": 0.03,
     "basis": {
       "kind": "example",
       "note": "Real case: GDPR (2018) forced every company serving EU users to change how it handles data. Odds are a game assumption.",
@@ -111,12 +120,13 @@
     },
     "choices": [
       {
-        "id": "consultant",
-        "label": "Hire a compliance consultant",
+        "id": "selling-point",
+        "label": "Make privacy a selling point",
         "effects": {
-          "cash": -3000
+          "cash": -4000,
+          "demandMultiplier": 1.1
         },
-        "consequence": "Done properly and fast. Expensive."
+        "consequence": "Costly to do well, but \"privacy-first\" brings in new customers for good."
       },
       {
         "id": "diy",
@@ -135,7 +145,7 @@
           "cash": 4000,
           "demandMultiplier": 0.75
         },
-        "consequence": "You skip most of the compliance work and lose a quarter of your market."
+        "consequence": "You skip most of the work and lose a quarter of your market."
       }
     ]
   },
@@ -144,7 +154,7 @@
     "title": "A big AI model makes your core feature free",
     "description": "A major AI release now does what {startup} does, for free, inside a tool everyone already uses.",
     "category": "FiveForces-Substitutes",
-    "probability": 0.06,
+    "probability": 0.03,
     "basis": {
       "kind": "example",
       "note": "Real case: Chegg shares fell 48% in a day in May 2023 after it said ChatGPT was hurting new sign-ups. Odds are a game assumption.",
@@ -194,7 +204,7 @@
     "title": "Competitor cuts prices by 30%",
     "description": "{competitor} just cut its prices by 30%. Your customers are asking why you cost more.",
     "category": "FiveForces-Rivalry",
-    "probability": 0.08,
+    "probability": 0.04,
     "basis": {
       "kind": "assumption",
       "note": "Game design: the odds and size of this card are not based on data."
@@ -209,25 +219,30 @@
         "id": "match",
         "label": "Match their price",
         "effects": {
-          "priceMultiplier": 0.7
+          "priceMultiplier": 0.8,
+          "churn": -0.02
         },
-        "consequence": "You stay competitive, but your margins shrink for good."
+        "consequence": "Margins shrink for good, but customers have no reason to leave."
       },
       {
         "id": "differentiate",
         "label": "Differentiate on quality",
         "effects": {
           "costMultiplier": 1.1,
-          "churn": -0.02,
+          "churn": -0.03,
           "durationMonths": 6
         },
-        "consequence": "Costs more, but customers who stay are loyal."
+        "consequence": "Costs more for six months; the customers who stay are loyal."
       },
       {
-        "id": "ignore",
-        "label": "Ignore it",
-        "effects": {},
-        "consequence": "You wait it out and hope they cannot afford it for long."
+        "id": "win-switchers",
+        "label": "Win their unhappy customers",
+        "effects": {
+          "cash": -1500,
+          "demandMultiplier": 1.2,
+          "durationMonths": 4
+        },
+        "consequence": "Cheap prices often mean bad service. You target their complaints."
       }
     ]
   },
@@ -236,7 +251,7 @@
     "title": "Well-funded newcomer enters",
     "description": "A startup with a huge seed round launches in your space and starts buying ads everywhere.",
     "category": "FiveForces-NewEntrants",
-    "probability": 0.06,
+    "probability": 0.03,
     "basis": {
       "kind": "assumption",
       "note": "Game design: the odds and size of this card are not based on data."
@@ -266,10 +281,14 @@
         "consequence": "Fewer new customers, but they stay longer."
       },
       {
-        "id": "wait",
-        "label": "Watch and wait",
-        "effects": {},
-        "consequence": "Many well-funded newcomers burn out. Some do not."
+        "id": "integrate",
+        "label": "Offer to integrate with them",
+        "effects": {
+          "cash": -1000,
+          "demandMultiplier": 1.15,
+          "durationMonths": 6
+        },
+        "consequence": "Their marketing sends people your way too."
       }
     ]
   },
@@ -278,7 +297,7 @@
     "title": "Cloud provider raises prices",
     "description": "Your cloud provider raises prices by 10%. Moving away will not be free.",
     "category": "FiveForces-SupplierPower",
-    "probability": 0.07,
+    "probability": 0.035,
     "basis": {
       "kind": "example",
       "note": "Real case: from February 2024 AWS started charging for every public IPv4 address. Odds are a game assumption.",
@@ -326,7 +345,7 @@
     "title": "Biggest customer demands a discount",
     "description": "Your biggest customer wants 25% off, or they say they will switch to {competitor}.",
     "category": "FiveForces-BuyerPower",
-    "probability": 0.07,
+    "probability": 0.035,
     "basis": {
       "kind": "assumption",
       "note": "Game design: the odds and size of this card are not based on data."
@@ -335,11 +354,12 @@
     "choices": [
       {
         "id": "give-discount",
-        "label": "Give the discount",
+        "label": "Counter-offer 5% off for everyone",
         "effects": {
-          "priceMultiplier": 0.95
+          "priceMultiplier": 0.95,
+          "churn": -0.02
         },
-        "consequence": "They stay. Others may ask for the same."
+        "consequence": "A little less revenue; your biggest customer and others like them stay."
       },
       {
         "id": "say-no",
@@ -366,7 +386,7 @@
     "title": "Viral TikTok moment",
     "description": "Someone posted about {startup} and it blew up. Sign-ups are pouring in.",
     "category": "PESTEL-Social",
-    "probability": 0.07,
+    "probability": 0.035,
     "basis": {
       "kind": "assumption",
       "note": "Game design: the odds and size of this card are not based on data."
@@ -410,9 +430,119 @@
   {
     "id": "cofounder-burnout",
     "title": "Co-founder burnout",
-    "description": "Your co-founder is exhausted. Output is dropping unless you spend money to cover for them.",
+    "description": "Your co-founder is exhausted. Output drops for the next four months unless you do something.",
     "category": "Internal",
-    "probability": 0.06,
+    "probability": 0.03,
+    "basis": {
+      "kind": "assumption",
+      "note": "Game design: the odds and size of this card are not based on data."
+    },
+    "effects": {
+      "demandMultiplier": 0.8,
+      "durationMonths": 4
+    },
+    "choices": [
+      {
+        "id": "hire-help",
+        "label": "Hire temporary help",
+        "effects": {
+          "costMultiplier": 1.1,
+          "demandMultiplier": 1.25,
+          "durationMonths": 4
+        },
+        "consequence": "Costs more for four months, and output is back to normal."
+      },
+      {
+        "id": "break",
+        "label": "Give them a two-week break",
+        "effects": {
+          "demandMultiplier": 1.12,
+          "durationMonths": 4
+        },
+        "consequence": "Free, and a rested co-founder wins back most of the lost output."
+      },
+      {
+        "id": "push-through",
+        "label": "Push through",
+        "effects": {},
+        "consequence": "No extra cost, but growth stalls for four months."
+      }
+    ]
+  },
+  {
+    "id": "accelerator-offer",
+    "title": "An accelerator offers you a spot",
+    "description": "A startup accelerator likes {startup}. They offer money, mentors and a demo day in exchange for a small share.",
+    "category": "Internal",
+    "probability": 0.03,
+    "basis": {
+      "kind": "example",
+      "note": "Real example: Y Combinator invests $500,000, of which $125,000 is for 7% of the company. Odds and size here are game assumptions.",
+      "source": {
+        "name": "Y Combinator: the YC deal",
+        "url": "https://www.ycombinator.com/deal"
+      }
+    },
+    "effects": {},
+    "choices": [
+      {
+        "id": "accept",
+        "label": "Accept: €20,000 for 7%",
+        "effects": {
+          "cash": 20000,
+          "dilution": 0.07,
+          "demandMultiplier": 1.1,
+          "durationMonths": 6
+        },
+        "consequence": "Money in the bank, and demo day brings attention."
+      },
+      {
+        "id": "decline",
+        "label": "Decline and keep 100%",
+        "effects": {},
+        "consequence": "You stay fully independent."
+      }
+    ]
+  },
+  {
+    "id": "press-feature",
+    "title": "A big news site writes about you",
+    "description": "A journalist covered {startup}. Thousands of people are reading about you today.",
+    "category": "PESTEL-Social",
+    "probability": 0.03,
+    "basis": {
+      "kind": "assumption",
+      "note": "Game design: the odds and size of this card are not based on data."
+    },
+    "effects": {
+      "demandMultiplier": 1.5,
+      "durationMonths": 1
+    },
+    "choices": [
+      {
+        "id": "launch-offer",
+        "label": "Run a launch offer",
+        "effects": {
+          "cash": -1000,
+          "demandMultiplier": 1.3,
+          "durationMonths": 2
+        },
+        "consequence": "You turn readers into customers while the story is fresh."
+      },
+      {
+        "id": "let-it-be",
+        "label": "Enjoy it",
+        "effects": {},
+        "consequence": "A nice bump this month."
+      }
+    ]
+  },
+  {
+    "id": "partnership-offer",
+    "title": "A bigger company wants to resell you",
+    "description": "An established company wants to offer {startup} to its customers, for a cut of the price.",
+    "category": "FiveForces-BuyerPower",
+    "probability": 0.03,
     "basis": {
       "kind": "assumption",
       "note": "Game design: the odds and size of this card are not based on data."
@@ -420,31 +550,29 @@
     "effects": {},
     "choices": [
       {
-        "id": "hire-help",
-        "label": "Hire a contractor",
+        "id": "accept",
+        "label": "Accept: they take 15%",
         "effects": {
-          "costMultiplier": 1.15,
-          "durationMonths": 4
+          "priceMultiplier": 0.85,
+          "demandMultiplier": 1.35
         },
-        "consequence": "Burn rises for four months, but output holds."
+        "consequence": "Less per customer, many more customers, for good."
       },
       {
-        "id": "push-through",
-        "label": "Push through",
+        "id": "pilot",
+        "label": "Try a 3-month pilot",
         "effects": {
-          "demandMultiplier": 0.75,
-          "durationMonths": 4
+          "demandMultiplier": 1.2,
+          "priceMultiplier": 0.9,
+          "durationMonths": 3
         },
-        "consequence": "No extra cost, but growth stalls for four months."
+        "consequence": "You test it before committing."
       },
       {
-        "id": "break",
-        "label": "Take a two-week break",
-        "effects": {
-          "demandMultiplier": 0.9,
-          "durationMonths": 1
-        },
-        "consequence": "A short dip, then everyone is back at full speed."
+        "id": "decline",
+        "label": "Decline",
+        "effects": {},
+        "consequence": "You keep your full price and your own channel."
       }
     ]
   }

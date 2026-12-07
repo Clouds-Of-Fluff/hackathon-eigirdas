@@ -58,7 +58,23 @@ const EFFECT_KEYS: (keyof Effect)[] = [
   'cash',
   'durationMonths',
   'failsRaise',
+  'dilution',
 ];
+
+/** Pacing: no events in the first months, and a breather after each one. */
+export const EVENT_CONFIG = {
+  /** No events before this month. */
+  graceMonths: 3,
+  /** At least this many months between two events. */
+  cooldownMonths: 3,
+};
+
+/** Whether an event may be drawn this month, given the months of earlier events. */
+export function eventAllowed(month: number, eventMonths: number[]): boolean {
+  if (month < EVENT_CONFIG.graceMonths) return false;
+  const lastEvent = eventMonths.length ? Math.max(...eventMonths) : -Infinity;
+  return month - lastEvent >= EVENT_CONFIG.cooldownMonths;
+}
 
 function checkEffect(e: unknown, where: string): Effect {
   if (typeof e !== 'object' || e === null) throw new Error(`${where}: effects must be an object`);
