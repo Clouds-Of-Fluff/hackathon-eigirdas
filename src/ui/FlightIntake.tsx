@@ -14,6 +14,24 @@ interface Props {
 
 const PROMPTS = ['What do you sell?', 'Who pays for it?', 'How do you make money?', 'Who else does this?'];
 
+const WHY = [
+  {
+    icon: '🧪',
+    title: 'Test your venture',
+    text: ' Seven situations written for your startup show how your plan holds up under pressure.',
+  },
+  {
+    icon: '☄️',
+    title: 'Learn the challenges ahead',
+    text: ' Cash crunches, outages, price wars, copycats and thinking traps that real founders face.',
+  },
+  {
+    icon: '🧭',
+    title: 'See where you could pivot',
+    text: ' The questions you miss point to weak spots: a different niche, customer group or business model.',
+  },
+];
+
 const EXAMPLE =
   'Bake Box delivers a weekly box of fresh pastries from local bakeries to offices in Vilnius. Offices pay a monthly subscription per team. We have 12 paying offices and compete with Wolt and supermarket deliveries.';
 
@@ -22,6 +40,7 @@ export function FlightIntake({ onReady, onBack }: Props) {
   const [name, setName] = useState(last.name);
   const [summary, setSummary] = useState(last.summary);
   const [loading, setLoading] = useState(false);
+  const [step, setStep] = useState<'why' | 'form'>('why');
   const length = summary.trim().length;
   const ok = length >= SUMMARY_MIN;
 
@@ -48,7 +67,40 @@ export function FlightIntake({ onReady, onBack }: Props) {
         )}
       </SpaceScene>
 
+      {step === 'why' ? (
+        <div className="flight-card">
+          <h1 className="intake-title">Why fly?</h1>
+          <p className="muted">
+            Most startups don't fail because of a bad idea. They fail on a crisis they didn't plan for, a rival
+            they didn't see coming, or a number they read wrong. This flight lets you meet those moments in five
+            minutes, before they happen for real.
+          </p>
+          <ul className="why-list">
+            {WHY.map((w) => (
+              <li key={w.title}>
+                <span className="why-icon" aria-hidden>
+                  {w.icon}
+                </span>
+                <span>
+                  <strong>{w.title}</strong>
+                  <span className="small muted">{w.text}</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="small muted">
+            After every answer you see why the best move is right, with the startup principle behind it and a
+            source. After the flight you get a venture check: where you're strong, and where to test or pivot.
+          </p>
+          <button className="primary" onClick={() => setStep('form')}>
+            Describe my startup →
+          </button>
+        </div>
+      ) : (
       <div className="flight-card">
+        <button className="link small" onClick={() => setStep('why')}>
+          ← Why play this?
+        </button>
         <h1 className="intake-title">Tell us about your startup</h1>
         <p className="muted">
           You'll get seven questions about <strong>your</strong> startup: crises, competitors and tricky calls. Good
@@ -98,6 +150,7 @@ export function FlightIntake({ onReady, onBack }: Props) {
           standard startup questions instead.
         </p>
       </div>
+      )}
     </div>
   );
 }

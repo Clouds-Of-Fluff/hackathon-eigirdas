@@ -5,6 +5,7 @@
 // The game falls back to built-in questions when this fails, so errors here are never fatal.
 
 import Anthropic from '@anthropic-ai/sdk';
+import THEORIES from '../src/data/theory.json';
 
 const SCHEMA = {
   type: 'object',
@@ -17,9 +18,10 @@ const SCHEMA = {
       items: {
         type: 'object',
         additionalProperties: false,
-        required: ['category', 'prompt', 'options'],
+        required: ['category', 'theory', 'prompt', 'options'],
         properties: {
           category: { type: 'string', enum: ['Crisis', 'Competition', 'Critical thinking'] },
+          theory: { type: 'string', enum: THEORIES.map((t) => t.id) },
           prompt: { type: 'string' },
           options: {
             type: 'array',
@@ -52,6 +54,10 @@ Each question:
 - Exactly 4 answers. One is the move experienced founders and investors would rate best (score 100). The other three are tempting mistakes real founders make, with partial credit: roughly one at 50-85, one at 20-45, one at 0-15. Never two answers at 100.
 - Keep the four answers about the same length and tone, so the best one doesn't stand out. Under 90 characters each.
 - "why": one plain sentence explaining why that answer is good or bad.
+- "theory": the id of the principle below that best explains why the 100-point answer is right. Build the best answer on that principle, so the game can show it as the reason.
+
+Principles (id: idea):
+${THEORIES.map((t) => `- ${t.id}: ${t.name}. ${t.idea}`).join('\n')}
 
 Use plain, everyday English. Don't state facts about real companies; say "a well-funded rival" or "a big tech company" instead. If the description is vague, make reasonable assumptions about a typical startup of that kind.
 startupName: the startup's name if given or obvious, otherwise a short neutral label like "your app".`;

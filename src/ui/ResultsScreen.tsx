@@ -3,6 +3,7 @@ import { GAMES, MAX_GAME_POINTS } from '../engine/games';
 import { gameProgress, gameTotal, shareText, tierSquares } from '../engine/progress';
 import { bestFirst, optionPoints, tierFor, TIERS } from '../engine/score';
 import type { DayProgress, GameId, Question } from '../engine/types';
+import { TheoryNote } from './TheoryNote';
 
 interface Props {
   game: GameId;
@@ -107,6 +108,7 @@ export function ResultsScreen({ game, questions, day, dateKey, upNext, onHome, o
                   </li>
                 ))}
               </ul>
+              {q.theory && <TheoryNote q={q} attempt={a} compact />}
               {q.source && (
                 <p className="small">
                   Source:{' '}

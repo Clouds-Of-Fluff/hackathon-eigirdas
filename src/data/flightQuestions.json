@@ -3,6 +3,7 @@
     "id": "fc-cash-crunch",
     "game": "flight",
     "category": "Crisis",
+    "theory": "late-payments",
     "prompt": "A payment from your biggest customer is three months late and {startup} has six weeks of cash left. What do you do first?",
     "options": [
       { "id": "plan", "text": "Cut to essentials and plan for the payment never arriving", "score": 100, "why": "Plan for the worst case; if the money comes, you're ahead." },
@@ -15,6 +16,7 @@
     "id": "fc-outage",
     "game": "flight",
     "category": "Crisis",
+    "theory": "crisis-communication",
     "prompt": "{startup} goes down for a full day and angry customers are posting about it. What do you do first, once it's back up?",
     "options": [
       { "id": "honest", "text": "Tell customers what broke, what you fixed and how you'll prevent it", "score": 100, "why": "Honesty after an outage builds more trust than silence." },
@@ -27,6 +29,7 @@
     "id": "fc-key-person",
     "game": "flight",
     "category": "Crisis",
+    "theory": "bus-factor",
     "prompt": "The only engineer who understands {startup}'s core system says they're leaving in a month. What's your first move?",
     "options": [
       { "id": "handover", "text": "Make a handover plan: documentation and pairing with someone", "score": 100, "why": "The real risk is the knowledge leaving, so capture it first." },
@@ -39,6 +42,7 @@
     "id": "fc-regulation",
     "game": "flight",
     "category": "Crisis",
+    "theory": "regulation",
     "prompt": "A new rule may make part of {startup}'s product illegal in a year. What do you do now?",
     "options": [
       { "id": "expert", "text": "Get a lawyer's read on exactly what changes for you", "score": 100, "why": "Know the real impact before you change course." },
@@ -51,6 +55,7 @@
     "id": "fc-bad-review",
     "game": "flight",
     "category": "Crisis",
+    "theory": "crisis-communication",
     "prompt": "A well-known blogger writes a harsh, partly unfair review of {startup}. What do you do?",
     "options": [
       { "id": "fix-true", "text": "Fix what's true in it and reply calmly with facts", "score": 100, "why": "Turns a critic's audience into people who see you listen." },
@@ -63,6 +68,7 @@
     "id": "fc-price-war",
     "game": "flight",
     "category": "Competition",
+    "theory": "positioning",
     "prompt": "Your main competitor cuts prices by 40%. Several {startup} customers ask for a discount. What do you do?",
     "options": [
       { "id": "value", "text": "Ask customers what they value most, and sell on that", "score": 100, "why": "If you win on something besides price, a price war isn't your war." },
@@ -75,6 +81,7 @@
     "id": "fc-big-tech",
     "game": "flight",
     "category": "Competition",
+    "theory": "positioning",
     "prompt": "A tech giant announces a free feature that does what {startup} does. What do you do first?",
     "options": [
       { "id": "gap", "text": "Find the customers their generic version will serve badly", "score": 100, "why": "Giants build for everyone; specialists win the customers with special needs." },
@@ -87,6 +94,7 @@
     "id": "fc-copycat",
     "game": "flight",
     "category": "Competition",
+    "theory": "talk-to-users",
     "prompt": "A new startup copies {startup}'s product almost exactly and raises a big round. What's your best response?",
     "options": [
       { "id": "speed", "text": "Out-learn them: talk to customers more and ship what they need", "score": 100, "why": "A copy is always one step behind the customer insight behind it." },
@@ -99,6 +107,7 @@
     "id": "fc-poach",
     "game": "flight",
     "category": "Competition",
+    "theory": "retention-people",
     "prompt": "A competitor tries to hire away {startup}'s best salesperson with a much bigger salary. What do you do?",
     "options": [
       { "id": "talk", "text": "Ask what they really want next, and see if you can offer it", "score": 100, "why": "People leave for growth and trust as often as for money." },
@@ -111,6 +120,7 @@
     "id": "fc-incumbent-partner",
     "game": "flight",
     "category": "Competition",
+    "theory": "protect-assets",
     "prompt": "An established company in {startup}'s market offers a partnership, but wants to see your customer list first. What do you do?",
     "options": [
       { "id": "terms", "text": "Agree on clear terms and an NDA before sharing anything", "score": 100, "why": "Partners can become competitors; protect your most valuable asset." },
@@ -123,6 +133,7 @@
     "id": "fc-survey-bias",
     "game": "flight",
     "category": "Critical thinking",
+    "theory": "selection-bias",
     "prompt": "90% of {startup}'s users say in a survey that they love the product. What should you conclude?",
     "options": [
       { "id": "bias", "text": "Little yet: happy users answer surveys, unhappy ones leave", "score": 100, "why": "Survivors answer surveys; the people who left can't." },
@@ -135,6 +146,7 @@
     "id": "fc-correlation",
     "game": "flight",
     "category": "Critical thinking",
+    "theory": "correlation",
     "prompt": "At {startup}, users who use feature X stay twice as long. Someone says: force everyone to use feature X. Your view?",
     "options": [
       { "id": "test", "text": "Test it: nudge a random group toward X and compare", "score": 100, "why": "Engaged users may use X because they're engaged, not the other way round." },
@@ -147,6 +159,7 @@
     "id": "fc-sunk-cost",
     "game": "flight",
     "category": "Critical thinking",
+    "theory": "sunk-cost",
     "prompt": "{startup} has spent eight months on a feature that early tests show customers don't use. What do you do?",
     "options": [
       { "id": "decide-fresh", "text": "Decide as if starting today: would you build it now?", "score": 100, "why": "The eight months are gone either way; only the future cost matters." },
@@ -159,6 +172,7 @@
     "id": "fc-one-big-number",
     "game": "flight",
     "category": "Critical thinking",
+    "theory": "startup-growth",
     "prompt": "{startup}'s revenue doubled this month. An investor asks if growth is real. What do you check first?",
     "options": [
       { "id": "source", "text": "Where it came from: many customers, or one big deal?", "score": 100, "why": "One-off deals look like growth but don't repeat." },
@@ -171,6 +185,7 @@
     "id": "fc-loud-customer",
     "game": "flight",
     "category": "Critical thinking",
+    "theory": "mom-test",
     "prompt": "One very loud customer demands a feature and says \"everyone wants this\". How do you decide whether {startup} should build it?",
     "options": [
       { "id": "evidence", "text": "Check how many other customers actually ask for it or need it", "score": 100, "why": "One loud voice isn't data; count before you build." },

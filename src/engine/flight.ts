@@ -48,6 +48,7 @@ export interface AiFlight {
   startupName?: string;
   questions: {
     category: string;
+    theory: string;
     prompt: string;
     options: { text: string; score: number; why: string }[];
   }[];
@@ -60,6 +61,7 @@ export function fromAi(raw: AiFlight, seed: string): Question[] {
     id: `ai-${i + 1}`,
     game: 'flight',
     category: q.category as Category,
+    theory: String(q.theory ?? ''),
     prompt: String(q.prompt ?? '').trim(),
     options: (q.options ?? []).map((o, j) => ({
       id: 'abcd'[j] ?? `x${j}`,

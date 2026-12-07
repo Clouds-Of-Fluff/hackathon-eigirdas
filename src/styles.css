@@ -1015,6 +1015,140 @@ table.tiers td {
   }
 }
 
+/* Why the best answer is right: shown after each flight answer and in the review. */
+.theory {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  text-align: left;
+}
+
+.theory p {
+  margin: 4px 0;
+}
+
+.theory-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.theory-best {
+  font-size: 1rem;
+}
+
+.theory-card {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--line);
+}
+
+.theory-compact .theory-card {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.theory-missed {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 93, 93, 0.1);
+  border-left: 3px solid var(--red);
+}
+
+.theory a {
+  display: inline-block;
+  margin-top: 4px;
+  color: var(--accent);
+  word-break: break-word;
+}
+
+/* Before the flight: why play. */
+.why-list {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  display: grid;
+  gap: 10px;
+}
+
+.why-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.why-list li > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.why-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* After the flight: the venture check. */
+.venture-check {
+  margin: 20px 0 4px;
+  text-align: left;
+  display: grid;
+  gap: 12px;
+}
+
+.venture-check h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.vc-row {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.vc-row p {
+  margin: 6px 0 0;
+}
+
+.vc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.vc-bar {
+  height: 6px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.vc-bar > div {
+  height: 100%;
+  background: var(--accent);
+}
+
+.vc-weak .vc-bar > div {
+  background: #ffb02e;
+}
+
+.vc-todo {
+  padding-left: 10px;
+  border-left: 3px solid #ffb02e;
+}
+
 .planets-found {
   display: flex;
   align-items: center;

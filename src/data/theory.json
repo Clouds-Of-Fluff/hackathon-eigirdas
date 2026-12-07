@@ -1,0 +1,122 @@
+[
+  {
+    "id": "mom-test",
+    "name": "The Mom Test",
+    "idea": "Ask people about what they did in the past, not what they think or would do. Compliments, opinions and \"I'd buy that\" are not evidence.",
+    "ifMissed": "Talk to five customers about the last time they had the problem and what they did about it, before you build or change anything.",
+    "source": { "name": "The Mom Test", "url": "https://www.momtestbook.com/" },
+    "inRepo": true
+  },
+  {
+    "id": "talk-to-users",
+    "name": "Talk to users",
+    "idea": "The startup that understands its customers best wins. Talking to users every week beats guessing, copying or out-spending.",
+    "ifMissed": "Book weekly customer calls. If rivals keep winning, the calls will show which customers you serve best: that is where to focus or pivot.",
+    "source": { "name": "Y Combinator: How to talk to users", "url": "https://www.ycombinator.com/library/6g-how-to-talk-to-users" },
+    "inRepo": true
+  },
+  {
+    "id": "dont-scale",
+    "name": "Do things that don't scale",
+    "idea": "Early on, win customers one by one and serve them by hand. That close contact teaches you what to build.",
+    "ifMissed": "Pick ten customers and serve them personally for a month. What they value is your real product.",
+    "source": { "name": "Paul Graham: Do things that don't scale", "url": "https://paulgraham.com/ds.html" },
+    "inRepo": true
+  },
+  {
+    "id": "startup-growth",
+    "name": "Startup = Growth",
+    "idea": "Real growth is repeatable: many customers, coming back, week after week. One big deal or one good month is not a growth rate.",
+    "ifMissed": "Track weekly growth from many customers. If it only comes from one or two big deals, test whether a different customer group grows by itself.",
+    "source": { "name": "Paul Graham: Startup = Growth", "url": "https://paulgraham.com/growth.html" },
+    "inRepo": true
+  },
+  {
+    "id": "cheapest-test",
+    "name": "Cheapest test first",
+    "idea": "Before betting months on an idea, test it the cheapest way that gives a real answer: talk to 10 people, a landing page, 3 pre-orders or a €100 ad test.",
+    "ifMissed": "Write down the riskiest assumption about your startup and the cheapest test that would prove it wrong. Run it this week.",
+    "source": { "name": "Wikipedia: Lean startup", "url": "https://en.wikipedia.org/wiki/Lean_startup" },
+    "inRepo": true
+  },
+  {
+    "id": "late-payments",
+    "name": "Plan for late payments",
+    "idea": "In B2B, a large share of invoices are paid late. Cash runs out on the day the money doesn't arrive, not on the day you invoiced.",
+    "ifMissed": "Plan your runway as if your biggest customer pays three months late. If that kills you, cut costs, ask for deposits or spread your revenue over more customers.",
+    "source": { "name": "Atradius Payment Practices Barometer, Western Europe 2024", "url": "https://atradius.us/reports/payment-practices-barometer-b2b-payment-practices-trends-western-europe-2024.html" },
+    "inRepo": true
+  },
+  {
+    "id": "regulation",
+    "name": "Know the rule before you react",
+    "idea": "New rules like the GDPR change what you may do with data and products. Find out exactly what applies to you before changing course.",
+    "ifMissed": "List which parts of your product touch personal data or a regulated activity. Those are where a forced pivot could come from.",
+    "source": { "name": "European Commission: data protection (GDPR)", "url": "https://commission.europa.eu/law/law-topic/data-protection_en" },
+    "inRepo": true
+  },
+  {
+    "id": "crisis-communication",
+    "name": "Crisis communication",
+    "idea": "When something goes wrong in public, explain quickly and honestly what happened, what you fixed and what changes. Silence and blame make it worse.",
+    "ifMissed": "Write a one-page crisis plan now: who speaks, what you say in the first hour, and where you post it.",
+    "source": { "name": "Wikipedia: Crisis communication", "url": "https://en.wikipedia.org/wiki/Crisis_communication" },
+    "inRepo": false
+  },
+  {
+    "id": "bus-factor",
+    "name": "Bus factor",
+    "idea": "If one person leaving would stop your startup, that is a risk to fix before it happens: document, share and pair up.",
+    "ifMissed": "Name the one person each key system depends on, and have them teach someone else this month.",
+    "source": { "name": "Wikipedia: Bus factor", "url": "https://en.wikipedia.org/wiki/Bus_factor" },
+    "inRepo": false
+  },
+  {
+    "id": "positioning",
+    "name": "Compete on more than price",
+    "idea": "Porter's generic strategies: win on lowest cost, on being different, or by serving one niche best. A small startup rarely wins on lowest cost.",
+    "ifMissed": "Ask your best customers why they chose you. If the answer is only price, look at pivoting to a niche or a feature big rivals can't serve well.",
+    "source": { "name": "Wikipedia: Porter's generic strategies", "url": "https://en.wikipedia.org/wiki/Porter%27s_generic_strategies" },
+    "inRepo": false
+  },
+  {
+    "id": "protect-assets",
+    "name": "Protect what makes you valuable",
+    "idea": "Partners can turn into competitors. Agree on terms and sign an NDA before you share customer lists, data or know-how.",
+    "ifMissed": "List your three most valuable assets (customers, data, know-how) and check who can see them today.",
+    "source": { "name": "Wikipedia: Non-disclosure agreement", "url": "https://en.wikipedia.org/wiki/Non-disclosure_agreement" },
+    "inRepo": false
+  },
+  {
+    "id": "retention-people",
+    "name": "People stay for more than money",
+    "idea": "Good people leave for growth, trust and purpose as often as for salary. Ask what they want before a rival does.",
+    "ifMissed": "Have a one-to-one with each key team member about what they want next year.",
+    "source": { "name": "Wikipedia: Employee retention", "url": "https://en.wikipedia.org/wiki/Employee_retention" },
+    "inRepo": false
+  },
+  {
+    "id": "selection-bias",
+    "name": "Selection bias",
+    "idea": "The people who answer are not everyone. Happy users fill in surveys; unhappy ones have already left. Check behaviour such as retention and churn.",
+    "ifMissed": "Compare what users say with what they do: retention after 1 and 3 months. If they differ, trust the behaviour.",
+    "source": { "name": "ChartMogul: What is a good customer churn rate", "url": "https://chartmogul.com/blog/good-customer-churn-rate/" },
+    "inRepo": true
+  },
+  {
+    "id": "correlation",
+    "name": "Correlation is not causation",
+    "idea": "Two things moving together doesn't mean one causes the other. Test it: change one thing for a random group and compare.",
+    "ifMissed": "Before acting on a pattern in your data, run a small A/B test to see if it holds.",
+    "source": { "name": "Wikipedia: Correlation does not imply causation", "url": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation" },
+    "inRepo": false
+  },
+  {
+    "id": "sunk-cost",
+    "name": "Sunk cost fallacy",
+    "idea": "Time and money already spent are gone whatever you do next. Decide on future costs and benefits only.",
+    "ifMissed": "For each big project ask: if we were starting today, would we build this? If not, it's a pivot candidate.",
+    "source": { "name": "Wikipedia: Sunk cost", "url": "https://en.wikipedia.org/wiki/Sunk_cost" },
+    "inRepo": false
+  }
+]

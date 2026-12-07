@@ -1,6 +1,7 @@
 // Validate questions: the daily bank once on load, and each flight's questions when they arrive.
 
 import { GAMES, QUESTIONS_PER_GAME } from './games';
+import { THEORY_IDS } from './theory';
 import { CATEGORIES, GAME_IDS, isDailyGame, type GameId, type Question } from './types';
 
 const ALL_GAMES: readonly GameId[] = [...GAME_IDS, 'flight'];
@@ -19,6 +20,7 @@ export function validateQuestion(q: Question, where: string, errors: string[]): 
   if (q.source && (typeof q.source.name !== 'string' || typeof q.source.url !== 'string'))
     errors.push(`${where}: source needs a name and url.`);
   if (q.game === 'flight' && !CATEGORIES.includes(q.category!)) errors.push(`${where}: unknown category.`);
+  if (q.game === 'flight' && !THEORY_IDS.includes(q.theory ?? '')) errors.push(`${where}: unknown theory "${q.theory}".`);
   if (!Array.isArray(q.options) || q.options.length !== 4) {
     errors.push(`${where}: needs exactly four options.`);
     return;

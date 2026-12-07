@@ -21,6 +21,7 @@ import { tierFor } from '../engine/score';
 import type { DayProgress, FlightRun } from '../engine/types';
 import { AnswerPanel, Timer } from './AnswerPanel';
 import { SpaceScene, type ScenePhase } from './SpaceScene';
+import { TheoryNote } from './TheoryNote';
 import { useRound } from './useRound';
 
 interface Props {
@@ -105,6 +106,7 @@ export function FlightScreen({ run, setRun, onExit, onFinish }: Props) {
           onAnswer={r.answer}
           onNext={r.next}
           outcome={outcome}
+          extra={r.attempt && <TheoryNote q={r.q} attempt={r.attempt} />}
         />
       </div>
     </div>

@@ -9,14 +9,22 @@ No account. Progress and an optional nickname are saved in your browser. The onl
 
 ## Startup flight
 
+**Why play it:** to test your venture before reality does, learn the challenges founders run into (crises, competitors, thinking traps), and see where you might need to pivot. The game opens with a short "Why fly?" screen that says this.
+
 1. Write what your startup does, for whom, how it makes money and who you compete with (40–1,500 characters). The startup name is optional. The summary is sent to Claude through `api/flight.ts`.
 2. Seven questions, 40 seconds each. As the timer runs down the comet gets closer.
 3. Answers worth **60 points or more** dodge the comet and fly the rocket on to the next planet. The first time you reach a planet you get a "New planet" banner.
 4. Below 60, or no answer in time, the comet hits and you fall back one planet. **Two misses in a row** crash you back to Earth.
 5. The planets, from Earth: The Moon → Mars → Jupiter → Saturn → Neptune → Crystallis 💎 → Nova Prime ✨. Seven perfect calls reach Nova Prime. The results show where you ended, how far you got and which planets you found.
-6. **New flight** starts again, with the last summary filled in.
+6. After every answer you see the best answer, why it's right, and the **startup principle** behind it with a source link. If you missed it, you also get a "Test your venture" step: what to check or where to consider a pivot.
+7. After the flight, the **venture check** scores Crisis, Competition and Critical thinking separately and lists what to test for each question you missed. The review below repeats the principle for every question.
+8. **New flight** starts again, with the last summary filled in.
 
 If Claude can't be reached (no API key, rate limit, timeout or a reply that fails the checks), the flight uses 15 built-in questions from `src/data/flightQuestions.json` with your startup's name filled in, and says so.
+
+### The theory
+
+`src/data/theory.json` holds 15 startup principles. Each flight question names one in its `theory` field, and Claude must pick one from this list for every question it writes. Most come from sources this project already used: The Mom Test, YC's "How to talk to users", Paul Graham's "Do things that don't scale" and "Startup = Growth", the Atradius late-payment report, the EU's GDPR page, ChartMogul on churn, and the validation quests (talk to 10 people, landing page, pre-orders, €100 ad test). These are marked `"inRepo": true`. The rest are standard concepts linked to Wikipedia: crisis communication, bus factor, Porter's generic strategies, NDAs, employee retention, correlation vs causation and the sunk cost fallacy.
 
 ### API key
 
@@ -59,6 +67,10 @@ npm run build    # type-check and production build
 npx tsc -p api   # type-check the serverless function
 ```
 
+### On a phone
+
+The game is built phone first. To try it on your phone while developing, run `npm run dev:phone` and open the "Network" address it prints (like `http://192.168.1.20:5173`) on a phone on the same Wi-Fi. Windows may ask to allow Node.js through the firewall; allow it for private networks. For a link that works anywhere, deploy to Vercel. On the phone, "Add to Home Screen" opens it full screen like an app.
+
 ## Folder structure
 
 ```
@@ -69,6 +81,7 @@ src/
     types.ts           Question, Option, GameId, Attempt, DayProgress, FlightRun, Tier
     games.ts           The games: icon, timer, scoring rule, track stages; DODGE_POINTS
     flight.ts          Flight mix, built-in questions, checking Claude's reply, planets and flightPath()
+    theory.ts          The principles, theoryFor(), ventureCheck() by category
     rng.ts             Seeded mulberry32 random numbers
     daily.ts           todayKey(), pickDailySet(): the day's 4 × 7 questions with seeded button order
     score.ts           pointsFor(), yearRankPoints(), tierFor()
@@ -78,6 +91,7 @@ src/
   data/
     questions.json     The daily question bank
     flightQuestions.json  Built-in flight questions, used when Claude can't be reached
+    theory.json        The startup principles behind the flight answers
   storage.ts           Daily progress, flight, last summary and nickname in localStorage (key bizup.daily.v1)
   content.ts           Loads and validates the bank once
   flightApi.ts         Calls /api/flight, falls back to the built-in questions
@@ -88,7 +102,9 @@ src/
     useRound.ts        Shared round logic: timer, answer, next, keys, resume
     AnswerPanel.tsx    Timer bar, question, four buttons, reveal
     GameScreen.tsx     A daily game: AnswerPanel plus the track
-    FlightIntake.tsx   Startup summary form and launch countdown
+    FlightIntake.tsx   "Why fly?" intro, startup summary form and launch countdown
+    TheoryNote.tsx     Best answer, why it's right, the principle and what to test
+    VentureCheck.tsx   Score by category and where to test or pivot
     FlightScreen.tsx   The flight: scene, HUD, altimeter, AnswerPanel
     SpaceScene.tsx     Rocket, comet, Earth, the planets and the banners (SVG + CSS animation)
     Track.tsx          The rise track (vertical on desktop, a bar on phones)

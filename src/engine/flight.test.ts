@@ -24,6 +24,7 @@ function aiReply(): AiFlight {
     startupName: 'Bake Box',
     questions: cats.map((category, i) => ({
       category,
+      theory: 'mom-test',
       prompt: `Situation ${i + 1}. What do you do first?`,
       options: [
         { text: 'Best move', score: 100, why: 'Because.' },
@@ -86,6 +87,13 @@ describe('fromAi', () => {
     const three = aiReply();
     three.questions[0].options.pop();
     expect(() => fromAi(three, 'f1')).toThrow(/four options/);
+  });
+
+  it('keeps the theory and rejects an unknown one', () => {
+    expect(fromAi(aiReply(), 'f1')[0].theory).toBe('mom-test');
+    const r = aiReply();
+    r.questions[4].theory = 'astrology';
+    expect(() => fromAi(r, 'f1')).toThrow(/unknown theory/);
   });
 
   it('rejects an unknown category and a missing reply', () => {

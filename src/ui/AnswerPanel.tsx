@@ -1,5 +1,6 @@
 // The question, four answer buttons, timer bar and the reveal after answering.
 
+import type { ReactNode } from 'react';
 import { GAMES } from '../engine/games';
 import { optionPoints, tierFor, TIERS } from '../engine/score';
 import type { Attempt, GameId, Question } from '../engine/types';
@@ -17,6 +18,8 @@ interface Props {
   onNext: () => void;
   /** Extra line shown above the why, e.g. "Dodged!" in the flight. */
   outcome?: string;
+  /** Shown under the why after answering, e.g. the theory behind the best answer. */
+  extra?: ReactNode;
 }
 
 export function Timer({ live, revealed, msLeft, seconds }: Pick<Props, 'live' | 'revealed' | 'msLeft' | 'seconds'>) {
@@ -31,7 +34,7 @@ export function Timer({ live, revealed, msLeft, seconds }: Pick<Props, 'live' | 
   );
 }
 
-export function AnswerPanel({ game, q, live, attempt, isLast, onAnswer, onNext, outcome }: Props) {
+export function AnswerPanel({ game, q, live, attempt, isLast, onAnswer, onNext, outcome, extra }: Props) {
   const pts = optionPoints(q);
   const isYear = GAMES[game].rule !== 'score';
   const chosen = attempt ? q.options.find((o) => o.id === attempt.optionId) : undefined;
@@ -67,6 +70,7 @@ export function AnswerPanel({ game, q, live, attempt, isLast, onAnswer, onNext, 
             {outcome && <strong className="outcome"> {outcome}</strong>}
           </p>
           {chosen && <p>{chosen.why}</p>}
+          {extra}
           <button className="primary" onClick={onNext} ref={(el) => el?.focus({ preventScroll: true })}>
             {isLast ? 'See results' : 'Next'} <span className="muted-key">↵</span>
           </button>

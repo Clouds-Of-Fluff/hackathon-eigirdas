@@ -12,6 +12,7 @@ import { GameScreen } from './ui/GameScreen';
 import { HomeScreen } from './ui/HomeScreen';
 import { HowToPlay } from './ui/HowToPlay';
 import { ResultsScreen } from './ui/ResultsScreen';
+import { VentureCheck } from './ui/VentureCheck';
 
 type DailyId = Exclude<GameId, 'flight'>;
 
@@ -41,6 +42,12 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [screen]);
+  // The notice sits over the answers on a phone, so it goes away by itself.
+  useEffect(() => {
+    if (!notice) return;
+    const t = window.setTimeout(() => setNotice(null), 6000);
+    return () => window.clearTimeout(t);
+  }, [notice]);
 
   const newDay = useCallback(() => {
     const key = todayKey();
@@ -178,6 +185,7 @@ function FlightHeadline({ run }: { run: FlightRun }) {
           {path.best} of {TOP_LEVEL} planets found
         </span>
       </p>
+      <VentureCheck run={run} />
     </>
   );
 }

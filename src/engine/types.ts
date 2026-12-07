@@ -35,6 +35,8 @@ export interface Question {
   prompt: string;
   /** Flight questions only. */
   category?: Category;
+  /** Flight only: id of the principle in src/data/theory.json that explains the best answer. */
+  theory?: string;
   source?: Source;
   options: Option[];
 }
