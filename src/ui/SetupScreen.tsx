@@ -114,7 +114,7 @@ export function SetupScreen({ onStart }: Props) {
       <div className="setup-head">
         <Portrait />
         <div>
-          <h1>Runway</h1>
+          <h1>BizUp</h1>
           <p>Create your startup. It will walk out into a world full of market events.</p>
           <p className="muted small">Anything you haven't proven yet becomes fog.</p>
         </div>

@@ -1,4 +1,4 @@
-# Runway
+# BizUp
 
 A browser startup simulator for Gen Z founders. Your startup is a little doodle
 character walking around a hand-drawn world. Market events are enemies that hunt
@@ -181,7 +181,7 @@ the skew pessimistic. Tune everything in `FOG_CONFIG` in `src/engine/fog.ts`.
 
 ### How the evidence shapes the game
 
-| Evidence | What it justifies in Runway |
+| Evidence | What it justifies in BizUp |
 |---|---|
 | 38% of failures ran out of cash | Cash runway is the health bar |
 | 35% had no market need | Quests: talk to customers, get a pre-order |
