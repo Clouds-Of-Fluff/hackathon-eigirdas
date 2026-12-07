@@ -1,8 +1,8 @@
 # Runway
 
-A browser startup simulator for Gen Z founders. Enter your startup's numbers,
-then play month by month while market events hit you. Cash runway is your
-health bar.
+A browser startup simulator for Gen Z founders. Your startup is a little doodle
+character walking around a hand-drawn world. Market events are enemies that hunt
+you down, your customers follow you around, and your cash runway is your hearts.
 
 The key mechanic is **fog of war**: any assumption you haven't backed with real
 evidence becomes a wide range instead of a fixed number, so the forecast shows a
@@ -38,13 +38,18 @@ src/
   data/
     events.json      Event cards (content, not code)
     quests.json      Real-world quests
+  world/             The game world. Pure TypeScript + canvas drawing, no React.
+    constants.ts     Tuning: world size, speeds, month length, hearts, followers
+    map.ts           Fog zones, river and bridge, HQ, Oracle, seeded scenery, quest-giver placement
+    entities.ts      Movement and collisions, hearts from runway, followers from customers
+    doodle.ts        Hand-drawn primitives: wobbly blobs, cloud trees with faces, the founder, enemies, fog
+    render.ts        Draws one frame of the world and the HUD
+    world.test.ts    Tests for layout, movement and the state-to-world mappings
   ui/
-    SetupScreen.tsx     Character sheet form
-    GameScreen.tsx      Main loop: month counter, HP bar, stats, log
-    ForecastPanel.tsx   Fan chart of P10/P50/P90 cash + plan + actual
-    FogPanel.tsx        Assumptions with fog level, and the quests
-    EventModal.tsx      Event card with response choices (+ Team decision stub)
-    KillSwitchModal.tsx Pivot / Persevere prompt when your own rule fires
+    SetupScreen.tsx     Create your startup (character sheet)
+    WorldScreen.tsx     The game: canvas, game loop, keyboard/click input, enemies, dialogs
+    dialogs.tsx         RPG dialog boxes: event encounter, quest giver, Oracle, HQ, kill switch, pause
+    ForecastPanel.tsx   Fan chart of P10/P50/P90 cash + plan + actual (shown by the Oracle)
     GameOverScreen.tsx  Why you lost: worst events, remaining fog, plan vs actual
     format.ts           Money formatting, category icons, effect descriptions
   content.ts         Loads and validates the JSON content once
@@ -53,7 +58,36 @@ src/
 ```
 
 The UI only calls functions from `engine/game.ts` and renders the result. All
-game rules live in `engine/`.
+game rules live in `engine/`. Positions and animation (where you are, where the
+enemy is) live only in the world layer and are not saved; the startup's state is.
+
+## Playing
+
+| | |
+|---|---|
+| Walk | WASD, arrow keys, or click where you want to go |
+| Talk | E or Space next to someone, or click them |
+| Skip to next month | N, or the ⏩ button |
+| Pause / help | Esc or P |
+
+What things mean in the world:
+
+- **You** are the startup: the teardrop creature. It sweats when runway is short.
+- **Hearts** (top left) are runway at the current burn: each heart is 4 months.
+- **Followers** are your customers: one little person per 10 customers.
+- **Time** passes on its own: one month every 10 seconds (the sun in the HUD).
+  Time stops while an event is hunting you or a dialog is open.
+- **Enemies** are market events. When one is drawn, it appears and chases you.
+  When it touches you, you choose how to respond.
+- **Fog zones** are your assumptions (Visitor Valley, Conversion Crossing, Price
+  Market, Ad Meadow, Cost Cliffs, Churn Falls). The thicker the fog, the less
+  evidence you have. The dots under each name are its evidence level.
+- **Quest givers** (with a !) stand at the edge of each zone. Do their quest in
+  real life, tell them what you found, and the fog thins.
+- **The Oracle** (sleepy tree with sparkles) shows the forecast fan chart and what
+  the fog hides. Its one-line whisper is always at the bottom of the screen.
+- **HQ** (your garage) shows the exact numbers and your journal.
+- The **kill switch** is a stone with your own handwriting that blocks your path.
 
 ## How a game works
 
@@ -146,7 +180,8 @@ validated on load (and by `npm test`), so a typo fails with a clear message.
 
 ## Adding a quest
 
-Add an object to `src/data/quests.json`:
+Add an object to `src/data/quests.json`. A quest giver for it appears
+automatically at the edge of the fog zone of its first target:
 
 ```json
 {
