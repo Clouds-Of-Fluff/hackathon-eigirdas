@@ -1,9 +1,10 @@
 // Drawing event cards and applying their effects.
 
-import type { EventCard, EventChoice, Effect, Params, StartupState } from './types';
+import type { CountryInfo, EventCard, EventChoice, Effect, Params, StartupState } from './types';
 import { EVENT_CATEGORIES } from './types';
 import { applyEffect, project } from './simulate';
 import type { Rng } from './rng';
+import { NEUTRAL_CONTEXT, type SimContext } from './model';
 
 /**
  * Draw at most one event. Cards are checked in a random order and each
@@ -32,15 +33,19 @@ export function estimateImpact(
   after: StartupState,
   truth: Params,
   months = 6,
+  ctx: SimContext = NEUTRAL_CONTEXT,
 ): number {
-  const withIt = project(after, truth, months).at(-1)!.cash;
-  const without = project(before, truth, months).at(-1)!.cash;
+  const withIt = project(after, truth, months, ctx).at(-1)!.cash;
+  const without = project(before, truth, months, ctx).at(-1)!.cash;
   return withIt - without;
 }
 
-/** Fill {startup} and {competitor} placeholders in card text. */
-export function renderText(text: string, ctx: { startup: string; competitor: string }): string {
-  return text.replaceAll('{startup}', ctx.startup).replaceAll('{competitor}', ctx.competitor);
+/** Fill {startup}, {competitor} and {country} placeholders in card text. */
+export function renderText(text: string, ctx: { startup: string; competitor: string; country?: string }): string {
+  return text
+    .replaceAll('{startup}', ctx.startup)
+    .replaceAll('{competitor}', ctx.competitor)
+    .replaceAll('{country}', ctx.country ?? 'your country');
 }
 
 // ---- loading JSON content -------------------------------------------------
@@ -52,6 +57,7 @@ const EFFECT_KEYS: (keyof Effect)[] = [
   'churn',
   'cash',
   'durationMonths',
+  'failsRaise',
 ];
 
 function checkEffect(e: unknown, where: string): Effect {
@@ -77,6 +83,10 @@ export function loadEventCards(raw: unknown): EventCard[] {
     if (typeof c.probability !== 'number' || c.probability < 0 || c.probability > 1)
       throw new Error(`${where}: probability must be between 0 and 1`);
     checkEffect(c.effects, where);
+    if (c.basis !== undefined && !['data', 'example', 'assumption'].includes(c.basis.kind))
+      throw new Error(`${where}: basis.kind must be data, example or assumption`);
+    if (c.probabilityFrom !== undefined && c.probabilityFrom !== 'inflationEpisodes')
+      throw new Error(`${where}: unknown probabilityFrom "${c.probabilityFrom}"`);
     if (!Array.isArray(c.choices) || c.choices.length < 1)
       throw new Error(`${where}: needs at least one choice`);
     for (const ch of c.choices) {
@@ -86,4 +96,11 @@ export function loadEventCards(raw: unknown): EventCard[] {
     }
     return c as EventCard;
   });
+}
+
+/** Resolve odds that come from country data, e.g. how often inflation took off there. */
+export function cardsFor(cards: EventCard[], country: CountryInfo): EventCard[] {
+  return cards.map((c) =>
+    c.probabilityFrom === 'inflationEpisodes' ? { ...c, probability: country.inflationEpisodesPerMonth } : c,
+  );
 }

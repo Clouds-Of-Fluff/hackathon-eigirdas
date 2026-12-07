@@ -6,8 +6,12 @@ import { ASSUMPTION_IDS } from './types';
 /**
  * Apply a completed quest. Each target assumption moves up to the quest's level
  * (never down) and records the number the player observed.
- * Self-reported for now: nothing is verified.
+ * Self-reported numbers count as "tested" at most (level 2). Level 3 needs
+ * verified data from a connected source (see dataSources.ts).
  */
+/** Highest evidence a number the player typed in can reach. */
+export const SELF_REPORTED_MAX: EvidenceLevel = 2;
+
 export function applyQuest(
   assumptions: Assumptions,
   quest: Quest,
@@ -19,7 +23,7 @@ export function applyQuest(
     const value = observed[t.assumptionId];
     next[t.assumptionId] = {
       ...a,
-      evidenceLevel: Math.max(a.evidenceLevel, t.toLevel) as EvidenceLevel,
+      evidenceLevel: Math.max(a.evidenceLevel, Math.min(t.toLevel, SELF_REPORTED_MAX)) as EvidenceLevel,
       observedValue: value !== undefined && Number.isFinite(value) ? value : a.observedValue,
     };
   }

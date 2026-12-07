@@ -1,8 +1,9 @@
 // One month of the startup. Pure and deterministic: randomness lives in the params.
 
 import type { ActiveEffect, Effect, Params, StartupState } from './types';
+import { NEUTRAL_CONTEXT, MODEL_CONFIG, seasonFactor, type SimContext } from './model';
 
-export function initialState(startingCash: number): StartupState {
+export function initialState(startingCash: number, teamSize = 0): StartupState {
   return {
     month: 0,
     cash: startingCash,
@@ -14,20 +15,39 @@ export function initialState(startingCash: number): StartupState {
     priceMultiplier: 1,
     churnDelta: 0,
     activeEffects: [],
+    teamSize,
+    receivables: [],
+    costIndex: 1,
+    ownership: 1,
+    raise: null,
   };
 }
 
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 
-/** Advance one month, then tick down active effects. */
-export function step(s: StartupState, p: Params): StartupState {
+/**
+ * Advance one month, then tick down active effects.
+ * With the neutral context this is the plain formula:
+ *   new customers = visitors x conversion; revenue = customers x price;
+ *   burn = fixed costs + new customers x acquisition cost.
+ * The real-world context adds seasons, VAT, inflation, payroll and late payment.
+ */
+export function step(s: StartupState, p: Params, ctx: SimContext = NEUTRAL_CONTEXT): StartupState {
   const churnRate = clamp01(p.monthlyChurn + s.churnDelta);
-  const newCustomers = p.monthlyVisitors * p.conversionRate * s.demandMultiplier;
+  const teamBoost = 1 + MODEL_CONFIG.demandPerExtraPerson * Math.max(0, s.teamSize - ctx.baseTeamSize);
+  const newCustomers =
+    p.monthlyVisitors * p.conversionRate * s.demandMultiplier * seasonFactor(ctx, s.month) * teamBoost;
   const churned = s.customers * churnRate;
   const customers = Math.max(0, s.customers + newCustomers - churned);
-  const monthlyRevenue = customers * p.pricePerMonth * s.priceMultiplier;
-  const monthlyBurn = (p.monthlyFixedCosts + newCustomers * p.costPerNewCustomer) * s.costMultiplier;
-  const cash = s.cash + monthlyRevenue - monthlyBurn;
+  // What customers pay, minus the VAT that goes to the state.
+  const monthlyRevenue = (customers * p.pricePerMonth * s.priceMultiplier) / (1 + ctx.vatRate);
+  const costIndex = s.costIndex * (1 + ctx.monthlyInflation);
+  const running = (p.monthlyFixedCosts + s.teamSize * ctx.costPerPerson) * costIndex;
+  const monthlyBurn = (running + newCustomers * p.costPerNewCustomer) * s.costMultiplier;
+  // B2B invoices are paid months later: cash in is revenue from `receivablesDelay` months ago.
+  const queue = [...s.receivables, monthlyRevenue];
+  const cashIn = queue.length > ctx.receivablesDelay ? queue.shift()! : 0;
+  const cash = s.cash + cashIn - monthlyBurn;
 
   return tickEffects({
     ...s,
@@ -36,15 +56,22 @@ export function step(s: StartupState, p: Params): StartupState {
     customers,
     monthlyRevenue,
     monthlyBurn,
+    costIndex,
+    receivables: queue,
   });
 }
 
 /** Run several months with fixed params. Returns every state after month 0. */
-export function project(s: StartupState, p: Params, months: number): StartupState[] {
+export function project(
+  s: StartupState,
+  p: Params,
+  months: number,
+  ctx: SimContext = NEUTRAL_CONTEXT,
+): StartupState[] {
   const out: StartupState[] = [];
   let cur = s;
   for (let i = 0; i < months; i++) {
-    cur = step(cur, p);
+    cur = step(cur, p, ctx);
     out.push(cur);
   }
   return out;

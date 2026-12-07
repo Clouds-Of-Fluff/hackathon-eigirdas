@@ -4,6 +4,7 @@ import type { Assumptions, ForecastResult, StartupState } from './types';
 import { sampleParams } from './fog';
 import { mulberry32 } from './rng';
 import { project } from './simulate';
+import { NEUTRAL_CONTEXT, type SimContext } from './model';
 
 export const FORECAST_RUNS = 500;
 export const FORECAST_HORIZON = 24;
@@ -28,6 +29,7 @@ export function forecast(
   seed: number,
   runs = FORECAST_RUNS,
   horizon = FORECAST_HORIZON,
+  ctx: SimContext = NEUTRAL_CONTEXT,
 ): ForecastResult {
   const rng = mulberry32(seed);
   // cashByMonth[k] = cash of every run at k months from now (k = 0 is today)
@@ -37,7 +39,7 @@ export function forecast(
 
   for (let r = 0; r < runs; r++) {
     const params = sampleParams(assumptions, rng);
-    const path = project(state, params, horizon);
+    const path = project(state, params, horizon, ctx);
     cashByMonth[0].push(state.cash);
     let runOut = Infinity;
     path.forEach((s, i) => {

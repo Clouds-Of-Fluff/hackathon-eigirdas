@@ -19,13 +19,29 @@ export const ASSUMPTION_IDS: readonly AssumptionId[] = [
   'costPerNewCustomer',
 ];
 
+export type BusinessType = 'b2c-subscription' | 'b2b-saas';
+
+export interface Source {
+  name: string;
+  url: string;
+}
+
+/** Real-world range for an assumption, from cited sources. */
+export interface Benchmark {
+  low: number;
+  typical: number;
+  high: number;
+  note: string;
+  sources: Source[];
+}
+
 export interface Assumption {
   id: AssumptionId;
   label: string;
   unit: string;
   /** What the founder typed. */
   believedValue: number;
-  /** 0 = gut feeling, 3 = real paying data. */
+  /** 0 = gut feeling, 3 = verified data from a connected source. */
   evidenceLevel: EvidenceLevel;
   /** Filled in when a quest is completed. */
   observedValue?: number;
@@ -33,6 +49,31 @@ export interface Assumption {
   higherIsWorse: boolean;
   /** Hard upper bound for sampled values (e.g. 1 for rates). */
   maxValue?: number;
+  /** What similar businesses actually see. Pulls the fog toward reality. */
+  benchmark?: Benchmark;
+  /** Set when the value came from a connected data source, not self-reported. */
+  verifiedBy?: string;
+}
+
+/** Country facts used by the model, snapshotted at game start so a seed replays the same. */
+export interface CountryInfo {
+  code: string;
+  name: string;
+  vatRate: number;
+  /** Retail sales by calendar month (Jan..Dec), 1 = yearly average. */
+  seasonality: number[];
+  /** Annual inflation, e.g. 0.061 for 6.1%. */
+  inflationAnnual: number;
+  /** Where the inflation number came from, e.g. "Eurostat, 2026-11 (live)". */
+  inflationSource: string;
+  /** Historical chance per month that a high-inflation episode starts. */
+  inflationEpisodesPerMonth: number;
+}
+
+export interface Raise {
+  amount: number;
+  monthsLeft: number;
+  dilution: number;
 }
 
 export type Assumptions = Record<AssumptionId, Assumption>;
@@ -60,6 +101,8 @@ export interface Effect {
   cash?: number;
   /** How long the multipliers/churn last. Omit for permanent. */
   durationMonths?: number;
+  /** 1 = a fundraise in progress fails. */
+  failsRaise?: number;
 }
 
 export interface ActiveEffect {
@@ -83,6 +126,15 @@ export interface StartupState {
   priceMultiplier: number;
   churnDelta: number;
   activeEffects: ActiveEffect[];
+  /** People working, founders included. Each costs costPerPerson a month. */
+  teamSize: number;
+  /** Revenue earned but not yet paid, oldest first (B2B invoices). */
+  receivables: number[];
+  /** Cost level from inflation since the start (1 = start). */
+  costIndex: number;
+  /** Share of the company the founders still own (1 = 100%). */
+  ownership: number;
+  raise: Raise | null;
 }
 
 export const EVENT_CATEGORIES = [
@@ -109,6 +161,14 @@ export interface EventChoice {
   consequence: string;
 }
 
+/** What an event card's odds and size are based on. */
+export interface EventBasis {
+  /** data = measured base rate; example = a documented real case; assumption = game design, no data. */
+  kind: 'data' | 'example' | 'assumption';
+  note: string;
+  source?: Source;
+}
+
 export interface EventCard {
   id: string;
   title: string;
@@ -117,6 +177,9 @@ export interface EventCard {
   category: EventCategory;
   /** Chance per month that this card is drawn (0..1). */
   probability: number;
+  /** Replace probability with a country statistic, e.g. "inflationEpisodes". */
+  probabilityFrom?: 'inflationEpisodes';
+  basis?: EventBasis;
   /** Applied whatever the player chooses. */
   effects: Effect;
   choices: EventChoice[];
@@ -153,6 +216,11 @@ export interface ForecastResult {
 export interface GameSetup {
   startupName: string;
   idea: string;
+  businessType: BusinessType;
+  country: CountryInfo;
+  /** Calendar month the game starts in (0 = January), for seasonality. */
+  startCalendarMonth: number;
+  team: { size: number; costPerPerson: number };
   startingCash: number;
   competitors: string[];
   killSwitch: KillSwitch;
@@ -174,6 +242,15 @@ export type LogEntry =
       cashImpact: number;
     }
   | { kind: 'quest'; month: number; questId: string; title: string }
+  | { kind: 'team'; month: number; from: number; to: number }
+  | {
+      kind: 'raise';
+      month: number;
+      outcome: 'started' | 'closed' | 'failed';
+      amount: number;
+      dilution: number;
+      reason?: string;
+    }
   | {
       kind: 'killSwitch';
       month: number;

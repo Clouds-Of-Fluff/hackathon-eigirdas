@@ -35,18 +35,18 @@ describe('event content', () => {
 });
 
 describe('inflation card', () => {
-  it('raises burn by 20%', () => {
+  it('raises burn by 15%', () => {
     const inflation = cards.find((c) => c.id === 'inflation-spike')!;
     const base = { ...initialState(50000), customers: 100 };
     const normal = step(base, params);
     const hit = step(applyEffect(base, inflation.effects, inflation.title), params);
-    expect(hit.monthlyBurn / normal.monthlyBurn).toBeCloseTo(1.2);
+    expect(hit.monthlyBurn / normal.monthlyBurn).toBeCloseTo(1.15);
   });
 
   it('wears off after its duration', () => {
     const inflation = cards.find((c) => c.id === 'inflation-spike')!;
     let s = applyEffect(initialState(50000), inflation.effects, inflation.title);
-    for (let i = 0; i < 6; i++) s = step(s, params);
+    for (let i = 0; i < 12; i++) s = step(s, params);
     expect(s.costMultiplier).toBe(1);
   });
 });

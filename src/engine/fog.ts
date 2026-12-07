@@ -3,6 +3,7 @@
 import type { Assumption, Assumptions, EvidenceLevel, Params } from './types';
 import { ASSUMPTION_IDS } from './types';
 import { triangular, type Rng } from './rng';
+import { MODEL_CONFIG } from './model';
 
 /** All tuning numbers for fog in one place. */
 export const FOG_CONFIG = {
@@ -24,13 +25,25 @@ export interface FogRange {
 }
 
 /**
- * Range an assumption could really fall in.
- * The anchor is the observed value from a quest if there is one, otherwise the believed value.
+ * Centre of the fog. A measured value (from a quest) is used as is. A guess is
+ * pulled toward what similar businesses really see (the benchmark), more strongly
+ * the less evidence there is: founders are usually optimistic.
+ */
+export function fogAnchor(a: Assumption): number {
+  if (a.observedValue !== undefined) return a.observedValue;
+  const w = a.benchmark ? MODEL_CONFIG.benchmarkPull[a.evidenceLevel] : 0;
+  if (w === 0 || a.believedValue <= 0) return a.believedValue;
+  // Geometric blend: these numbers vary by multiples, not by fixed amounts.
+  return Math.exp((1 - w) * Math.log(a.believedValue) + w * Math.log(a.benchmark!.typical));
+}
+
+/**
+ * Range an assumption could really fall in, around fogAnchor.
  * For values where higher is worse (costs, churn) the range is mirrored so the
  * skew stays pessimistic: e.g. level 0 becomes 50%..190%.
  */
 export function fogRange(a: Assumption): FogRange {
-  const anchor = a.observedValue ?? a.believedValue;
+  const anchor = fogAnchor(a);
   let [lo, hi] = FOG_CONFIG.ranges[a.evidenceLevel];
   let modeF = FOG_CONFIG.modeFactor;
   if (a.higherIsWorse) {

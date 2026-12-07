@@ -12,6 +12,7 @@ import {
   resolveEvent,
 } from './game';
 import { loadQuests } from './quests';
+import { countryInfo } from './countries';
 import type { GameSetup, GameState } from './types';
 
 const cards = loadEventCards(rawEvents);
@@ -20,10 +21,14 @@ const quests = loadQuests(rawQuests);
 const setup: GameSetup = {
   startupName: 'Test Co',
   idea: 'A test',
+  businessType: 'b2c-subscription',
+  country: countryInfo('LT'),
+  startCalendarMonth: 0,
+  team: { size: 2, costPerPerson: 2500 },
   startingCash: 60000,
   competitors: ['Rival'],
   killSwitch: { minRunwayMonths: 3, minPayingCustomers: 10, byMonth: 6 },
-  assumptions: makeAssumptions(),
+  assumptions: makeAssumptions({}, 'b2c-subscription'),
   seed: 2024,
 };
 
@@ -64,8 +69,9 @@ describe('game', () => {
   it('completing a quest raises evidence and narrows the forecast', () => {
     const g = newGame(setup);
     const quest = quests.find((q) => q.id === 'three-pre-orders')!;
-    const after = completeQuest(g, quest, { pricePerMonth: 20, conversionRate: 0.02 });
-    expect(after.assumptions.pricePerMonth.evidenceLevel).toBe(3);
+    const after = completeQuest(g, quest, { pricePerMonth: 20, conversionRate: 0.006 });
+    // Typed-in numbers stop at level 2: level 3 needs verified data.
+    expect(after.assumptions.pricePerMonth.evidenceLevel).toBe(2);
     expect(after.assumptions.pricePerMonth.observedValue).toBe(20);
     const spread = (x: GameState) => {
       const f = gameForecast(x);
