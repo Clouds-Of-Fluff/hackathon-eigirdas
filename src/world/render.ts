@@ -24,6 +24,7 @@ import {
   type Mood,
 } from './doodle';
 import { HQ, ORACLE, RIVER, ZONES, type Npc, type Pt, type WorldMap } from './map';
+import { fogSummary } from '../engine/fogText';
 
 /** Fog thickness per evidence level: gut feeling is thick, paying data is clear. */
 export const FOG_ALPHA = [0.94, 0.7, 0.4, 0] as const;
@@ -117,7 +118,11 @@ export function drawFrame(ctx: Ctx, f: FrameInput) {
   // you can always see yourself, your followers, enemies and quest givers through fog
   for (const it of actors.sort((a, b) => a.y - b.y)) it.draw();
 
-  for (const z of ZONES) drawZoneLabel(ctx, z.x, z.y - z.r * 0.25, z.name, f.assumptions[z.id].evidenceLevel);
+  for (const z of ZONES) {
+    const a = f.assumptions[z.id];
+    const sum = fogSummary(a, []);
+    drawZoneLabel(ctx, z.x, z.y - z.r * 0.25, z.name, a.evidenceLevel, `${sum.thickness}`, sum.short);
+  }
 
   if (f.prompt) drawPrompt(ctx, f.prompt, f.time);
   if (f.toast) speech(ctx, f.player.x, f.player.y - 56, f.toast);
@@ -213,19 +218,20 @@ function drawOracle(ctx: Ctx, t: number, boil: number) {
   ctx.fillText('the Oracle', ORACLE.x, ORACLE.y + 22);
 }
 
-function drawZoneLabel(ctx: Ctx, x: number, y: number, name: string, level: number) {
-  ctx.font = `bold 20px ${FONT}`;
+function drawZoneLabel(ctx: Ctx, x: number, y: number, name: string, level: number, thickness: string, short: string) {
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.lineWidth = 5;
   ctx.strokeStyle = PAPER;
-  ctx.strokeText(name, x, y);
   ctx.fillStyle = INK;
-  ctx.fillText(name, x, y);
-  ctx.font = `16px ${FONT}`;
-  const dots = '●'.repeat(level) + '○'.repeat(3 - level);
-  ctx.strokeText(dots, x, y + 20);
-  ctx.fillText(dots, x, y + 20);
+  const text = (t: string, ty: number, font: string) => {
+    ctx.font = font;
+    ctx.strokeText(t, x, ty);
+    ctx.fillText(t, x, ty);
+  };
+  text(name, y, `bold 20px ${FONT}`);
+  text(`${'●'.repeat(level)}${'○'.repeat(3 - level)} ${thickness}`, y + 21, `16px ${FONT}`);
+  text(short, y + 40, `15px ${FONT}`);
 }
 
 function drawPrompt(ctx: Ctx, p: Pt, t: number) {
