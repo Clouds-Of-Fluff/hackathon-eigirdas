@@ -1,26 +1,49 @@
-// Persist the current game in localStorage. Never let storage errors break the game.
+// Daily progress and nickname in localStorage. Never let storage errors break the game.
 
-import type { GameState } from './engine/types';
+import { newDay } from './engine/progress';
+import type { DayProgress } from './engine/types';
 
-const KEY = 'runway.game.v4';
+const KEY = 'bizup.daily.v1';
 
-export function loadGame(): GameState | null {
+interface Saved {
+  day?: DayProgress;
+  nickname?: string;
+}
+
+function read(): Saved {
   try {
     const raw = localStorage.getItem(KEY);
-    if (!raw) return null;
-    const g = JSON.parse(raw);
-    if (!g?.setup || !g?.state || !Array.isArray(g?.history)) return null;
-    return g as GameState;
+    const s = raw ? JSON.parse(raw) : {};
+    return s && typeof s === 'object' ? s : {};
   } catch {
-    return null;
+    return {};
   }
 }
 
-export function saveGame(g: GameState | null): void {
+function write(s: Saved): void {
   try {
-    if (g) localStorage.setItem(KEY, JSON.stringify(g));
-    else localStorage.removeItem(KEY);
+    localStorage.setItem(KEY, JSON.stringify(s));
   } catch {
     // Storage full or disabled (e.g. private mode): keep playing without saving.
   }
+}
+
+/** Today's progress, or a fresh day if the saved one is from another date or unreadable. */
+export function loadDay(dateKey: string): DayProgress {
+  const d = read().day;
+  if (!d || d.dateKey !== dateKey || typeof d.games !== 'object' || d.games === null) return newDay(dateKey);
+  return d;
+}
+
+export function saveDay(day: DayProgress): void {
+  write({ ...read(), day });
+}
+
+export function loadNickname(): string {
+  const n = read().nickname;
+  return typeof n === 'string' ? n : '';
+}
+
+export function saveNickname(nickname: string): void {
+  write({ ...read(), nickname: nickname.slice(0, 24) });
 }

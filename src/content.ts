@@ -1,9 +1,6 @@
-// Loads event and quest content from JSON. Adding a card only touches the JSON files.
+// Loads and validates the question bank once. Adding a question only touches questions.json.
 
-import rawEvents from './data/events.json';
-import rawQuests from './data/quests.json';
-import { loadEventCards } from './engine/events';
-import { loadQuests } from './engine/quests';
+import rawQuestions from './data/questions.json';
+import { loadBank } from './engine/validate';
 
-export const EVENT_CARDS = loadEventCards(rawEvents);
-export const QUESTS = loadQuests(rawQuests);
+export const QUESTION_BANK = loadBank(rawQuestions);

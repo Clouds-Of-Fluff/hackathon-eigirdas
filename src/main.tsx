@@ -1,6 +1,5 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource/patrick-hand';
 import App from './App';
 import './styles.css';
 
