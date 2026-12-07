@@ -1,8 +1,19 @@
 // Shared types for the daily decision game. Pure data, no React.
 
-export type GameId = 'rise' | 'dig' | 'origins' | 'next';
+/** The four daily games plus the personal startup flight. */
+export type GameId = 'rise' | 'dig' | 'origins' | 'next' | 'flight';
 
-export const GAME_IDS: readonly GameId[] = ['rise', 'dig', 'origins', 'next'];
+/** The four daily games (the flight is separate: its questions are about the player's own startup). */
+export type DailyGameId = Exclude<GameId, 'flight'>;
+export const GAME_IDS: readonly DailyGameId[] = ['rise', 'dig', 'origins', 'next'];
+
+export function isDailyGame(g: unknown): g is DailyGameId {
+  return (GAME_IDS as readonly unknown[]).includes(g);
+}
+
+/** What a flight question tests. */
+export const CATEGORIES = ['Crisis', 'Competition', 'Critical thinking'] as const;
+export type Category = (typeof CATEGORIES)[number];
 
 export interface Source {
   name: string;
@@ -22,6 +33,8 @@ export interface Question {
   id: string;
   game: GameId;
   prompt: string;
+  /** Flight questions only. */
+  category?: Category;
   source?: Source;
   options: Option[];
 }
@@ -48,5 +61,16 @@ export interface DayProgress {
   games: Partial<Record<GameId, GameProgress>>;
 }
 
-/** Today's questions: seven per game, options already in the day's shuffled order. */
-export type DailySet = Record<GameId, Question[]>;
+/** Today's questions: seven per daily game, options already in the day's shuffled order. */
+export type DailySet = Record<DailyGameId, Question[]>;
+
+/** One startup flight: seven questions written for the player's startup. */
+export interface FlightRun {
+  id: string;
+  startupName: string;
+  summary: string;
+  /** 'ai' when Claude wrote the questions, 'builtin' when the fallback questions were used. */
+  origin: 'ai' | 'builtin';
+  questions: Question[];
+  progress: GameProgress;
+}

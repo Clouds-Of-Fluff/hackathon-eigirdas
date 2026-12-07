@@ -1,0 +1,182 @@
+[
+  {
+    "id": "fc-cash-crunch",
+    "game": "flight",
+    "category": "Crisis",
+    "prompt": "A payment from your biggest customer is three months late and {startup} has six weeks of cash left. What do you do first?",
+    "options": [
+      { "id": "plan", "text": "Cut to essentials and plan for the payment never arriving", "score": 100, "why": "Plan for the worst case; if the money comes, you're ahead." },
+      { "id": "chase", "text": "Call the customer daily until they pay", "score": 55, "why": "Worth doing, but it puts your survival in their hands." },
+      { "id": "loan", "text": "Take an expensive short-term loan to cover the gap", "score": 30, "why": "Buys weeks at a high price and doesn't fix the risk." },
+      { "id": "wait", "text": "Wait; big customers always pay in the end", "score": 0, "why": "Some don't, and six weeks goes fast." }
+    ]
+  },
+  {
+    "id": "fc-outage",
+    "game": "flight",
+    "category": "Crisis",
+    "prompt": "{startup} goes down for a full day and angry customers are posting about it. What do you do first, once it's back up?",
+    "options": [
+      { "id": "honest", "text": "Tell customers what broke, what you fixed and how you'll prevent it", "score": 100, "why": "Honesty after an outage builds more trust than silence." },
+      { "id": "credit", "text": "Give everyone a free month without explaining", "score": 45, "why": "A nice gesture, but people want to know it won't happen again." },
+      { "id": "quiet", "text": "Fix it quietly and hope the posts fade", "score": 15, "why": "Silence makes the story about you, not the outage." },
+      { "id": "blame", "text": "Publicly blame your hosting provider", "score": 5, "why": "Customers chose you, not your provider; it reads as an excuse." }
+    ]
+  },
+  {
+    "id": "fc-key-person",
+    "game": "flight",
+    "category": "Crisis",
+    "prompt": "The only engineer who understands {startup}'s core system says they're leaving in a month. What's your first move?",
+    "options": [
+      { "id": "handover", "text": "Make a handover plan: documentation and pairing with someone", "score": 100, "why": "The real risk is the knowledge leaving, so capture it first." },
+      { "id": "counter", "text": "Offer a big raise to make them stay", "score": 45, "why": "Might work for now, but the single point of failure stays." },
+      { "id": "hire", "text": "Rush to hire a replacement in four weeks", "score": 35, "why": "Hiring takes longer than that, and the new person needs a handover anyway." },
+      { "id": "rewrite", "text": "Plan to rewrite the system so nobody needs their knowledge", "score": 10, "why": "A rewrite without the expert is the riskiest option of all." }
+    ]
+  },
+  {
+    "id": "fc-regulation",
+    "game": "flight",
+    "category": "Crisis",
+    "prompt": "A new rule may make part of {startup}'s product illegal in a year. What do you do now?",
+    "options": [
+      { "id": "expert", "text": "Get a lawyer's read on exactly what changes for you", "score": 100, "why": "Know the real impact before you change course." },
+      { "id": "pivot", "text": "Start pivoting the product away from that part now", "score": 45, "why": "Could be right, but you may be reacting to a headline." },
+      { "id": "lobby", "text": "Join an industry group lobbying against the rule", "score": 30, "why": "Rarely changes the outcome for a small startup." },
+      { "id": "ignore", "text": "Ignore it; rules like this often get delayed", "score": 5, "why": "If it isn't delayed, you have no plan." }
+    ]
+  },
+  {
+    "id": "fc-bad-review",
+    "game": "flight",
+    "category": "Crisis",
+    "prompt": "A well-known blogger writes a harsh, partly unfair review of {startup}. What do you do?",
+    "options": [
+      { "id": "fix-true", "text": "Fix what's true in it and reply calmly with facts", "score": 100, "why": "Turns a critic's audience into people who see you listen." },
+      { "id": "reach-out", "text": "Contact the blogger privately to talk it through", "score": 70, "why": "Often works, but the public still only sees the review." },
+      { "id": "ignore", "text": "Ignore it; reviews blow over", "score": 30, "why": "Sometimes true, but you miss the useful part of the criticism." },
+      { "id": "fight", "text": "Post a sharp public rebuttal of every point", "score": 5, "why": "Arguing in public usually spreads the review further." }
+    ]
+  },
+  {
+    "id": "fc-price-war",
+    "game": "flight",
+    "category": "Competition",
+    "prompt": "Your main competitor cuts prices by 40%. Several {startup} customers ask for a discount. What do you do?",
+    "options": [
+      { "id": "value", "text": "Ask customers what they value most, and sell on that", "score": 100, "why": "If you win on something besides price, a price war isn't your war." },
+      { "id": "target", "text": "Offer a discount only to customers likely to leave", "score": 60, "why": "Limits the damage, but word gets around." },
+      { "id": "match", "text": "Match their price for everyone", "score": 20, "why": "Your margin shrinks for good, and they can cut again." },
+      { "id": "undercut", "text": "Go even lower to win the price war", "score": 5, "why": "Price wars are usually won by whoever has the most money." }
+    ]
+  },
+  {
+    "id": "fc-big-tech",
+    "game": "flight",
+    "category": "Competition",
+    "prompt": "A tech giant announces a free feature that does what {startup} does. What do you do first?",
+    "options": [
+      { "id": "gap", "text": "Find the customers their generic version will serve badly", "score": 100, "why": "Giants build for everyone; specialists win the customers with special needs." },
+      { "id": "integrate", "text": "Build an integration with their platform", "score": 55, "why": "Can help, but you're now depending on the company competing with you." },
+      { "id": "panic", "text": "Pivot to a completely different product", "score": 20, "why": "Too early; free features often turn out to be shallow." },
+      { "id": "price", "text": "Cut your price to near zero", "score": 5, "why": "You can't beat free on price." }
+    ]
+  },
+  {
+    "id": "fc-copycat",
+    "game": "flight",
+    "category": "Competition",
+    "prompt": "A new startup copies {startup}'s product almost exactly and raises a big round. What's your best response?",
+    "options": [
+      { "id": "speed", "text": "Out-learn them: talk to customers more and ship what they need", "score": 100, "why": "A copy is always one step behind the customer insight behind it." },
+      { "id": "raise", "text": "Raise money fast to match their budget", "score": 45, "why": "Money helps, but it doesn't make you better at serving customers." },
+      { "id": "lawyers", "text": "Send lawyers after them for copying", "score": 20, "why": "Expensive, slow, and rarely stops a copy." },
+      { "id": "complain", "text": "Tell customers publicly that they're a copy", "score": 10, "why": "Customers care about what works for them, not who was first." }
+    ]
+  },
+  {
+    "id": "fc-poach",
+    "game": "flight",
+    "category": "Competition",
+    "prompt": "A competitor tries to hire away {startup}'s best salesperson with a much bigger salary. What do you do?",
+    "options": [
+      { "id": "talk", "text": "Ask what they really want next, and see if you can offer it", "score": 100, "why": "People leave for growth and trust as often as for money." },
+      { "id": "match", "text": "Match the salary straight away", "score": 50, "why": "May keep them, but sets a pattern everyone will notice." },
+      { "id": "let-go", "text": "Let them go and wish them well", "score": 30, "why": "Graceful, but you skip the chance to keep a strong person." },
+      { "id": "threaten", "text": "Remind them of their non-compete clause", "score": 5, "why": "Threats push good people out the door faster." }
+    ]
+  },
+  {
+    "id": "fc-incumbent-partner",
+    "game": "flight",
+    "category": "Competition",
+    "prompt": "An established company in {startup}'s market offers a partnership, but wants to see your customer list first. What do you do?",
+    "options": [
+      { "id": "terms", "text": "Agree on clear terms and an NDA before sharing anything", "score": 100, "why": "Partners can become competitors; protect your most valuable asset." },
+      { "id": "summary", "text": "Share a summary without customer names", "score": 70, "why": "Good middle ground while trust is built." },
+      { "id": "decline", "text": "Decline the partnership outright", "score": 30, "why": "Safe, but you may miss real distribution." },
+      { "id": "share", "text": "Share the list to show good faith", "score": 0, "why": "You've handed a possible rival your whole market." }
+    ]
+  },
+  {
+    "id": "fc-survey-bias",
+    "game": "flight",
+    "category": "Critical thinking",
+    "prompt": "90% of {startup}'s users say in a survey that they love the product. What should you conclude?",
+    "options": [
+      { "id": "bias", "text": "Little yet: happy users answer surveys, unhappy ones leave", "score": 100, "why": "Survivors answer surveys; the people who left can't." },
+      { "id": "retention", "text": "Check retention and churn to see if behaviour agrees", "score": 85, "why": "Behaviour beats opinions; a very good next step." },
+      { "id": "fit", "text": "You have product-market fit", "score": 15, "why": "Fit shows in retention and growth, not in survey answers." },
+      { "id": "scale", "text": "It's time to scale marketing", "score": 5, "why": "Scaling on biased data is how money gets burned." }
+    ]
+  },
+  {
+    "id": "fc-correlation",
+    "game": "flight",
+    "category": "Critical thinking",
+    "prompt": "At {startup}, users who use feature X stay twice as long. Someone says: force everyone to use feature X. Your view?",
+    "options": [
+      { "id": "test", "text": "Test it: nudge a random group toward X and compare", "score": 100, "why": "Engaged users may use X because they're engaged, not the other way round." },
+      { "id": "ask", "text": "Ask the users of X why they stay", "score": 60, "why": "Useful insight, but it can't prove cause and effect." },
+      { "id": "force", "text": "Agree and make X mandatory in onboarding", "score": 15, "why": "Correlation isn't causation; you may just annoy people." },
+      { "id": "remove", "text": "Ignore the data; it's a coincidence", "score": 5, "why": "It's a real signal worth testing, not dismissing." }
+    ]
+  },
+  {
+    "id": "fc-sunk-cost",
+    "game": "flight",
+    "category": "Critical thinking",
+    "prompt": "{startup} has spent eight months on a feature that early tests show customers don't use. What do you do?",
+    "options": [
+      { "id": "decide-fresh", "text": "Decide as if starting today: would you build it now?", "score": 100, "why": "The eight months are gone either way; only the future cost matters." },
+      { "id": "small-test", "text": "Run one more small test with real customers, then decide", "score": 70, "why": "Reasonable if the test is quick and has a clear bar." },
+      { "id": "market", "text": "Market it harder so people find it", "score": 25, "why": "Promotion rarely rescues something people don't want." },
+      { "id": "finish", "text": "Finish it; too much has gone into it to stop", "score": 0, "why": "That's the sunk cost trap." }
+    ]
+  },
+  {
+    "id": "fc-one-big-number",
+    "game": "flight",
+    "category": "Critical thinking",
+    "prompt": "{startup}'s revenue doubled this month. An investor asks if growth is real. What do you check first?",
+    "options": [
+      { "id": "source", "text": "Where it came from: many customers, or one big deal?", "score": 100, "why": "One-off deals look like growth but don't repeat." },
+      { "id": "costs", "text": "Whether costs grew just as fast", "score": 60, "why": "Important for profit, but not whether growth is real." },
+      { "id": "season", "text": "Whether last year had the same spike", "score": 55, "why": "Seasonality matters, but check the source first." },
+      { "id": "celebrate", "text": "Nothing; doubling is clearly real", "score": 5, "why": "One number is a story, not proof." }
+    ]
+  },
+  {
+    "id": "fc-loud-customer",
+    "game": "flight",
+    "category": "Critical thinking",
+    "prompt": "One very loud customer demands a feature and says \"everyone wants this\". How do you decide whether {startup} should build it?",
+    "options": [
+      { "id": "evidence", "text": "Check how many other customers actually ask for it or need it", "score": 100, "why": "One loud voice isn't data; count before you build." },
+      { "id": "why", "text": "Ask the customer what problem the feature solves", "score": 75, "why": "Great question; the real need may have a simpler fix." },
+      { "id": "build", "text": "Build it; they know their industry", "score": 20, "why": "Builds the roadmap around one opinion." },
+      { "id": "refuse", "text": "Refuse; loud customers are never right", "score": 10, "why": "Sometimes they are; dismissing them is also a bias." }
+    ]
+  }
+]

@@ -67,4 +67,21 @@ export const GAMES: Record<GameId, GameConfig> = {
     track: ['Today', '2027', '2028', '2029', '2030', '2032', '2035'],
     marker: '⏩',
   },
+  flight: {
+    id: 'flight',
+    icon: '🚀',
+    name: 'Startup flight',
+    goal: 'Seven questions about your own startup. Good calls dodge the comets.',
+    seconds: 40,
+    rule: 'score',
+    direction: 'up',
+    track: ['Launch pad', 'Stratosphere', 'Low orbit', 'High orbit', 'Deep space', 'The Moon'],
+    marker: '🚀',
+  },
 };
+
+/** Answers at or above this score dodge the comet in the flight. */
+export const DODGE_POINTS = 60;
+
+/** Altitude shown in the flight: 700 points reaches the Moon. */
+export const MOON_KM = 384_400;

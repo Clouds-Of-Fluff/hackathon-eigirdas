@@ -80,7 +80,7 @@ export function playedAny(day: DayProgress): boolean {
 
 /** The first game not finished today, or null when all four are done. */
 export function nextUnplayed(day: DayProgress, after?: GameId): GameId | null {
-  const start = after ? GAME_IDS.indexOf(after) + 1 : 0;
+  const start = after ? (GAME_IDS as readonly GameId[]).indexOf(after) + 1 : 0;
   const order = [...GAME_IDS.slice(start), ...GAME_IDS.slice(0, start)];
   return order.find((g) => !day.games[g]?.finished) ?? null;
 }

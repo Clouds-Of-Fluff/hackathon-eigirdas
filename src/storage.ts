@@ -1,13 +1,17 @@
-// Daily progress and nickname in localStorage. Never let storage errors break the game.
+// Daily progress, the current startup flight and the nickname in localStorage.
+// Never let storage errors break the game.
 
 import { newDay } from './engine/progress';
-import type { DayProgress } from './engine/types';
+import type { DayProgress, FlightRun } from './engine/types';
 
 const KEY = 'bizup.daily.v1';
 
 interface Saved {
   day?: DayProgress;
   nickname?: string;
+  flight?: FlightRun | null;
+  /** Remembered so a new flight doesn't need the summary typed again. */
+  lastSummary?: { name: string; summary: string };
 }
 
 function read(): Saved {
@@ -46,4 +50,20 @@ export function loadNickname(): string {
 
 export function saveNickname(nickname: string): void {
   write({ ...read(), nickname: nickname.slice(0, 24) });
+}
+
+export function loadFlight(): FlightRun | null {
+  const f = read().flight;
+  if (!f || !Array.isArray(f.questions) || !f.progress || !Array.isArray(f.progress.attempts)) return null;
+  return f;
+}
+
+export function saveFlight(flight: FlightRun | null): void {
+  const s = read();
+  write({ ...s, flight, lastSummary: flight ? { name: flight.startupName, summary: flight.summary } : s.lastSummary });
+}
+
+export function loadLastSummary(): { name: string; summary: string } {
+  const l = read().lastSummary;
+  return { name: typeof l?.name === 'string' ? l.name : '', summary: typeof l?.summary === 'string' ? l.summary : '' };
 }

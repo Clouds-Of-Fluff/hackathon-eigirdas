@@ -1,0 +1,105 @@
+import { describe, expect, it } from 'vitest';
+import templates from '../data/flightQuestions.json';
+import { altitudeKm, builtinFlight, fillStartup, flightAsDay, fromAi, newFlightRun, withFlightDay, type AiFlight } from './flight';
+import { MOON_KM } from './games';
+import { answerQuestion, gameTotal } from './progress';
+import type { Question } from './types';
+import { validateFlight, validateQuestion } from './validate';
+
+const TEMPLATES = templates as Question[];
+
+function aiReply(): AiFlight {
+  const cats = ['Crisis', 'Crisis', 'Competition', 'Competition', 'Critical thinking', 'Critical thinking', 'Critical thinking'];
+  return {
+    startupName: 'Bake Box',
+    questions: cats.map((category, i) => ({
+      category,
+      prompt: `Situation ${i + 1}. What do you do first?`,
+      options: [
+        { text: 'Best move', score: 100, why: 'Because.' },
+        { text: 'Decent move', score: 70, why: 'Partly.' },
+        { text: 'Weak move', score: 30, why: 'Not really.' },
+        { text: 'Bad move', score: 5, why: 'No.' },
+      ],
+    })),
+  };
+}
+
+describe('built-in flight questions', () => {
+  it('are all valid', () => {
+    const errors: string[] = [];
+    TEMPLATES.forEach((q, i) => validateQuestion(q, `Template ${i}`, errors));
+    expect(errors).toEqual([]);
+    expect(new Set(TEMPLATES.map((q) => q.id)).size).toBe(TEMPLATES.length);
+  });
+
+  it('pick 2 crisis, 2 competition and 3 critical thinking questions', () => {
+    const qs = builtinFlight(TEMPLATES, 'Bake Box', 'seed-1');
+    expect(validateFlight(qs)).toEqual([]);
+    const count = (c: string) => qs.filter((q) => q.category === c).length;
+    expect([count('Crisis'), count('Competition'), count('Critical thinking')]).toEqual([2, 2, 3]);
+  });
+
+  it('are the same for the same seed and use the name', () => {
+    const a = builtinFlight(TEMPLATES, 'Bake Box', 'seed-1');
+    expect(builtinFlight(TEMPLATES, 'Bake Box', 'seed-1')).toEqual(a);
+    expect(JSON.stringify(a)).not.toContain('{startup}');
+  });
+});
+
+describe('fillStartup', () => {
+  it('uses the name, or "your startup" with a capital at the start of a sentence', () => {
+    expect(fillStartup('{startup} is down. Fix {startup}.', 'Acme')).toBe('Acme is down. Fix Acme.');
+    expect(fillStartup('{startup} is down. Fix {startup}.', '')).toBe('Your startup is down. Fix your startup.');
+    expect(fillStartup("Ok. {startup}'s plan", '')).toBe("Ok. Your startup's plan");
+  });
+});
+
+describe('fromAi', () => {
+  it('turns a good reply into seven valid flight questions', () => {
+    const qs = fromAi(aiReply(), 'f1');
+    expect(qs).toHaveLength(7);
+    expect(validateFlight(qs)).toEqual([]);
+    expect(qs[0].options.map((o) => o.id).sort()).toEqual(['a', 'b', 'c', 'd']);
+  });
+
+  it('rejects two answers at 100', () => {
+    const r = aiReply();
+    r.questions[2].options[1].score = 100;
+    expect(() => fromAi(r, 'f1')).toThrow(/exactly one option must score 100/);
+  });
+
+  it('rejects the wrong number of questions or answers', () => {
+    const short = aiReply();
+    short.questions.pop();
+    expect(() => fromAi(short, 'f1')).toThrow(/exactly 7/);
+    const three = aiReply();
+    three.questions[0].options.pop();
+    expect(() => fromAi(three, 'f1')).toThrow(/four options/);
+  });
+
+  it('rejects an unknown category and a missing reply', () => {
+    const r = aiReply();
+    r.questions[0].category = 'Marketing';
+    expect(() => fromAi(r, 'f1')).toThrow(/category/);
+    expect(() => fromAi(undefined as never, 'f1')).toThrow();
+  });
+});
+
+describe('flight progress', () => {
+  it('records answers through the shared progress functions', () => {
+    let run = newFlightRun('f1', 'Bake Box', 'A bakery subscription box for busy families in Vilnius.', 'ai', fromAi(aiReply(), 'f1'));
+    const q = run.questions[0];
+    const best = q.options.find((o) => o.score === 100)!;
+    run = withFlightDay(run, answerQuestion(flightAsDay(run), 'flight', q, best.id));
+    expect(gameTotal(run.progress)).toBe(100);
+  });
+});
+
+describe('altitudeKm', () => {
+  it('goes from the launch pad to the Moon', () => {
+    expect(altitudeKm(0)).toBe(0);
+    expect(altitudeKm(700)).toBe(MOON_KM);
+    expect(altitudeKm(350)).toBeLessThan(MOON_KM / 2);
+  });
+});
