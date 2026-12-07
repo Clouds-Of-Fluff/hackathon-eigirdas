@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { GAMES, MAX_GAME_POINTS } from '../engine/games';
-import { gameProgress, gameTotal, nextUnplayed, shareText, tierSquares } from '../engine/progress';
+import { gameProgress, gameTotal, shareText, tierSquares } from '../engine/progress';
 import { bestFirst, optionPoints, tierFor, TIERS } from '../engine/score';
 import type { DayProgress, GameId, Question } from '../engine/types';
 
@@ -8,8 +8,16 @@ interface Props {
   game: GameId;
   questions: Question[];
   day: DayProgress;
+  /** Date shown in the header and share text. */
+  dateKey: string;
+  /** The next daily game to offer, if any. */
+  upNext: GameId | null;
   onHome: () => void;
   onOpen: (game: GameId) => void;
+  /** Extra line under the score (e.g. the flight's altitude). */
+  headline?: ReactNode;
+  /** Extra buttons (e.g. "New flight"). */
+  actions?: ReactNode;
 }
 
 async function copy(text: string): Promise<boolean> {
@@ -30,13 +38,12 @@ async function copy(text: string): Promise<boolean> {
   }
 }
 
-export function ResultsScreen({ game, questions, day, onHome, onOpen }: Props) {
+export function ResultsScreen({ game, questions, day, dateKey, upNext, onHome, onOpen, headline, actions }: Props) {
   const g = GAMES[game];
   const gp = gameProgress(day, game);
   const total = gameTotal(gp);
-  const share = shareText(game, day.dateKey, gp.attempts);
+  const share = shareText(game, dateKey, gp.attempts);
   const [copied, setCopied] = useState<'idle' | 'ok' | 'fail'>('idle');
-  const upNext = nextUnplayed(day, game);
   const isYear = g.rule !== 'score';
 
   return (
@@ -46,7 +53,7 @@ export function ResultsScreen({ game, questions, day, onHome, onOpen }: Props) {
       </button>
       <header className="results-head">
         <p className="muted">
-          {g.icon} {g.name} · {day.dateKey}
+          {g.icon} {g.name} · {dateKey}
         </p>
         <p className="big-score">
           {total}
@@ -55,13 +62,12 @@ export function ResultsScreen({ game, questions, day, onHome, onOpen }: Props) {
         <p className="squares" aria-label="Tier per question">
           {tierSquares(gp.attempts)}
         </p>
+        {headline}
       </header>
 
       <div className="actions">
-        <button
-          className="primary"
-          onClick={async () => setCopied((await copy(share)) ? 'ok' : 'fail')}
-        >
+        {actions}
+        <button className="secondary" onClick={async () => setCopied((await copy(share)) ? 'ok' : 'fail')}>
           {copied === 'ok' ? 'Copied!' : 'Share'}
         </button>
         {upNext && (

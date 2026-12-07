@@ -2,11 +2,12 @@ import { useEffect, useState } from 'react';
 import { msUntilNextDay } from '../engine/daily';
 import { GAMES, MAX_DAY_POINTS, MAX_GAME_POINTS } from '../engine/games';
 import { dayTotal, gameTotal, playedAny } from '../engine/progress';
-import { GAME_IDS, type DayProgress, type GameId } from '../engine/types';
+import { GAME_IDS, type DayProgress, type FlightRun, type GameId } from '../engine/types';
 import { loadNickname, saveNickname } from '../storage';
 
 interface Props {
   day: DayProgress;
+  flight: FlightRun | null;
   onOpen: (game: GameId) => void;
   onHowTo: () => void;
   onNewDay: () => void;
@@ -29,7 +30,7 @@ function formatDate(dateKey: string): string {
   });
 }
 
-export function HomeScreen({ day, onOpen, onHowTo, onNewDay }: Props) {
+export function HomeScreen({ day, flight, onOpen, onHowTo, onNewDay }: Props) {
   const [left, setLeft] = useState(() => msUntilNextDay());
   const [nickname, setNickname] = useState(() => loadNickname());
 
@@ -53,6 +54,26 @@ export function HomeScreen({ day, onOpen, onHowTo, onNewDay }: Props) {
         </p>
       </header>
 
+      <button className="flight-hero" onClick={() => onOpen('flight')}>
+        <span className="flight-hero-rocket" aria-hidden>
+          🚀
+        </span>
+        <span className="flight-hero-text">
+          <strong>Startup flight</strong>
+          <span className="small">
+            Describe your startup and get 7 questions about it: crises, competitors, tricky calls. Dodge the comets!
+          </span>
+        </span>
+        <span className="game-status">
+          {!flight
+            ? 'Launch'
+            : flight.progress.finished
+              ? `${gameTotal(flight.progress)} / ${MAX_GAME_POINTS}`
+              : 'Resume'}
+        </span>
+      </button>
+
+      <h2 className="section-title">Today's four games</h2>
       <ul className="game-list">
         {GAME_IDS.map((id) => {
           const g = GAMES[id];
