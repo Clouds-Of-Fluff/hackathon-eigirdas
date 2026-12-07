@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "rise-churn-week-one",
+    "game": "rise",
+    "prompt": "Your first 50 users stop opening the app after one week. What do you do first?",
+    "source": { "name": "Y Combinator: How to talk to users", "url": "https://www.ycombinator.com/library/6g-how-to-talk-to-users" },
+    "options": [
+      { "id": "interview-churned", "text": "Call the users who left and ask why", "score": 100, "why": "You can't fix retention until you know why they leave." },
+      { "id": "onboarding", "text": "Redesign the onboarding flow", "score": 50, "why": "Often part of the fix, but a guess until you've asked." },
+      { "id": "more-features", "text": "Ship the roadmap features faster", "score": 15, "why": "More features rarely bring back people who already left." },
+      { "id": "more-ads", "text": "Spend more on ads to replace them", "score": 0, "why": "Pours new users into a leaking bucket." }
+    ]
+  },
+  {
+    "id": "rise-validate-idea",
+    "game": "rise",
+    "prompt": "You have an idea and €5,000 of savings. What do you do first?",
+    "source": { "name": "The Mom Test", "url": "https://www.momtestbook.com/" },
+    "options": [
+      { "id": "talk", "text": "Talk to 10 people who have the problem", "score": 100, "why": "Costs nothing and tells you if the problem is real and painful." },
+      { "id": "landing", "text": "Put up a landing page with a waitlist", "score": 65, "why": "A good second test, but sign-ups say less than real conversations." },
+      { "id": "mvp", "text": "Hire a freelancer to build an MVP", "score": 25, "why": "Spends most of your money before you know anyone wants it." },
+      { "id": "brand", "text": "Register the company and get a logo", "score": 5, "why": "Paperwork and branding prove nothing about demand." }
+    ]
+  },
+  {
+    "id": "rise-would-use",
+    "game": "rise",
+    "prompt": "Ten people said they would \"definitely use\" your product. What is the strongest next test?",
+    "source": { "name": "The Mom Test", "url": "https://www.momtestbook.com/" },
+    "options": [
+      { "id": "preorder", "text": "Ask three of them to pre-pay now", "score": 100, "why": "Money is the only answer that can't be polite." },
+      { "id": "waitlist", "text": "Run a two-week landing page test", "score": 60, "why": "Measures interest from strangers, but still not payment." },
+      { "id": "survey", "text": "Send a survey to 100 more people", "score": 25, "why": "More opinions, same weakness: saying isn't paying." },
+      { "id": "build", "text": "Start building, demand is proven", "score": 5, "why": "Polite interest is the most common false signal founders trust." }
+    ]
+  },
+  {
+    "id": "rise-cost-quotes",
+    "game": "rise",
+    "prompt": "Your financial plan uses guessed monthly costs. An investor asks how solid they are. Best next step?",
+    "options": [
+      { "id": "quotes", "text": "Get real quotes for rent, tools and services", "score": 100, "why": "Turns your biggest guesses into facts in a few days." },
+      { "id": "buffer", "text": "Add a 20% safety buffer to every guess", "score": 50, "why": "Prudent, but you still don't know which number is wrong." },
+      { "id": "copy", "text": "Copy a similar startup's public numbers", "score": 25, "why": "Their costs, country and stage are not yours." },
+      { "id": "leave", "text": "Leave them; investors expect rough guesses", "score": 0, "why": "Investors notice, and so will your bank account." }
+    ]
+  },
+  {
+    "id": "rise-cac-unknown",
+    "game": "rise",
+    "prompt": "You don't know what it costs to win one customer. What is the cheapest way to find out?",
+    "source": { "name": "First Page Sage: average CAC by industry", "url": "https://firstpagesage.com/reports/average-customer-acquisition-cost-cac-by-industry/" },
+    "options": [
+      { "id": "ad-test", "text": "Spend €100 on a small ad test and measure", "score": 100, "why": "A real number from your own funnel, for very little money." },
+      { "id": "benchmark", "text": "Use an industry average from a report", "score": 45, "why": "A useful sanity check, but your funnel can be far off average." },
+      { "id": "ask", "text": "Ask other founders what they pay", "score": 35, "why": "Anecdotes from different products and audiences." },
+      { "id": "big-launch", "text": "Launch a big campaign and see what happens", "score": 10, "why": "Learns the same thing at fifty times the cost." }
+    ]
+  },
+  {
+    "id": "rise-inflation",
+    "game": "rise",
+    "prompt": "Inflation jumps to 15% and your costs follow. Your customers are price-sensitive. What do you do first?",
+    "source": { "name": "Eurostat: HICP monthly annual rates", "url": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_manr/default/table" },
+    "options": [
+      { "id": "new-only", "text": "Raise prices for new customers only", "score": 100, "why": "Protects margins without breaking trust with people who already pay." },
+      { "id": "suppliers", "text": "Renegotiate your supplier contracts", "score": 70, "why": "Worth doing, but suppliers face the same inflation." },
+      { "id": "everyone", "text": "Raise prices 15% for everyone at once", "score": 35, "why": "Covers costs, but a sudden jump drives price-sensitive customers away." },
+      { "id": "absorb", "text": "Absorb it and wait for inflation to pass", "score": 10, "why": "High inflation can last years; your margin may not." }
+    ]
+  },
+  {
+    "id": "rise-funding-winter",
+    "game": "rise",
+    "prompt": "Investors pull back across the market and your seed round falls through. You have 7 months of cash. What now?",
+    "source": { "name": "Crunchbase News: global venture funding 2023", "url": "https://news.crunchbase.com/venture/global-funding-data-analysis-ai-eoy-2023/" },
+    "options": [
+      { "id": "cut-burn", "text": "Cut burn to stretch runway past 18 months", "score": 100, "why": "Time is what lets you outlast a downturn and raise from strength." },
+      { "id": "bridge", "text": "Take a bridge loan from an angel", "score": 50, "why": "Buys months, but interest and terms get tough in a downturn." },
+      { "id": "pitch-more", "text": "Pitch 50 more investors this month", "score": 30, "why": "The market said no, not just the first few investors." },
+      { "id": "keep-spending", "text": "Keep spending to hit the next pitch metrics", "score": 10, "why": "If the round never comes, you hit zero first." }
+    ]
+  },
+  {
+    "id": "rise-ai-free",
+    "game": "rise",
+    "prompt": "A big AI release now does your core feature for free, inside a tool everyone already uses. What do you do?",
+    "source": { "name": "CNBC: Chegg drops after saying ChatGPT is killing its business", "url": "https://www.cnbc.com/2023/05/02/chegg-drops-more-than-40percent-after-saying-chatgpt-is-killing-its-business.html" },
+    "options": [
+      { "id": "niche", "text": "Focus on a niche the free tool does badly", "score": 100, "why": "Specialists keep customers that generalists can't serve well." },
+      { "id": "build-on", "text": "Rebuild your product on top of the model", "score": 65, "why": "Smart, but everyone else can do the same thing next week." },
+      { "id": "price-cut", "text": "Cut your price by 30% to stay attractive", "score": 15, "why": "You can't win a price war against free." },
+      { "id": "ignore", "text": "Wait; your users are loyal and won't switch", "score": 0, "why": "Chegg's users switched fast once ChatGPT arrived." }
+    ]
+  },
+  {
+    "id": "rise-competitor-cut",
+    "game": "rise",
+    "prompt": "Your main competitor cuts prices by 30%. Your customers ask why you cost more. What do you do?",
+    "options": [
+      { "id": "why-us", "text": "Ask customers why they chose you, and double down", "score": 100, "why": "Find your real advantage before you change anything." },
+      { "id": "switchers", "text": "Target their customers unhappy with service", "score": 70, "why": "Cheap rivals often cut service; their complaints are your pitch." },
+      { "id": "match", "text": "Match their price to stop customers leaving", "score": 25, "why": "Margins shrink for good and you look like a copy." },
+      { "id": "undercut", "text": "Undercut them by another 10%", "score": 5, "why": "A price war usually ends with the deepest pockets winning." }
+    ]
+  },
+  {
+    "id": "rise-big-customer-discount",
+    "game": "rise",
+    "prompt": "Your biggest customer wants 25% off or they will switch to a competitor. What do you offer?",
+    "options": [
+      { "id": "annual", "text": "A smaller discount for an annual prepaid deal", "score": 100, "why": "They get a win, you get cash up front and a year of commitment." },
+      { "id": "five", "text": "A 5% discount and a call about their needs", "score": 65, "why": "Keeps the door open, but may not be enough for them." },
+      { "id": "give-25", "text": "The full 25% so you don't lose them", "score": 25, "why": "Teaches every customer that threats work." },
+      { "id": "no", "text": "Nothing; say no and let them go", "score": 15, "why": "Principled, but losing your biggest account can hurt badly." }
+    ]
+  },
+  {
+    "id": "rise-viral",
+    "game": "rise",
+    "prompt": "A video about your product goes viral and sign-ups pour in. What do you focus on this week?",
+    "options": [
+      { "id": "onboarding", "text": "Make sure new users reach value on day one", "score": 100, "why": "A spike only matters if the new users stay." },
+      { "id": "talk", "text": "Interview new users about why they came", "score": 75, "why": "Great learning, but fix the leaks while the crowd is here." },
+      { "id": "boost", "text": "Pay to boost the video even further", "score": 30, "why": "More tourists won't help if the product can't keep them." },
+      { "id": "hire", "text": "Hire fast to handle the new demand", "score": 10, "why": "Hype fades in weeks; new salaries last for years." }
+    ]
+  },
+  {
+    "id": "rise-burnout",
+    "game": "rise",
+    "prompt": "Your co-founder is exhausted and output is dropping. What do you do?",
+    "options": [
+      { "id": "break", "text": "Give them a real two-week break and share the load", "score": 100, "why": "Cheap, and a rested co-founder wins back most of the lost output." },
+      { "id": "temp", "text": "Hire temporary help for a few months", "score": 60, "why": "Helps the workload, but not the person." },
+      { "id": "board", "text": "Bring it up at the next board meeting", "score": 20, "why": "Turns a personal problem into a governance issue." },
+      { "id": "push", "text": "Push through to the next milestone", "score": 0, "why": "Burnout gets worse, not better, under more pressure." }
+    ]
+  },
+  {
+    "id": "rise-reseller",
+    "game": "rise",
+    "prompt": "A big company offers to resell your product to its customers for 15% of the price. What do you say?",
+    "options": [
+      { "id": "pilot", "text": "Run a 3-month pilot with clear targets", "score": 100, "why": "You learn if their channel really sells before you commit." },
+      { "id": "accept", "text": "Accept the full deal right away", "score": 50, "why": "Could be great, but big partners often under-deliver." },
+      { "id": "exclusive", "text": "Ask for exclusivity before you agree", "score": 30, "why": "A big ask before either side has proof." },
+      { "id": "decline", "text": "Decline to protect your margins", "score": 20, "why": "15% for distribution you couldn't build yourself is often cheap." }
+    ]
+  },
+  {
+    "id": "rise-press",
+    "game": "rise",
+    "prompt": "A big news site will publish a story about you tomorrow. What do you do today?",
+    "options": [
+      { "id": "funnel", "text": "Check that sign-up works and add a clear offer", "score": 100, "why": "Readers who hit a broken or vague page never come back." },
+      { "id": "ads", "text": "Buy ads to run alongside the story", "score": 30, "why": "Extra spend when attention is already free." },
+      { "id": "nothing", "text": "Nothing special; enjoy the attention", "score": 20, "why": "A spike without a plan fades in a day." },
+      { "id": "announce", "text": "Announce features you haven't built yet", "score": 5, "why": "Readers who try it will find out." }
+    ]
+  },
+  {
+    "id": "rise-regulation",
+    "game": "rise",
+    "prompt": "A new EU data rule takes effect in six months. What do you do now?",
+    "source": { "name": "European Commission: data protection (GDPR)", "url": "https://commission.europa.eu/law/law-topic/data-protection_en" },
+    "options": [
+      { "id": "map", "text": "Map what data you hold and fix the gaps early", "score": 100, "why": "Six months is enough if you start now, and late fixes cost more." },
+      { "id": "selling-point", "text": "Make privacy a public selling point", "score": 60, "why": "Can win customers, but only after the basics are done." },
+      { "id": "wait", "text": "Wait to see how bigger companies comply", "score": 20, "why": "Big companies have lawyers; you'll be the one caught late." },
+      { "id": "block", "text": "Stop serving EU users to avoid it", "score": 5, "why": "Gives up a huge market to dodge a solvable problem." }
+    ]
+  },
+  {
+    "id": "rise-first-price",
+    "game": "rise",
+    "prompt": "You're launching and don't know what to charge. What is the best way to set your first price?",
+    "options": [
+      { "id": "test", "text": "Ask early customers to pay and test a few prices", "score": 100, "why": "Real buying behaviour beats any formula." },
+      { "id": "under", "text": "Price just below your main competitor", "score": 40, "why": "Anchors on their guess, not on your value." },
+      { "id": "cost-plus", "text": "Add a 30% margin on top of your costs", "score": 30, "why": "Customers pay for value, not for your costs." },
+      { "id": "free", "text": "Launch free and add pricing later", "score": 15, "why": "Free users tell you little about who will pay." }
+    ]
+  },
+  {
+    "id": "rise-equity",
+    "game": "rise",
+    "prompt": "You and a co-founder start working full-time together. How do you split equity?",
+    "source": { "name": "Y Combinator: the YC deal", "url": "https://www.ycombinator.com/deal" },
+    "options": [
+      { "id": "vesting", "text": "Close to equal, with 4-year vesting and a cliff", "score": 100, "why": "Fair for the long work ahead, and protects you if someone leaves." },
+      { "id": "equal-no-vest", "text": "Exactly 50/50, no vesting needed", "score": 40, "why": "Fair split, but if one leaves early they keep half the company." },
+      { "id": "idea", "text": "70/30 for whoever had the idea", "score": 20, "why": "Ideas are cheap; years of work build the company." },
+      { "id": "later", "text": "Decide later, once you see who works hardest", "score": 5, "why": "The longer you wait, the harder and uglier the talk gets." }
+    ]
+  },
+  {
+    "id": "rise-seed-dilution",
+    "game": "rise",
+    "prompt": "An investor offers to fund your whole seed round, but wants 40% of the company. What do you do?",
+    "source": { "name": "Carta: founders sell ~20% at seed and Series A", "url": "https://carta.com/data/linkedin-founders-sell-20-percent-seed-series-a/" },
+    "options": [
+      { "id": "negotiate", "text": "Negotiate toward the typical ~20% seed stake", "score": 100, "why": "The median seed round sells about 20%; 40% leaves little for later rounds." },
+      { "id": "smaller", "text": "Take less money for a smaller stake", "score": 70, "why": "Keeps ownership, if the smaller amount still gets you to the next milestone." },
+      { "id": "walk", "text": "Walk away from the deal immediately", "score": 40, "why": "Reasonable, but you skip the chance to negotiate." },
+      { "id": "accept", "text": "Accept; the money matters more than equity", "score": 5, "why": "Founders with too little equity struggle to raise again." }
+    ]
+  },
+  {
+    "id": "rise-churn-vs-ads",
+    "game": "rise",
+    "prompt": "Monthly churn on your consumer subscription is 12%. The growth team wants a bigger ad budget. What do you decide?",
+    "source": { "name": "ChartMogul: What is a good customer churn rate", "url": "https://chartmogul.com/blog/good-customer-churn-rate/" },
+    "options": [
+      { "id": "fix-churn", "text": "Fix churn first, then spend more on ads", "score": 100, "why": "12% is double the typical B2C rate; ads would fill a leaking bucket." },
+      { "id": "both", "text": "Do both at the same time", "score": 40, "why": "Splits a small team's focus, and ad money still leaks." },
+      { "id": "discount", "text": "Lower the price so fewer users cancel", "score": 25, "why": "Treats price as the cause before you know it is." },
+      { "id": "ads", "text": "Approve the budget; growth will hide churn", "score": 5, "why": "Churn compounds; it catches up with any growth rate." }
+    ]
+  },
+  {
+    "id": "rise-custom-feature",
+    "game": "rise",
+    "prompt": "Your largest customer asks for a custom feature nobody else needs. What do you do?",
+    "options": [
+      { "id": "check-fit", "text": "Check it against your roadmap; charge or say no", "score": 100, "why": "Custom work for one client slowly turns you into an agency." },
+      { "id": "general", "text": "Build a general version for everyone", "score": 50, "why": "Sometimes right, but only if others actually want it." },
+      { "id": "build", "text": "Build it; they pay the most", "score": 30, "why": "Your roadmap now belongs to one customer." },
+      { "id": "promise", "text": "Promise it, then quietly delay", "score": 0, "why": "Broken promises cost more than an honest no." }
+    ]
+  },
+  {
+    "id": "rise-short-runway",
+    "game": "rise",
+    "prompt": "You have 4 months of cash left and revenue grows 5% a month. What do you do?",
+    "source": { "name": "Carta: time from seed to Series A", "url": "https://carta.com/data/linkedin-seed-to-series-a-time-ignore-headlines/" },
+    "options": [
+      { "id": "raise-cut", "text": "Start raising now and cut non-essential costs", "score": 100, "why": "Rounds take months to close; you need to start before it's urgent." },
+      { "id": "cut", "text": "Cut costs hard and skip fundraising", "score": 55, "why": "Can work, but 5% growth rarely covers the gap in time." },
+      { "id": "wait", "text": "Raise after two more months of growth", "score": 20, "why": "With two months left, investors can smell desperation." },
+      { "id": "hope", "text": "Wait for revenue to cover the costs", "score": 5, "why": "At 5% a month that can take years, not months." }
+    ]
+  },
+  {
+    "id": "rise-mvp-scope",
+    "game": "rise",
+    "prompt": "Your MVP plan has 12 features and will take 6 months. What do you change?",
+    "source": { "name": "Paul Graham: Do things that don't scale", "url": "https://paulgraham.com/ds.html" },
+    "options": [
+      { "id": "one", "text": "Cut it to the one feature that solves the core problem", "score": 100, "why": "Launch in weeks and learn from real users sooner." },
+      { "id": "three", "text": "Build the three most requested features", "score": 60, "why": "Better, but still guesses about what matters." },
+      { "id": "hire", "text": "Hire more developers to ship sooner", "score": 20, "why": "Burns cash and rarely speeds up an unclear plan." },
+      { "id": "all", "text": "Keep all 12, but work longer hours", "score": 5, "why": "Six months of building without feedback is the classic trap." }
+    ]
+  },
+
+  {
+    "id": "dig-signups-revenue-flat",
+    "game": "dig",
+    "prompt": "Sign-ups are up, revenue is flat. What is the most likely cause?",
+    "source": { "name": "ChartMogul SaaS Conversion Report", "url": "https://chartmogul.com/reports/saas-conversion-report/" },
+    "options": [
+      { "id": "activation", "text": "New users never reach the point where paying makes sense", "score": 100, "why": "Sign-ups without activation don't turn into revenue." },
+      { "id": "audience", "text": "Marketing is attracting the wrong audience", "score": 70, "why": "Often true, and it shows up as weak activation." },
+      { "id": "price", "text": "The price is too high for most users", "score": 35, "why": "Possible, but you'd see people reach checkout and drop." },
+      { "id": "checkout", "text": "The payment page has a bug", "score": 20, "why": "Easy to check, and rarely the whole story." }
+    ]
+  },
+  {
+    "id": "dig-low-conversion",
+    "game": "dig",
+    "prompt": "Only 0.1% of visitors become paying customers on your consumer subscription. Typical is about 0.4%. Most likely cause?",
+    "source": { "name": "Userpilot: SaaS average conversion rate", "url": "https://userpilot.com/blog/saas-average-conversion-rate" },
+    "options": [
+      { "id": "traffic", "text": "Most visitors don't actually have the problem", "score": 100, "why": "No page converts people who don't need the product." },
+      { "id": "message", "text": "The landing page doesn't explain the value", "score": 65, "why": "A real factor, but rarely a 4× gap on its own." },
+      { "id": "price", "text": "The monthly price is too high", "score": 35, "why": "Price hurts conversion, but usually at the checkout step." },
+      { "id": "button", "text": "The sign-up button is the wrong colour", "score": 0, "why": "Button colour is the surface of the surface." }
+    ]
+  },
+  {
+    "id": "dig-high-churn",
+    "game": "dig",
+    "prompt": "Monthly churn is 10% on your €5 consumer plan. The median is about 6%. What is the most likely root cause?",
+    "source": { "name": "ChartMogul: What is a good customer churn rate", "url": "https://chartmogul.com/blog/good-customer-churn-rate/" },
+    "options": [
+      { "id": "habit", "text": "Users don't get value often enough to form a habit", "score": 100, "why": "People cancel what they forget to use." },
+      { "id": "bugs", "text": "Bugs in the app frustrate users", "score": 40, "why": "Bugs add churn, but rarely double it." },
+      { "id": "competitor", "text": "A competitor offers a cheaper plan", "score": 30, "why": "At €5, price is seldom why people leave." },
+      { "id": "emails", "text": "Reminder emails go out too rarely", "score": 15, "why": "Emails can't create value the product lacks." }
+    ]
+  },
+  {
+    "id": "dig-cac-cheap-product",
+    "game": "dig",
+    "prompt": "Each new customer costs €200 in ads, and your product costs €5 a month. What is the real problem?",
+    "source": { "name": "First Page Sage: average CAC by industry", "url": "https://firstpagesage.com/reports/average-customer-acquisition-cost-cac-by-industry/" },
+    "options": [
+      { "id": "unit-econ", "text": "The price is too low to pay for paid acquisition", "score": 100, "why": "It takes 40 months to earn back €200; churn will get there first." },
+      { "id": "platform", "text": "You're advertising on the wrong platform", "score": 50, "why": "A better channel helps, but the gap here is huge." },
+      { "id": "creative", "text": "The ad creatives are weak", "score": 35, "why": "Better ads rarely cut cost per customer by 10×." },
+      { "id": "season", "text": "Ads ran in a slow season", "score": 10, "why": "Seasons move costs a little, not this much." }
+    ]
+  },
+  {
+    "id": "dig-b2b-cash",
+    "game": "dig",
+    "prompt": "Your B2B SaaS revenue grows every month, but the bank balance keeps shrinking. Most likely cause?",
+    "source": { "name": "Atradius Payment Practices Barometer, Western Europe 2024", "url": "https://atradius.us/reports/payment-practices-barometer-b2b-payment-practices-trends-western-europe-2024.html" },
+    "options": [
+      { "id": "late", "text": "Customers pay invoices about two months after you earn it", "score": 100, "why": "Growing businesses fund the gap between earning and getting paid." },
+      { "id": "costs", "text": "Costs are rising faster than revenue", "score": 50, "why": "Worth checking, but the timing of cash is the usual culprit." },
+      { "id": "price", "text": "Your prices are too low", "score": 25, "why": "Would show up as low margins, not a cash timing gap." },
+      { "id": "error", "text": "There's a mistake in the accounting", "score": 10, "why": "Possible, but the pattern is a classic one." }
+    ]
+  },
+  {
+    "id": "dig-freemium",
+    "game": "dig",
+    "prompt": "Thousands of free users, very few upgrade to paid. Most likely root cause?",
+    "options": [
+      { "id": "free-enough", "text": "The free plan already covers what most users need", "score": 100, "why": "If free solves the problem, there's no reason to pay." },
+      { "id": "price", "text": "The paid plan is priced too high", "score": 45, "why": "Possible, but test what paid adds before blaming price." },
+      { "id": "hidden", "text": "The upgrade button is hard to find", "score": 25, "why": "Determined buyers find buttons." },
+      { "id": "trust", "text": "Users don't trust the payment page", "score": 15, "why": "Usually a small effect compared to value." }
+    ]
+  },
+  {
+    "id": "dig-demo-no-buy",
+    "game": "dig",
+    "prompt": "Prospects love the demo but don't buy. Most likely cause?",
+    "options": [
+      { "id": "pain", "text": "The problem isn't painful enough to pay to fix now", "score": 100, "why": "\"Nice to have\" gets applause, not budget." },
+      { "id": "authority", "text": "You're demoing to people who can't approve budget", "score": 65, "why": "Common, and fixable, but check the pain first." },
+      { "id": "contract", "text": "The contract terms are too long", "score": 30, "why": "Friction, but rarely the reason for a flat no." },
+      { "id": "pushy", "text": "Your follow-up is too pushy", "score": 10, "why": "If they needed it, follow-ups wouldn't scare them." }
+    ]
+  },
+  {
+    "id": "dig-features-no-usage",
+    "game": "dig",
+    "prompt": "The team ships lots of new features, but usage doesn't grow. Most likely cause?",
+    "options": [
+      { "id": "unvalidated", "text": "Features are built without checking users need them", "score": 100, "why": "Shipping more of what nobody asked for adds nothing." },
+      { "id": "awareness", "text": "Users don't know the new features exist", "score": 45, "why": "Possible, but real needs get discovered quickly." },
+      { "id": "quality", "text": "The new features are too buggy", "score": 30, "why": "Would show up as tries followed by drop-off." },
+      { "id": "notes", "text": "Nobody reads the release notes", "score": 10, "why": "Release notes are rarely what drives usage." }
+    ]
+  },
+  {
+    "id": "dig-spike-gone",
+    "game": "dig",
+    "prompt": "A viral spike tripled your users. Three weeks later almost all of them are gone. Most likely cause?",
+    "options": [
+      { "id": "tourists", "text": "The hype brought curious people, not people with the problem", "score": 100, "why": "Tourists leave once the novelty wears off." },
+      { "id": "onboarding", "text": "Onboarding was too long for new users", "score": 50, "why": "Worth fixing, but they'd leave anyway without a need." },
+      { "id": "slow", "text": "Servers were slow during the spike", "score": 25, "why": "Hurts day one, not week three." },
+      { "id": "copy", "text": "A competitor copied your feature", "score": 10, "why": "Three weeks is too fast for that to explain it." }
+    ]
+  },
+  {
+    "id": "dig-support-tickets",
+    "game": "dig",
+    "prompt": "Support tickets doubled this month while the number of users stayed flat. Most likely cause?",
+    "options": [
+      { "id": "release", "text": "A recent release broke or confused a core flow", "score": 100, "why": "Same users, more tickets: something changed in the product." },
+      { "id": "docs", "text": "The help docs are missing or out of date", "score": 50, "why": "Docs help, but they didn't suddenly get worse." },
+      { "id": "slow", "text": "The support team has become slower", "score": 25, "why": "Slower replies mean follow-ups, not double the tickets." },
+      { "id": "demanding", "text": "Users are becoming more demanding", "score": 5, "why": "Users don't change all at once in a month." }
+    ]
+  },
+  {
+    "id": "dig-big-churn",
+    "game": "dig",
+    "prompt": "Your biggest B2B customer cancels after a year, saying \"not enough value\". Most likely root cause?",
+    "source": { "name": "HockeyStack: average churn rate by industry (Recurly data)", "url": "https://www.hockeystack.com/blog-posts/average-churn-rate-by-industry" },
+    "options": [
+      { "id": "adoption", "text": "Only one small team ever really used the product", "score": 100, "why": "Low adoption makes the renewal look like wasted money." },
+      { "id": "discount", "text": "A competitor offered them a big discount", "score": 40, "why": "Discounts win when value is already in doubt." },
+      { "id": "price", "text": "You raised the price at renewal", "score": 30, "why": "They said value, not price." },
+      { "id": "late", "text": "The renewal reminder came too late", "score": 15, "why": "Timing doesn't create a value problem." }
+    ]
+  },
+  {
+    "id": "dig-too-early",
+    "game": "dig",
+    "prompt": "Every seed investor passes, saying \"too early\". What does that usually mean?",
+    "source": { "name": "Carta: time from seed to Series A", "url": "https://carta.com/data/linkedin-seed-to-series-a-time-ignore-headlines/" },
+    "options": [
+      { "id": "traction", "text": "No evidence yet that customers will pay", "score": 100, "why": "\"Too early\" is the polite way to say \"show me traction\"." },
+      { "id": "market", "text": "They don't believe the market is big enough", "score": 50, "why": "Sometimes, but they'd usually say so." },
+      { "id": "valuation", "text": "Your valuation ask is too high", "score": 40, "why": "That gets a counter-offer, not a pass." },
+      { "id": "deck", "text": "The pitch deck design isn't polished", "score": 5, "why": "Nobody passes on a great business for its slides." }
+    ]
+  },
+  {
+    "id": "dig-ads-fatigue",
+    "game": "dig",
+    "prompt": "Paid ads worked well for two weeks, then the cost per customer tripled. Most likely root cause?",
+    "options": [
+      { "id": "saturated", "text": "You've already reached the small group that wants it most", "score": 100, "why": "The next audience is less interested, so it costs more." },
+      { "id": "fatigue", "text": "People are tired of seeing the same ad", "score": 60, "why": "Real, but rarely a 3× jump in two weeks." },
+      { "id": "bids", "text": "Competitors started bidding on your audience", "score": 35, "why": "Possible, but check your audience size first." },
+      { "id": "algorithm", "text": "The ad platform changed its algorithm", "score": 15, "why": "A convenient story that rarely holds up." }
+    ]
+  },
+  {
+    "id": "dig-margin-shrinks",
+    "game": "dig",
+    "prompt": "The more customers you add, the lower your profit margin gets. Most likely root cause?",
+    "options": [
+      { "id": "per-user", "text": "Each customer costs more to serve than they pay", "score": 100, "why": "If unit economics are negative, growth makes it worse." },
+      { "id": "discounts", "text": "Sales gives away too many discounts", "score": 50, "why": "A real leak, but check the cost of serving first." },
+      { "id": "rent", "text": "Office rent went up this year", "score": 15, "why": "Fixed costs shrink per customer as you grow, not grow." },
+      { "id": "tax", "text": "Taxes rise as revenue rises", "score": 10, "why": "Taxes follow profit, they don't eat the margin." }
+    ]
+  },
+  {
+    "id": "dig-refunds",
+    "game": "dig",
+    "prompt": "Many customers buy the annual plan, then ask for refunds in the first month. Most likely root cause?",
+    "options": [
+      { "id": "promise", "text": "Marketing promises something the product doesn't do", "score": 100, "why": "Expectations set by ads crash into reality in week one." },
+      { "id": "price", "text": "The annual price feels too high once paid", "score": 40, "why": "Buyer's remorse is real, but rarely this widespread." },
+      { "id": "policy", "text": "The refund policy is too generous", "score": 25, "why": "It makes refunds easy, but doesn't make people want them." },
+      { "id": "billing", "text": "Customers are confused by the billing page", "score": 20, "why": "Would show as complaints about the charge, not the product." }
+    ]
+  },
+  {
+    "id": "dig-no-decisions",
+    "game": "dig",
+    "prompt": "Your team of five founders can't seem to make decisions. Most likely root cause?",
+    "options": [
+      { "id": "owner", "text": "No one owns each decision or area", "score": 100, "why": "When everyone decides, no one decides." },
+      { "id": "data", "text": "There isn't enough data to decide", "score": 40, "why": "Startups never have enough data; they decide anyway." },
+      { "id": "meetings", "text": "There are too many meetings", "score": 30, "why": "A symptom of unclear ownership, not the cause." },
+      { "id": "coach", "text": "The team needs an outside coach", "score": 15, "why": "A coach can help, but only once roles are clear." }
+    ]
+  },
+  {
+    "id": "dig-slow-sales",
+    "game": "dig",
+    "prompt": "Selling your tool to small businesses takes six months per deal. Most likely root cause?",
+    "options": [
+      { "id": "buyer", "text": "You're selling to people who need several approvals", "score": 100, "why": "Find the person who can say yes alone." },
+      { "id": "follow-up", "text": "Your sales follow-ups are too slow", "score": 45, "why": "Helps a bit, but the process is the bottleneck." },
+      { "id": "features", "text": "The product is missing key features", "score": 30, "why": "Then they'd say no, not drag on." },
+      { "id": "cheap", "text": "A low price makes you look unserious", "score": 10, "why": "Small businesses rarely distrust a low price." }
+    ]
+  },
+  {
+    "id": "dig-no-referrals",
+    "game": "dig",
+    "prompt": "You launched a referral programme. Almost nobody refers anyone. Most likely root cause?",
+    "options": [
+      { "id": "love", "text": "Users don't like the product enough to recommend it", "score": 100, "why": "People recommend what they love, reward or not." },
+      { "id": "reward", "text": "The referral reward is too small", "score": 45, "why": "Bigger rewards bring some referrals, often low-quality ones." },
+      { "id": "hidden", "text": "The referral link is hard to find", "score": 35, "why": "Fix it, but fans ask for the link." },
+      { "id": "timing", "text": "You asked at the wrong moment", "score": 20, "why": "Timing matters less than how users feel." }
+    ]
+  },
+  {
+    "id": "dig-rating-drop",
+    "game": "dig",
+    "prompt": "Your app store rating fell from 4.6 to 3.2 in one month. Most likely cause?",
+    "options": [
+      { "id": "update", "text": "A recent update broke something many users rely on", "score": 100, "why": "Sudden drops follow releases, not slow trends." },
+      { "id": "prompt", "text": "The rating prompt shows at a bad moment", "score": 45, "why": "Can pull ratings down, but rarely this fast." },
+      { "id": "logo", "text": "Users dislike the new logo", "score": 15, "why": "People grumble about logos, then get used to them." },
+      { "id": "fake", "text": "A competitor is posting fake reviews", "score": 10, "why": "Rare, and app stores filter much of it." }
+    ]
+  },
+  {
+    "id": "dig-cash-out",
+    "game": "dig",
+    "prompt": "A startup with growing revenue still runs out of cash. What is the most common root cause?",
+    "source": { "name": "Paul Graham: Startup = Growth", "url": "https://paulgraham.com/growth.html" },
+    "options": [
+      { "id": "runway", "text": "Spending grew faster than revenue, and no one tracked runway", "score": 100, "why": "Growth hides burn until the bank balance hits zero." },
+      { "id": "slow", "text": "Revenue just didn't grow fast enough", "score": 50, "why": "True, but only relative to spending." },
+      { "id": "investors", "text": "Investors pulled out at the last minute", "score": 30, "why": "Happens, but relying on one round was the deeper issue." },
+      { "id": "luck", "text": "Plain bad luck in the market", "score": 0, "why": "Luck is the explanation of last resort." }
+    ]
+  },
+  {
+    "id": "dig-waitlist-no-sales",
+    "game": "dig",
+    "prompt": "2,000 people joined your waitlist. After launch, only 3 bought. Most likely root cause?",
+    "options": [
+      { "id": "free-signal", "text": "Joining a waitlist costs nothing, so it proves little", "score": 100, "why": "A free sign-up is curiosity, not willingness to pay." },
+      { "id": "price", "text": "The launch price was set too high", "score": 45, "why": "Possible, but you never tested if they'd pay at all." },
+      { "id": "spam", "text": "The launch email went to spam", "score": 35, "why": "Check it, but it doesn't explain 99.85% silence." },
+      { "id": "late", "text": "You launched too long after the waitlist", "score": 25, "why": "Interest fades, but strong demand waits." }
+    ]
+  },
+
+  {
+    "id": "origins-big-tech",
+    "game": "origins",
+    "prompt": "Which of these companies was founded earliest?",
+    "source": { "name": "Wikipedia: Amazon (company)", "url": "https://en.wikipedia.org/wiki/Amazon_(company)" },
+    "options": [
+      { "id": "amazon", "text": "Amazon", "year": 1994, "why": "Founded by Jeff Bezos in 1994 as an online bookstore." },
+      { "id": "netflix", "text": "Netflix", "year": 1997, "why": "Started in 1997 renting DVDs by mail." },
+      { "id": "google", "text": "Google", "year": 1998, "why": "Founded in 1998 by two Stanford PhD students." },
+      { "id": "facebook", "text": "Facebook", "year": 2004, "why": "Launched from a Harvard dorm in 2004." }
+    ]
+  },
+  {
+    "id": "origins-software-giants",
+    "game": "origins",
+    "prompt": "Which of these software companies was founded earliest?",
+    "source": { "name": "Wikipedia: Microsoft", "url": "https://en.wikipedia.org/wiki/Microsoft" },
+    "options": [
+      { "id": "microsoft", "text": "Microsoft", "year": 1975, "why": "Founded by Bill Gates and Paul Allen in 1975." },
+      { "id": "apple", "text": "Apple", "year": 1976, "why": "Founded in a garage by Steve Jobs and Steve Wozniak in 1976." },
+      { "id": "oracle", "text": "Oracle", "year": 1977, "why": "Founded by Larry Ellison and partners in 1977." },
+      { "id": "adobe", "text": "Adobe", "year": 1982, "why": "Founded in 1982 by two former Xerox researchers." }
+    ]
+  },
+  {
+    "id": "origins-sharing-economy",
+    "game": "origins",
+    "prompt": "Which of these startups was founded earliest?",
+    "source": { "name": "Wikipedia: Dropbox", "url": "https://en.wikipedia.org/wiki/Dropbox" },
+    "options": [
+      { "id": "dropbox", "text": "Dropbox", "year": 2007, "why": "Founded in 2007 and went through Y Combinator." },
+      { "id": "airbnb", "text": "Airbnb", "year": 2008, "why": "Started in 2008 renting air mattresses in a San Francisco flat." },
+      { "id": "uber", "text": "Uber", "year": 2009, "why": "Founded in 2009 as UberCab." },
+      { "id": "stripe", "text": "Stripe", "year": 2010, "why": "Founded in 2010 by brothers Patrick and John Collison." }
+    ]
+  },
+  {
+    "id": "origins-nordic",
+    "game": "origins",
+    "prompt": "Which of these European startups was founded earliest?",
+    "source": { "name": "Wikipedia: Skype", "url": "https://en.wikipedia.org/wiki/Skype" },
+    "options": [
+      { "id": "skype", "text": "Skype", "year": 2003, "why": "Built by Estonian engineers and launched in 2003." },
+      { "id": "klarna", "text": "Klarna", "year": 2005, "why": "Founded in Stockholm in 2005." },
+      { "id": "spotify", "text": "Spotify", "year": 2006, "why": "Founded in Stockholm in 2006." },
+      { "id": "supercell", "text": "Supercell", "year": 2010, "why": "Founded in Helsinki in 2010." }
+    ]
+  },
+  {
+    "id": "origins-fintech",
+    "game": "origins",
+    "prompt": "Which of these fintech companies was founded earliest?",
+    "source": { "name": "Wikipedia: Klarna", "url": "https://en.wikipedia.org/wiki/Klarna" },
+    "options": [
+      { "id": "klarna", "text": "Klarna", "year": 2005, "why": "Founded in Stockholm in 2005." },
+      { "id": "wise", "text": "Wise (TransferWise)", "year": 2011, "why": "Founded in London in 2011 by two Estonians." },
+      { "id": "n26", "text": "N26", "year": 2013, "why": "Founded in Germany in 2013." },
+      { "id": "revolut", "text": "Revolut", "year": 2015, "why": "Founded in London in 2015." }
+    ]
+  },
+  {
+    "id": "origins-messaging",
+    "game": "origins",
+    "prompt": "Which of these apps was founded earliest?",
+    "source": { "name": "Wikipedia: WhatsApp", "url": "https://en.wikipedia.org/wiki/WhatsApp" },
+    "options": [
+      { "id": "whatsapp", "text": "WhatsApp", "year": 2009, "why": "Founded in 2009 by two former Yahoo employees." },
+      { "id": "instagram", "text": "Instagram", "year": 2010, "why": "Launched on the iPhone in 2010." },
+      { "id": "snapchat", "text": "Snapchat", "year": 2011, "why": "Started in 2011 as a Stanford student project." },
+      { "id": "telegram", "text": "Telegram", "year": 2013, "why": "Launched in 2013 by Pavel and Nikolai Durov." }
+    ]
+  },
+  {
+    "id": "origins-musk",
+    "game": "origins",
+    "prompt": "Which of these companies was founded earliest?",
+    "source": { "name": "Wikipedia: SpaceX", "url": "https://en.wikipedia.org/wiki/SpaceX" },
+    "options": [
+      { "id": "spacex", "text": "SpaceX", "year": 2002, "why": "Founded by Elon Musk in 2002." },
+      { "id": "tesla", "text": "Tesla", "year": 2003, "why": "Founded in 2003 by Martin Eberhard and Marc Tarpenning; Musk joined in 2004." },
+      { "id": "openai", "text": "OpenAI", "year": 2015, "why": "Founded as a non-profit research lab in 2015." },
+      { "id": "neuralink", "text": "Neuralink", "year": 2016, "why": "Founded in 2016 to build brain-computer interfaces." }
+    ]
+  },
+  {
+    "id": "origins-european-industry",
+    "game": "origins",
+    "prompt": "Which of these European companies was founded earliest?",
+    "source": { "name": "Wikipedia: Siemens", "url": "https://en.wikipedia.org/wiki/Siemens" },
+    "options": [
+      { "id": "siemens", "text": "Siemens", "year": 1847, "why": "Founded in Berlin in 1847 to build telegraphs." },
+      { "id": "nokia", "text": "Nokia", "year": 1865, "why": "Started as a paper mill in Finland in 1865." },
+      { "id": "ericsson", "text": "Ericsson", "year": 1876, "why": "Founded in Stockholm in 1876 as a telegraph repair shop." },
+      { "id": "philips", "text": "Philips", "year": 1891, "why": "Founded in Eindhoven in 1891 to make light bulbs." }
+    ]
+  },
+  {
+    "id": "origins-household-names",
+    "game": "origins",
+    "prompt": "Which of these companies was founded earliest?",
+    "source": { "name": "Wikipedia: Volvo", "url": "https://en.wikipedia.org/wiki/Volvo" },
+    "options": [
+      { "id": "volvo", "text": "Volvo", "year": 1927, "why": "Its first car rolled out in Gothenburg in 1927." },
+      { "id": "lego", "text": "LEGO", "year": 1932, "why": "Founded in Denmark in 1932, making wooden toys." },
+      { "id": "ikea", "text": "IKEA", "year": 1943, "why": "Founded by 17-year-old Ingvar Kamprad in 1943." },
+      { "id": "sony", "text": "Sony", "year": 1946, "why": "Founded in Tokyo in 1946." }
+    ]
+  },
+  {
+    "id": "origins-chips",
+    "game": "origins",
+    "prompt": "Which of these tech companies was founded earliest?",
+    "source": { "name": "Wikipedia: Intel", "url": "https://en.wikipedia.org/wiki/Intel" },
+    "options": [
+      { "id": "intel", "text": "Intel", "year": 1968, "why": "Founded in 1968 by Robert Noyce and Gordon Moore." },
+      { "id": "sap", "text": "SAP", "year": 1972, "why": "Founded in Germany in 1972 by five former IBM employees." },
+      { "id": "asml", "text": "ASML", "year": 1984, "why": "Founded in the Netherlands in 1984." },
+      { "id": "nvidia", "text": "Nvidia", "year": 1993, "why": "Founded in 1993 by Jensen Huang and two partners." }
+    ]
+  },
+  {
+    "id": "origins-web",
+    "game": "origins",
+    "prompt": "Which of these websites was founded earliest?",
+    "source": { "name": "Wikipedia: Wikipedia", "url": "https://en.wikipedia.org/wiki/Wikipedia" },
+    "options": [
+      { "id": "wikipedia", "text": "Wikipedia", "year": 2001, "why": "Launched in January 2001." },
+      { "id": "linkedin", "text": "LinkedIn", "year": 2002, "why": "Founded in 2002 and launched in 2003." },
+      { "id": "youtube", "text": "YouTube", "year": 2005, "why": "Founded in 2005 by three former PayPal employees." },
+      { "id": "twitter", "text": "Twitter", "year": 2006, "why": "The first tweet was sent in March 2006." }
+    ]
+  },
+  {
+    "id": "origins-baltic",
+    "game": "origins",
+    "prompt": "Which of these Baltic startups was founded earliest?",
+    "source": { "name": "Wikipedia: Vinted", "url": "https://en.wikipedia.org/wiki/Vinted" },
+    "options": [
+      { "id": "vinted", "text": "Vinted", "year": 2008, "why": "Founded in Vilnius in 2008." },
+      { "id": "pipedrive", "text": "Pipedrive", "year": 2010, "why": "Founded in Tallinn in 2010." },
+      { "id": "nord", "text": "Nord Security", "year": 2012, "why": "NordVPN was launched in 2012 in Lithuania." },
+      { "id": "bolt", "text": "Bolt", "year": 2013, "why": "Started as Taxify in Tallinn in 2013." }
+    ]
+  },
+  {
+    "id": "origins-dev-tools",
+    "game": "origins",
+    "prompt": "Which of these startups was founded earliest?",
+    "source": { "name": "Wikipedia: GitHub", "url": "https://en.wikipedia.org/wiki/GitHub" },
+    "options": [
+      { "id": "github", "text": "GitHub", "year": 2008, "why": "Launched in 2008 as a home for code." },
+      { "id": "duolingo", "text": "Duolingo", "year": 2011, "why": "Founded in Pittsburgh in 2011." },
+      { "id": "canva", "text": "Canva", "year": 2012, "why": "Founded in Australia in 2012." },
+      { "id": "discord", "text": "Discord", "year": 2015, "why": "Launched in 2015 for gamers." }
+    ]
+  },
+  {
+    "id": "origins-games",
+    "game": "origins",
+    "prompt": "Which of these games companies was founded earliest?",
+    "source": { "name": "Wikipedia: Nintendo", "url": "https://en.wikipedia.org/wiki/Nintendo" },
+    "options": [
+      { "id": "nintendo", "text": "Nintendo", "year": 1889, "why": "Founded in Kyoto in 1889, making playing cards." },
+      { "id": "sony", "text": "Sony", "year": 1946, "why": "Founded in Tokyo in 1946." },
+      { "id": "atari", "text": "Atari", "year": 1972, "why": "Founded in 1972; Pong came out the same year." },
+      { "id": "ea", "text": "Electronic Arts", "year": 1982, "why": "Founded in 1982 by Trip Hawkins." }
+    ]
+  },
+  {
+    "id": "origins-american-classics",
+    "game": "origins",
+    "prompt": "Which of these companies was founded earliest?",
+    "source": { "name": "Wikipedia: Ford Motor Company", "url": "https://en.wikipedia.org/wiki/Ford_Motor_Company" },
+    "options": [
+      { "id": "ford", "text": "Ford", "year": 1903, "why": "Founded by Henry Ford in 1903." },
+      { "id": "ibm", "text": "IBM", "year": 1911, "why": "Formed by a merger in 1911." },
+      { "id": "disney", "text": "Disney", "year": 1923, "why": "Founded by Walt and Roy Disney in 1923." },
+      { "id": "starbucks", "text": "Starbucks", "year": 1971, "why": "Opened its first shop in Seattle in 1971." }
+    ]
+  },
+  {
+    "id": "origins-payments",
+    "game": "origins",
+    "prompt": "Which of these payment companies was founded earliest?",
+    "source": { "name": "Wikipedia: PayPal", "url": "https://en.wikipedia.org/wiki/PayPal" },
+    "options": [
+      { "id": "paypal", "text": "PayPal", "year": 1998, "why": "Started as Confinity in December 1998." },
+      { "id": "stripe", "text": "Stripe", "year": 2010, "why": "Founded in 2010 by the Collison brothers." },
+      { "id": "coinbase", "text": "Coinbase", "year": 2012, "why": "Founded in San Francisco in 2012." },
+      { "id": "robinhood", "text": "Robinhood", "year": 2013, "why": "Founded in 2013 with commission-free trading." }
+    ]
+  },
+  {
+    "id": "origins-ai-labs",
+    "game": "origins",
+    "prompt": "Which of these AI companies was founded earliest?",
+    "source": { "name": "Wikipedia: Google DeepMind", "url": "https://en.wikipedia.org/wiki/Google_DeepMind" },
+    "options": [
+      { "id": "deepmind", "text": "DeepMind", "year": 2010, "why": "Founded in London in 2010; Google bought it in 2014." },
+      { "id": "openai", "text": "OpenAI", "year": 2015, "why": "Founded in San Francisco in 2015." },
+      { "id": "anthropic", "text": "Anthropic", "year": 2021, "why": "Founded in 2021 by former OpenAI researchers." },
+      { "id": "mistral", "text": "Mistral AI", "year": 2023, "why": "Founded in Paris in 2023." }
+    ]
+  },
+  {
+    "id": "origins-dotcom",
+    "game": "origins",
+    "prompt": "Which of these internet companies was founded earliest?",
+    "source": { "name": "Wikipedia: Yahoo", "url": "https://en.wikipedia.org/wiki/Yahoo" },
+    "options": [
+      { "id": "yahoo", "text": "Yahoo", "year": 1994, "why": "Started in 1994 as a list of websites by two Stanford students." },
+      { "id": "ebay", "text": "eBay", "year": 1995, "why": "Founded in 1995 as AuctionWeb." },
+      { "id": "booking", "text": "Booking.com", "year": 1996, "why": "Started in Amsterdam in 1996." },
+      { "id": "alibaba", "text": "Alibaba", "year": 1999, "why": "Founded by Jack Ma in Hangzhou in 1999." }
+    ]
+  },
+  {
+    "id": "origins-marketplaces",
+    "game": "origins",
+    "prompt": "Which of these startups was founded earliest?",
+    "source": { "name": "Wikipedia: Etsy", "url": "https://en.wikipedia.org/wiki/Etsy" },
+    "options": [
+      { "id": "etsy", "text": "Etsy", "year": 2005, "why": "Founded in Brooklyn in 2005 for handmade goods." },
+      { "id": "groupon", "text": "Groupon", "year": 2008, "why": "Launched in Chicago in 2008." },
+      { "id": "zoom", "text": "Zoom", "year": 2011, "why": "Founded by Eric Yuan in 2011." },
+      { "id": "instacart", "text": "Instacart", "year": 2012, "why": "Founded in San Francisco in 2012." }
+    ]
+  },
+  {
+    "id": "origins-pre-war",
+    "game": "origins",
+    "prompt": "Which of these companies was founded earliest?",
+    "source": { "name": "Wikipedia: Toyota", "url": "https://en.wikipedia.org/wiki/Toyota" },
+    "options": [
+      { "id": "toyota", "text": "Toyota Motor", "year": 1937, "why": "Spun out of a loom maker as its own company in 1937." },
+      { "id": "samsung", "text": "Samsung", "year": 1938, "why": "Founded in 1938 as a trading company." },
+      { "id": "hp", "text": "Hewlett-Packard", "year": 1939, "why": "Founded in a Palo Alto garage in 1939." },
+      { "id": "cisco", "text": "Cisco", "year": 1984, "why": "Founded in 1984 by a Stanford couple." }
+    ]
+  },
+  {
+    "id": "origins-studios",
+    "game": "origins",
+    "prompt": "Which of these studios was founded earliest?",
+    "source": { "name": "Wikipedia: Pixar", "url": "https://en.wikipedia.org/wiki/Pixar" },
+    "options": [
+      { "id": "pixar", "text": "Pixar", "year": 1986, "why": "Became its own company in 1986 with money from Steve Jobs." },
+      { "id": "epic", "text": "Epic Games", "year": 1991, "why": "Founded by Tim Sweeney in 1991." },
+      { "id": "valve", "text": "Valve", "year": 1996, "why": "Founded in 1996 by two former Microsoft employees." },
+      { "id": "mojang", "text": "Mojang", "year": 2009, "why": "Founded in Stockholm in 2009, the studio behind Minecraft." }
+    ]
+  },
+
+  {
+    "id": "next-ipos-classic",
+    "game": "next",
+    "prompt": "Which of these IPOs happened most recently?",
+    "source": { "name": "Wikipedia: Twitter", "url": "https://en.wikipedia.org/wiki/Twitter" },
+    "options": [
+      { "id": "twitter", "text": "Twitter goes public", "year": 2013, "why": "Listed on the New York Stock Exchange in November 2013." },
+      { "id": "facebook", "text": "Facebook goes public", "year": 2012, "why": "Listed on Nasdaq in May 2012." },
+      { "id": "google", "text": "Google goes public", "year": 2004, "why": "Listed on Nasdaq in August 2004." },
+      { "id": "amazon", "text": "Amazon goes public", "year": 1997, "why": "Listed on Nasdaq in May 1997." }
+    ]
+  },
+  {
+    "id": "next-ipos-sharing",
+    "game": "next",
+    "prompt": "Which of these companies went public most recently?",
+    "source": { "name": "Wikipedia: Airbnb", "url": "https://en.wikipedia.org/wiki/Airbnb" },
+    "options": [
+      { "id": "airbnb", "text": "Airbnb", "year": 2020, "why": "Listed on Nasdaq in December 2020." },
+      { "id": "uber", "text": "Uber", "year": 2019, "why": "Listed on the NYSE in May 2019." },
+      { "id": "spotify", "text": "Spotify", "year": 2018, "why": "Listed directly on the NYSE in April 2018." },
+      { "id": "snap", "text": "Snap", "year": 2017, "why": "Listed on the NYSE in March 2017." }
+    ]
+  },
+  {
+    "id": "next-apple-devices",
+    "game": "next",
+    "prompt": "Which of these Apple products came out most recently?",
+    "source": { "name": "Wikipedia: Apple Vision Pro", "url": "https://en.wikipedia.org/wiki/Apple_Vision_Pro" },
+    "options": [
+      { "id": "vision-pro", "text": "Apple Vision Pro", "year": 2024, "why": "Went on sale in the US in February 2024." },
+      { "id": "watch", "text": "Apple Watch", "year": 2015, "why": "Went on sale in April 2015." },
+      { "id": "ipad", "text": "iPad", "year": 2010, "why": "Went on sale in April 2010." },
+      { "id": "iphone", "text": "iPhone", "year": 2007, "why": "Went on sale in June 2007." }
+    ]
+  },
+  {
+    "id": "next-acquisitions-social",
+    "game": "next",
+    "prompt": "Which of these acquisitions happened most recently?",
+    "source": { "name": "Wikipedia: GitHub", "url": "https://en.wikipedia.org/wiki/GitHub" },
+    "options": [
+      { "id": "github", "text": "Microsoft buys GitHub", "year": 2018, "why": "Announced in June 2018 for $7.5 billion." },
+      { "id": "whatsapp", "text": "Facebook buys WhatsApp", "year": 2014, "why": "Announced in February 2014 for about $19 billion." },
+      { "id": "instagram", "text": "Facebook buys Instagram", "year": 2012, "why": "Announced in April 2012 for about $1 billion." },
+      { "id": "youtube", "text": "Google buys YouTube", "year": 2006, "why": "Announced in October 2006 for $1.65 billion." }
+    ]
+  },
+  {
+    "id": "next-eu-rules",
+    "game": "next",
+    "prompt": "Which of these happened most recently?",
+    "source": { "name": "Wikipedia: Artificial Intelligence Act", "url": "https://en.wikipedia.org/wiki/Artificial_Intelligence_Act" },
+    "options": [
+      { "id": "ai-act", "text": "The EU AI Act enters into force", "year": 2024, "why": "Entered into force in August 2024." },
+      { "id": "brexit", "text": "The UK leaves the EU", "year": 2020, "why": "Brexit took effect on 31 January 2020." },
+      { "id": "gdpr", "text": "GDPR starts to apply", "year": 2018, "why": "Applied from May 2018." },
+      { "id": "euro-cash", "text": "Euro notes and coins arrive", "year": 2002, "why": "Euro cash went into circulation on 1 January 2002." }
+    ]
+  },
+  {
+    "id": "next-launches-google",
+    "game": "next",
+    "prompt": "Which of these launched most recently?",
+    "source": { "name": "Wikipedia: ChatGPT", "url": "https://en.wikipedia.org/wiki/ChatGPT" },
+    "options": [
+      { "id": "chatgpt", "text": "ChatGPT", "year": 2022, "why": "Released to the public in November 2022." },
+      { "id": "siri", "text": "Siri on the iPhone", "year": 2011, "why": "Arrived with the iPhone 4S in October 2011." },
+      { "id": "chrome", "text": "Google Chrome", "year": 2008, "why": "Released in September 2008." },
+      { "id": "gmail", "text": "Gmail", "year": 2004, "why": "Launched as an invite-only beta on 1 April 2004." }
+    ]
+  },
+  {
+    "id": "next-crashes",
+    "game": "next",
+    "prompt": "Which of these crises happened most recently?",
+    "source": { "name": "Wikipedia: Collapse of Silicon Valley Bank", "url": "https://en.wikipedia.org/wiki/Collapse_of_Silicon_Valley_Bank" },
+    "options": [
+      { "id": "svb", "text": "Silicon Valley Bank collapses", "year": 2023, "why": "Failed in March 2023 after a run by startup depositors." },
+      { "id": "ftx", "text": "FTX collapses", "year": 2022, "why": "The crypto exchange went bankrupt in November 2022." },
+      { "id": "lehman", "text": "Lehman Brothers goes bankrupt", "year": 2008, "why": "Filed for bankruptcy in September 2008." },
+      { "id": "dotcom", "text": "The dot-com bubble peaks", "year": 2000, "why": "The Nasdaq peaked in March 2000." }
+    ]
+  },
+  {
+    "id": "next-ipos-recent",
+    "game": "next",
+    "prompt": "Which of these companies went public most recently?",
+    "source": { "name": "Wikipedia: Figma", "url": "https://en.wikipedia.org/wiki/Figma" },
+    "options": [
+      { "id": "figma", "text": "Figma", "year": 2025, "why": "Listed on the NYSE in July 2025." },
+      { "id": "reddit", "text": "Reddit", "year": 2024, "why": "Listed on the NYSE in March 2024." },
+      { "id": "arm", "text": "Arm", "year": 2023, "why": "Listed on Nasdaq in September 2023." },
+      { "id": "coinbase", "text": "Coinbase", "year": 2021, "why": "Listed directly on Nasdaq in April 2021." }
+    ]
+  },
+  {
+    "id": "next-lithuania",
+    "game": "next",
+    "prompt": "Which of these happened in Lithuania most recently?",
+    "source": { "name": "Wikipedia: Lithuania and the euro", "url": "https://en.wikipedia.org/wiki/Lithuania_and_the_euro" },
+    "options": [
+      { "id": "euro", "text": "Lithuania adopts the euro", "year": 2015, "why": "The euro replaced the litas on 1 January 2015." },
+      { "id": "schengen", "text": "Lithuania joins the Schengen Area", "year": 2007, "why": "Land and sea border checks ended in December 2007." },
+      { "id": "eu", "text": "Lithuania joins the EU", "year": 2004, "why": "Joined on 1 May 2004." },
+      { "id": "independence", "text": "Lithuania restores independence", "year": 1990, "why": "Declared on 11 March 1990." }
+    ]
+  },
+  {
+    "id": "next-microsoft-deals",
+    "game": "next",
+    "prompt": "Which of these Microsoft acquisitions closed most recently?",
+    "source": { "name": "Wikipedia: Acquisition of Activision Blizzard by Microsoft", "url": "https://en.wikipedia.org/wiki/Acquisition_of_Activision_Blizzard_by_Microsoft" },
+    "options": [
+      { "id": "activision", "text": "Activision Blizzard", "year": 2023, "why": "Closed in October 2023 for about $69 billion." },
+      { "id": "linkedin", "text": "LinkedIn", "year": 2016, "why": "Closed in December 2016 for about $26 billion." },
+      { "id": "mojang", "text": "Mojang (Minecraft)", "year": 2014, "why": "Closed in November 2014 for $2.5 billion." },
+      { "id": "skype", "text": "Skype", "year": 2011, "why": "Closed in October 2011 for $8.5 billion." }
+    ]
+  },
+  {
+    "id": "next-tesla",
+    "game": "next",
+    "prompt": "Which of these Tesla cars was first delivered to customers most recently?",
+    "source": { "name": "Wikipedia: Tesla Cybertruck", "url": "https://en.wikipedia.org/wiki/Tesla_Cybertruck" },
+    "options": [
+      { "id": "cybertruck", "text": "Cybertruck", "year": 2023, "why": "First deliveries in November 2023." },
+      { "id": "model-3", "text": "Model 3", "year": 2017, "why": "First deliveries in July 2017." },
+      { "id": "model-s", "text": "Model S", "year": 2012, "why": "First deliveries in June 2012." },
+      { "id": "roadster", "text": "Roadster", "year": 2008, "why": "First deliveries in 2008." }
+    ]
+  },
+  {
+    "id": "next-crypto-web",
+    "game": "next",
+    "prompt": "Which of these launched most recently?",
+    "source": { "name": "Wikipedia: Ethereum", "url": "https://en.wikipedia.org/wiki/Ethereum" },
+    "options": [
+      { "id": "ethereum", "text": "Ethereum", "year": 2015, "why": "The network went live in July 2015." },
+      { "id": "bitcoin", "text": "Bitcoin", "year": 2009, "why": "The first block was mined in January 2009." },
+      { "id": "wikipedia", "text": "Wikipedia", "year": 2001, "why": "Launched in January 2001." },
+      { "id": "napster", "text": "Napster", "year": 1999, "why": "Launched in June 1999." }
+    ]
+  },
+  {
+    "id": "next-social-apps",
+    "game": "next",
+    "prompt": "Which of these social apps launched most recently?",
+    "source": { "name": "Wikipedia: Threads (social network)", "url": "https://en.wikipedia.org/wiki/Threads_(social_network)" },
+    "options": [
+      { "id": "threads", "text": "Threads", "year": 2023, "why": "Launched by Meta in July 2023." },
+      { "id": "vine", "text": "Vine", "year": 2013, "why": "Launched by Twitter in January 2013." },
+      { "id": "snapchat", "text": "Snapchat", "year": 2011, "why": "Launched in 2011." },
+      { "id": "instagram", "text": "Instagram", "year": 2010, "why": "Launched in October 2010." }
+    ]
+  },
+  {
+    "id": "next-spacex",
+    "game": "next",
+    "prompt": "Which of these SpaceX milestones happened most recently?",
+    "source": { "name": "Wikipedia: Crew Dragon Demo-2", "url": "https://en.wikipedia.org/wiki/Crew_Dragon_Demo-2" },
+    "options": [
+      { "id": "crew", "text": "First crewed Dragon flight", "year": 2020, "why": "Demo-2 carried two NASA astronauts in May 2020." },
+      { "id": "starlink", "text": "First batch of 60 Starlink satellites", "year": 2019, "why": "Launched in May 2019." },
+      { "id": "heavy", "text": "First Falcon Heavy launch", "year": 2018, "why": "Launched in February 2018, carrying a Tesla Roadster." },
+      { "id": "landing", "text": "First Falcon 9 booster landing", "year": 2015, "why": "Landed back at Cape Canaveral in December 2015." }
+    ]
+  },
+  {
+    "id": "next-amazon",
+    "game": "next",
+    "prompt": "Which of these Amazon launches happened most recently?",
+    "source": { "name": "Wikipedia: Amazon Echo", "url": "https://en.wikipedia.org/wiki/Amazon_Echo" },
+    "options": [
+      { "id": "echo", "text": "Echo speaker with Alexa", "year": 2014, "why": "Announced in November 2014." },
+      { "id": "kindle", "text": "Kindle e-reader", "year": 2007, "why": "Released in November 2007." },
+      { "id": "s3", "text": "AWS S3 cloud storage", "year": 2006, "why": "Launched in March 2006." },
+      { "id": "prime", "text": "Amazon Prime", "year": 2005, "why": "Launched in February 2005." }
+    ]
+  },
+  {
+    "id": "next-ai-milestones",
+    "game": "next",
+    "prompt": "Which of these AI milestones happened most recently?",
+    "source": { "name": "Wikipedia: GPT-4", "url": "https://en.wikipedia.org/wiki/GPT-4" },
+    "options": [
+      { "id": "gpt4", "text": "GPT-4 is released", "year": 2023, "why": "Released in March 2023." },
+      { "id": "alphago", "text": "AlphaGo beats Lee Sedol at Go", "year": 2016, "why": "Won the match 4–1 in March 2016." },
+      { "id": "watson", "text": "IBM Watson wins Jeopardy!", "year": 2011, "why": "Beat the two best human champions in February 2011." },
+      { "id": "deep-blue", "text": "Deep Blue beats Kasparov at chess", "year": 1997, "why": "Won the rematch in May 1997." }
+    ]
+  },
+  {
+    "id": "next-big-deals",
+    "game": "next",
+    "prompt": "Which of these acquisitions closed most recently?",
+    "source": { "name": "Wikipedia: Acquisition of Twitter by Elon Musk", "url": "https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk" },
+    "options": [
+      { "id": "twitter", "text": "Elon Musk buys Twitter", "year": 2022, "why": "Closed in October 2022 for $44 billion." },
+      { "id": "fitbit", "text": "Google buys Fitbit", "year": 2021, "why": "Closed in January 2021." },
+      { "id": "whole-foods", "text": "Amazon buys Whole Foods", "year": 2017, "why": "Closed in August 2017 for $13.7 billion." },
+      { "id": "pixar", "text": "Disney buys Pixar", "year": 2006, "why": "Closed in May 2006 for $7.4 billion." }
+    ]
+  },
+  {
+    "id": "next-work-tools",
+    "game": "next",
+    "prompt": "Which of these work tools launched most recently?",
+    "source": { "name": "Wikipedia: Microsoft Teams", "url": "https://en.wikipedia.org/wiki/Microsoft_Teams" },
+    "options": [
+      { "id": "teams", "text": "Microsoft Teams", "year": 2017, "why": "Launched worldwide in March 2017." },
+      { "id": "slack", "text": "Slack", "year": 2014, "why": "Launched publicly in February 2014." },
+      { "id": "zoom", "text": "Zoom", "year": 2013, "why": "Launched in January 2013." },
+      { "id": "skype", "text": "Skype", "year": 2003, "why": "Launched in August 2003." }
+    ]
+  },
+  {
+    "id": "next-apple-services",
+    "game": "next",
+    "prompt": "Which of these Apple launches happened most recently?",
+    "source": { "name": "Wikipedia: Apple Pay", "url": "https://en.wikipedia.org/wiki/Apple_Pay" },
+    "options": [
+      { "id": "apple-pay", "text": "Apple Pay", "year": 2014, "why": "Launched in the US in October 2014." },
+      { "id": "app-store", "text": "The App Store", "year": 2008, "why": "Opened in July 2008 with 500 apps." },
+      { "id": "itunes", "text": "The iTunes Store", "year": 2003, "why": "Opened in April 2003 selling songs for 99 cents." },
+      { "id": "ipod", "text": "The iPod", "year": 2001, "why": "Announced in October 2001." }
+    ]
+  },
+  {
+    "id": "next-games",
+    "game": "next",
+    "prompt": "Which of these games came out most recently?",
+    "source": { "name": "Wikipedia: Fortnite", "url": "https://en.wikipedia.org/wiki/Fortnite" },
+    "options": [
+      { "id": "fortnite", "text": "Fortnite", "year": 2017, "why": "Released in July 2017; Battle Royale followed that September." },
+      { "id": "pokemon-go", "text": "Pokémon Go", "year": 2016, "why": "Released in July 2016." },
+      { "id": "clash", "text": "Clash of Clans", "year": 2012, "why": "Released by Supercell in August 2012." },
+      { "id": "minecraft", "text": "Minecraft", "year": 2009, "why": "The first public version came out in May 2009." }
+    ]
+  },
+  {
+    "id": "next-netflix",
+    "game": "next",
+    "prompt": "Which of these Netflix moments happened most recently?",
+    "source": { "name": "Wikipedia: Netflix", "url": "https://en.wikipedia.org/wiki/Netflix" },
+    "options": [
+      { "id": "dvd-end", "text": "Netflix mails its last DVD", "year": 2023, "why": "The DVD-by-mail service shut down in September 2023." },
+      { "id": "house-of-cards", "text": "House of Cards premieres", "year": 2013, "why": "Its first big original series, released in February 2013." },
+      { "id": "streaming", "text": "Netflix starts streaming", "year": 2007, "why": "Streaming launched in January 2007." },
+      { "id": "founded", "text": "Netflix is founded", "year": 1997, "why": "Founded in August 1997." }
+    ]
+  }
+]
