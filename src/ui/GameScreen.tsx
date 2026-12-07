@@ -56,7 +56,11 @@ export function GameScreen({ game, setGame, onRestart }: Props) {
       <section>
         <div className="hp-label">
           <strong>Runway</strong>{' '}
-          {runway >= HP_MAX_MONTHS ? `${HP_MAX_MONTHS}+ months` : `${num(runway, 1)} months`} at current burn
+          {state.month === 0
+            ? 'starts counting after your first month'
+            : runway >= HP_MAX_MONTHS
+              ? `${HP_MAX_MONTHS}+ months at current burn`
+              : `${num(runway, 1)} months at current burn`}
         </div>
         <div className="hp" aria-label="Runway">
           <div className="hp-fill" style={{ width: `${hp * 100}%`, background: hp < 0.25 ? '#c00' : '#111' }} />

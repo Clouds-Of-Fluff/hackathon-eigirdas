@@ -18,7 +18,7 @@ const initialValues = Object.fromEntries(
 export function SetupScreen({ onStart }: Props) {
   const [startupName, setStartupName] = useState('My Startup');
   const [idea, setIdea] = useState('');
-  const [startingCash, setStartingCash] = useState('20000');
+  const [startingCash, setStartingCash] = useState('50000');
   const [competitors, setCompetitors] = useState('BigCo, CheapApp');
   const [values, setValues] = useState(initialValues);
   const [minRunway, setMinRunway] = useState('3');

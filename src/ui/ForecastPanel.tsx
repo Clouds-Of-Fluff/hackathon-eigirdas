@@ -42,6 +42,10 @@ export function ForecastPanel({ game, forecast }: Props) {
         {Math.round(forecast.survivalRate * 100)}% of 500 simulated futures still have cash at month {lastMonth}.
         Band = 10th to 90th percentile.
       </p>
+      <p className="small">
+        Uncertainty in 12 months: <strong>{money(forecast.p90[12] - forecast.p10[12])}</strong> between the
+        P10 and P90 futures. Quests shrink this.
+      </p>
       <div className="chart">
         <ResponsiveContainer width="100%" height={280}>
           <ComposedChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: 8 }}>
