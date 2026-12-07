@@ -1,0 +1,84 @@
+[
+  {
+    "id": "talk-to-strangers",
+    "title": "Talk to 10 strangers in your target group",
+    "description": "Find 10 people who fit your target customer, explain the idea, and ask if they would pay for it.",
+    "targets": [
+      {
+        "assumptionId": "conversionRate",
+        "toLevel": 1,
+        "prompt": "Out of 10, how many said they would pay? (enter as a rate, e.g. 0.2)"
+      }
+    ]
+  },
+  {
+    "id": "landing-page-waitlist",
+    "title": "Run a landing page with a waitlist for 2 weeks",
+    "description": "Put up a simple page describing the product with a waitlist sign-up, drive some traffic to it, and measure.",
+    "targets": [
+      {
+        "assumptionId": "monthlyVisitors",
+        "toLevel": 2,
+        "prompt": "Visitors in 2 weeks × 2 (your monthly estimate)"
+      },
+      {
+        "assumptionId": "conversionRate",
+        "toLevel": 2,
+        "prompt": "Sign-ups ÷ visitors (e.g. 0.05)"
+      }
+    ]
+  },
+  {
+    "id": "three-pre-orders",
+    "title": "Get 3 pre-orders",
+    "description": "Get three people to actually pay before the product is finished.",
+    "targets": [
+      {
+        "assumptionId": "pricePerMonth",
+        "toLevel": 3,
+        "prompt": "Average price they actually paid per month (€)"
+      },
+      {
+        "assumptionId": "conversionRate",
+        "toLevel": 3,
+        "prompt": "People who paid ÷ people you pitched (e.g. 0.03)"
+      }
+    ]
+  },
+  {
+    "id": "get-cost-quotes",
+    "title": "Get 3 real quotes for your fixed costs",
+    "description": "Ask for real quotes for rent, tools, salaries and services instead of guessing.",
+    "targets": [
+      {
+        "assumptionId": "monthlyFixedCosts",
+        "toLevel": 2,
+        "prompt": "Total monthly fixed costs from the quotes (€)"
+      }
+    ]
+  },
+  {
+    "id": "run-small-ad-test",
+    "title": "Spend €100 on ads",
+    "description": "Run a small paid ad campaign and measure what one new customer really costs.",
+    "targets": [
+      {
+        "assumptionId": "costPerNewCustomer",
+        "toLevel": 2,
+        "prompt": "Ad spend ÷ sign-ups (€ per new customer)"
+      }
+    ]
+  },
+  {
+    "id": "track-first-cohort",
+    "title": "Track your first 10 customers for a month",
+    "description": "Watch whether your first paying customers are still using and paying after a month.",
+    "targets": [
+      {
+        "assumptionId": "monthlyChurn",
+        "toLevel": 3,
+        "prompt": "Share who stopped paying after one month (e.g. 0.1)"
+      }
+    ]
+  }
+]
