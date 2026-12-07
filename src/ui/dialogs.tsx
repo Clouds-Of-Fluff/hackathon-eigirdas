@@ -8,6 +8,8 @@ import { raiseChance, raiseOffer } from '../engine/game';
 import { businessType, MODEL_CONFIG } from '../engine/model';
 import { inflationHistoryText } from '../engine/countries';
 import { DATA_SOURCES } from '../engine/dataSources';
+import { FOG_QUESTION, FOG_THICKNESS } from '../engine/fogText';
+import { QUESTS } from '../content';
 import { monthLedger, type ChoiceImpact, type Ledger } from '../engine/ledger';
 import type { AssumptionId, EventCard, ForecastResult, GameState, Quest } from '../engine/types';
 import { ASSUMPTION_IDS } from '../engine/types';
@@ -236,14 +238,21 @@ export function OracleDialog({ game, forecast, onClose }: { game: GameState; for
       <ForecastPanel game={game} forecast={forecast} />
       <p className="small muted">Money from a raise that has not closed is not counted.</p>
       <h3>What the fog hides</h3>
+      <p className="small">
+        <strong>Fog = a number you have not proven yet.</strong> For each one, the real value could be anywhere in
+        “Could really be”. I play out 500 futures, each with random values from those ranges. That is why the forecast is
+        a wide band and not one line. Thick fog → wide band → you can't tell when the money runs out. Do quests to
+        clear the fog and the band gets narrower.
+      </p>
       <table className="fog">
         <thead>
           <tr className="small muted">
             <td>Zone</td>
             <td>Assumption</td>
-            <td>Evidence</td>
+            <td>Fog</td>
             <td>Could really be</td>
             <td>Similar businesses</td>
+            <td>Clear it with</td>
           </tr>
         </thead>
         <tbody>
@@ -255,10 +264,11 @@ export function OracleDialog({ game, forecast, onClose }: { game: GameState; for
             return (
               <tr key={id}>
                 <td>{zoneFor(id).name}</td>
-                <td>{a.label}</td>
+                <td title={FOG_QUESTION[id]}>{a.label}</td>
                 <td>
                   {'●'.repeat(a.evidenceLevel)}
-                  {'○'.repeat(3 - a.evidenceLevel)} {EVIDENCE_LABEL[a.evidenceLevel]}
+                  {'○'.repeat(3 - a.evidenceLevel)} {FOG_THICKNESS[a.evidenceLevel]}
+                  <div className="small muted">{EVIDENCE_LABEL[a.evidenceLevel]}</div>
                   {a.verifiedBy && <span className="small muted"> ({a.verifiedBy})</span>}
                 </td>
                 <td>
@@ -277,6 +287,10 @@ export function OracleDialog({ game, forecast, onClose }: { game: GameState; for
                   ) : (
                     <span className="muted">your input</span>
                   )}
+                </td>
+                <td className="small">
+                  {QUESTS.find((q) => q.targets.some((t) => t.assumptionId === id && t.toLevel > a.evidenceLevel))?.title ??
+                    (a.evidenceLevel === 3 ? '✓ clear' : 'real data (soon)')}
                 </td>
               </tr>
             );
@@ -522,6 +536,7 @@ export function PauseDialog({ onResume, onRestart }: { onResume: () => void; onR
         <li>Talk: E or Space near someone (or click them)</li>
         <li>A month passes every few seconds. N skips ahead.</li>
         <li>Hearts are your runway: each heart is about 4 months of cash.</li>
+        <li>Fog covers numbers you have only guessed. Walk into it to see what it hides; quests clear it.</li>
         <li>Your customers follow you around. Market events come hunting.</li>
       </ul>
       <div className="row">

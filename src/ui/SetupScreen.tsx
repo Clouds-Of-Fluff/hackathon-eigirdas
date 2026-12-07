@@ -186,6 +186,12 @@ export function SetupScreen({ onStart }: Props) {
 
       <fieldset>
         <legend>Your beliefs (all start as gut feeling, deep in the fog)</legend>
+        <div className="fog-explainer small">
+          <strong>🌫️ What is the fog?</strong> Each number below is a guess, so in the game it is hidden in fog. If you
+          guess 2% of visitors will pay, the real number might be anywhere from 0.2% to 3%. The game secretly picks the
+          real value from that range, and you find out by playing. Thick fog = a wide range = a forecast you can't trust.
+          Quests (real-world tests like talking to customers) clear the fog and narrow the range.
+        </div>
         <div className="grid">
         {ASSUMPTION_IDS.map((id) => (
           <label key={id}>
